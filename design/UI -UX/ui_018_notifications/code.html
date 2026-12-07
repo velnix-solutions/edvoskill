@@ -1,0 +1,883 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notifications — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Student Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Student portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-on-surface-muted mt-0.5">Learning Platform</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+          <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">My Courses</span>
+          </a>
+          <a href="../edvoskill-course-discovery/EdvoSkillCourseDiscovery.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">explore</span>
+            <span class="sidebar-text">Discover Courses</span>
+          </a>
+          <a href="../edvoskill-assignment-submission/EdvoSkillAssignmentSubmission.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+          <a href="../edvoskill-quiz-interface/EdvoSkillQuizInterface.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">fact_check</span>
+            <span class="sidebar-text">Quizzes &amp; Assessments</span>
+          </a>
+          <a href="../edvoskill-learning-progress/EdvoSkillLearningProgress.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Learning Progress</span>
+          </a>
+          <a href="../edvoskill-live-classroom/EdvoSkillLiveClassroom.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">videocam</span>
+            <span class="sidebar-text">Live Classes</span>
+          </a>
+          <a href="../edvoskill-certificates/EdvoSkillCertificates.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">workspace_premium</span>
+            <span class="sidebar-text">Certificates</span>
+          </a>
+          <a href="../edvoskill-ai-assistant/EdvoSkillAIAssistant.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-highlight hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-text">AI Learning Assistant</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#notifications-workspace" aria-current="page" class="nav-item flex items-center justify-between gap-2 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+              <span class="sidebar-text">Notifications</span>
+            </span>
+            <span id="sidebar-unread-badge" class="sidebar-text px-2 py-0.5 rounded-full bg-surface text-on-surface font-label text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#help" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+            <span class="sidebar-text">Help &amp; Support</span>
+          </a>
+          <a href="#settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-text">Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/50 text-on-primary-container font-label text-label-lg flex items-center justify-center shrink-0">AJ</div>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Alex Johnson</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Student</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="hover:text-on-surface">Student Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Notifications</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Notifications</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search courses, assignments, or updates..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <a href="../edvoskill-ai-assistant/EdvoSkillAIAssistant.html" aria-label="AI Learning Assistant" class="inline-flex items-center gap-1.5 px-3 h-10 rounded-md bg-surface-card border border-outline text-highlight hover:bg-surface-elevated font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span class="hidden sm:inline">Ask AI</span>
+          </a>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Student profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center">AJ</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted hidden sm:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="notifications-workspace" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-[1440px] w-full mx-auto">
+
+        <div id="notif-announcer" aria-live="polite" class="sr-only"></div>
+
+        <!-- View State Preview Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-surface-muted">Notifications State:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview notifications states">
+            <button type="button" data-view-state="default" aria-pressed="true" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Default Feed</button>
+            <button type="button" data-view-state="loading" aria-pressed="false" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-view-state="empty" aria-pressed="false" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Empty State</button>
+            <button type="button" data-view-state="error" aria-pressed="false" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Error</button>
+            <button type="button" id="open-prefs-from-bar" class="px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Preferences</button>
+          </div>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="notif-loading-view" hidden class="flex flex-col gap-6 animate-pulse" aria-label="Loading notifications">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+          <div class="h-12 rounded-lg bg-surface-card border border-outline"></div>
+          <div class="flex flex-col gap-3">
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+        </section>
+
+        <!-- Error State -->
+        <section id="notif-error-view" hidden class="rounded-lg bg-surface-card border border-error/60 p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-error" aria-hidden="true">cloud_off</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Notifications</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">We could not retrieve your latest learning notifications right now. Please check your connection and try again.</p>
+          <button type="button" data-view-state="default" class="view-state-pill px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry</button>
+        </section>
+
+        <!-- Empty State -->
+        <section id="notif-empty-view" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">notifications_paused</span>
+          </div>
+          <h2 class="font-headline text-headline-sm text-on-surface">You&#39;re All Caught Up!</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">You have no new notifications right now. We&#39;ll let you know when something important happens in your learning journey.</p>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Back to Dashboard</a>
+        </section>
+
+        <!-- Default Notifications Content -->
+        <div id="notif-main-content" class="flex flex-col gap-7">
+
+          <!-- 4. Page Header -->
+          <section class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex flex-wrap items-center gap-3">
+                <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background">Your Notifications</h1>
+                <span id="header-unread-pill" class="px-3 py-1 rounded-full bg-surface-card border border-primary/50 text-highlight font-label text-label-md tabular-nums">3 Unread</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted max-w-2xl text-pretty">Stay updated with your courses, assignments, assessments, and learning activities.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="mark-all-read-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">done_all</span>
+                <span id="mark-all-read-label">Mark All as Read</span>
+              </button>
+              <button id="open-prefs-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+                <span>Notification Settings</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 5. Notification Summary (4 Cards) -->
+          <section aria-label="Notification summary" class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">All Notifications</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">inbox</span>
+              </div>
+              <p id="summary-all-count" class="font-headline text-headline-md text-on-surface tabular-nums">6</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Unread</span>
+                <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">mark_email_unread</span>
+              </div>
+              <p id="summary-unread-count" class="font-headline text-headline-md text-on-surface tabular-nums">3</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Course Updates</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">menu_book</span>
+              </div>
+              <p id="summary-course-count" class="font-headline text-headline-md text-on-surface tabular-nums">2</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Important Reminders</span>
+                <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">notification_important</span>
+              </div>
+              <p id="summary-reminder-count" class="font-headline text-headline-md text-on-surface tabular-nums">2</p>
+            </div>
+          </section>
+
+          <!-- 6. Notification Filters & Search -->
+          <section aria-label="Filter notifications" class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-4">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Notification categories">
+              <button type="button" role="tab" aria-selected="true" data-cat="all" class="cat-tab shrink-0 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">All</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="unread" class="cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Unread</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="courses" class="cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Courses</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="assignments" class="cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Assignments</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="assessments" class="cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Assessments</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="live" class="cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Live Classes</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="announcements" class="cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Announcements</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="certificates" class="cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Certificates</button>
+              <button type="button" role="tab" aria-selected="false" data-cat="system" class="cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">System Updates</button>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-subtle">
+              <div class="relative flex-1 min-w-[220px] max-w-md">
+                <label for="notif-search-input" class="sr-only">Search notifications</label>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="notif-search-input" type="search" placeholder="Search notifications..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+              </div>
+
+              <div class="flex items-center gap-2.5">
+                <label for="notif-sort" class="sr-only">Sort notifications</label>
+                <select id="notif-sort" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                  <option value="newest">Sort: Newest</option>
+                  <option value="oldest">Sort: Oldest</option>
+                </select>
+                <button id="clear-filters-btn" type="button" hidden class="px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Clear Filters</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- 7. Grouped Notification Feed -->
+          <section aria-label="Notification feed" id="notif-feed-container" class="flex flex-col gap-6"></section>
+
+          <!-- No Search / Filter Results State -->
+          <section id="notif-no-results" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-4">
+            <span class="material-symbols-outlined text-[36px] text-on-surface-muted" aria-hidden="true">filter_list_off</span>
+            <h2 class="font-headline text-headline-sm text-on-surface">No Matching Notifications</h2>
+            <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">No notifications match your current category or search query.</p>
+            <button id="empty-clear-filters-btn" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Clear Filters</button>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 9. Notification Preferences Modal -->
+  <div id="prefs-modal" hidden role="dialog" aria-modal="true" aria-labelledby="prefs-modal-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden my-auto flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[22px] text-highlight" aria-hidden="true">tune</span>
+          <h2 id="prefs-modal-title" class="font-headline text-headline-sm text-on-surface">Notification Preferences</h2>
+        </div>
+        <button id="close-prefs-modal" type="button" aria-label="Close notification preferences" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-6 max-h-[768px] overflow-y-auto" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+        <!-- Delivery Channels -->
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-lg text-on-surface">Delivery Channels</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="rounded-md bg-surface-card border border-outline p-3.5 flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">In-App</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="In-app notifications" class="pref-toggle w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change cursor-pointer">
+                <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+            <div class="rounded-md bg-surface-card border border-outline p-3.5 flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">Email</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="Email notifications" class="pref-toggle w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change cursor-pointer">
+                <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+            <div class="rounded-md bg-surface-card border border-outline p-3.5 flex items-center justify-between gap-2">
+              <span class="font-label text-label-md text-on-surface">Push</span>
+              <button type="button" role="switch" aria-checked="false" aria-label="Push notifications" class="pref-toggle w-11 h-6 rounded-full bg-surface-elevated border border-outline p-0.5 flex items-center justify-start transition-colors duration-state-change cursor-pointer">
+                <span class="w-5 h-5 rounded-full bg-on-surface-muted"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Preferences -->
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-lg text-on-surface">Categories</h3>
+          <div class="rounded-lg bg-surface-card border border-outline divide-y divide-outline-subtle">
+            <div class="p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Course announcements</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Updates and materials posted by your instructors</p>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Course announcements" class="pref-toggle w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer">
+                <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Assignment reminders</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Upcoming submission deadlines and feedback</p>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Assignment reminders" class="pref-toggle w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer">
+                <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Assessment updates</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Quiz availability and released scores</p>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Assessment updates" class="pref-toggle w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer">
+                <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Live class reminders</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Scheduled virtual sessions starting soon</p>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Live class reminders" class="pref-toggle w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer">
+                <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Certificates</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Eligibility updates and issued certificates</p>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Certificates" class="pref-toggle w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer">
+                <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+              </button>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-4">
+              <div>
+                <p class="font-label text-label-md text-on-surface">Platform announcements</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Scheduled maintenance and service notices</p>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-label="Platform announcements" class="pref-toggle w-11 h-6 rounded-full bg-surface-elevated border border-outline p-0.5 flex items-center justify-start shrink-0 cursor-pointer">
+                <span class="w-5 h-5 rounded-full bg-on-surface-muted"></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 bg-surface-card border-t border-outline flex items-center justify-end gap-3">
+        <button id="cancel-prefs-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="save-prefs-btn" type="button" class="px-5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">Save Preferences</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const notifications = [
+        {
+          id: 'n1',
+          category: 'assignments',
+          group: 'Today',
+          icon: 'assignment',
+          accentClass: 'text-warning',
+          title: 'Assignment Deadline Approaching',
+          message: 'Your assignment for Full-Stack TypeScript Architecture is approaching its due date.',
+          time: 'Today, 10:15 AM',
+          order: 1,
+          unread: true,
+          priority: 'Important',
+          actionLabel: 'View Assignment',
+          href: '../edvoskill-assignment-submission/EdvoSkillAssignmentSubmission.html'
+        },
+        {
+          id: 'n2',
+          category: 'live',
+          group: 'Today',
+          icon: 'videocam',
+          accentClass: 'text-secondary',
+          title: 'Upcoming Live Class',
+          message: 'A scheduled live learning session for React Architecture is approaching.',
+          time: 'Today, 9:00 AM',
+          order: 2,
+          unread: true,
+          priority: 'Important',
+          actionLabel: 'Join Classroom',
+          href: '../edvoskill-live-classroom/EdvoSkillLiveClassroom.html'
+        },
+        {
+          id: 'n3',
+          category: 'assessments',
+          group: 'Today',
+          icon: 'fact_check',
+          accentClass: 'text-highlight',
+          title: 'Assessment Result Available',
+          message: 'Your instructor has released your assessment result for Module 3 Quiz.',
+          time: 'Today, 8:20 AM',
+          order: 3,
+          unread: true,
+          priority: null,
+          actionLabel: 'View Result',
+          href: '../edvoskill-quiz-interface/EdvoSkillQuizInterface.html'
+        },
+        {
+          id: 'n4',
+          category: 'announcements',
+          group: 'Yesterday',
+          icon: 'campaign',
+          accentClass: 'text-highlight',
+          title: 'New Course Announcement',
+          message: 'Your instructor has shared an update for your enrolled course.',
+          time: 'Yesterday, 4:45 PM',
+          order: 4,
+          unread: false,
+          priority: null,
+          actionLabel: 'View Course',
+          href: '../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html'
+        },
+        {
+          id: 'n5',
+          category: 'certificates',
+          group: 'Earlier This Week',
+          icon: 'workspace_premium',
+          accentClass: 'text-secondary',
+          title: 'Certificate Available',
+          message: 'A course completion certificate for Python Programming Fundamentals is now available.',
+          time: 'Dec 3, 2026',
+          order: 5,
+          unread: false,
+          priority: null,
+          actionLabel: 'View Certificate',
+          href: '../edvoskill-certificates/EdvoSkillCertificates.html'
+        },
+        {
+          id: 'n6',
+          category: 'courses',
+          group: 'Older',
+          icon: 'menu_book',
+          accentClass: 'text-secondary',
+          title: 'New Learning Material',
+          message: 'New learning content has been added to Machine Learning Fundamentals.',
+          time: 'Nov 28, 2026',
+          order: 6,
+          unread: false,
+          priority: null,
+          actionLabel: 'Continue Learning',
+          href: '../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html'
+        }
+      ];
+
+      let activeCat = 'all';
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openMobileBtn = document.getElementById('open-mobile-sidebar');
+      const closeMobileBtn = document.getElementById('close-mobile-sidebar');
+      const collapseBtn = document.getElementById('collapse-sidebar-btn');
+      const collapseIcon = document.getElementById('collapse-icon');
+      const announcer = document.getElementById('notif-announcer');
+
+      function announce(msg) {
+        if (announcer) announcer.textContent = msg;
+      }
+
+      if (openMobileBtn) {
+        openMobileBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeMobileSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !isCollapsed);
+          document.querySelectorAll('.sidebar-text').forEach((el) => {
+            el.classList.toggle('hidden', isCollapsed);
+          });
+          collapseIcon.textContent = isCollapsed ? 'chevron_right' : 'chevron_left';
+        });
+      }
+
+      const feedContainer = document.getElementById('notif-feed-container');
+      const noResultsEl = document.getElementById('notif-no-results');
+      const searchInput = document.getElementById('notif-search-input');
+      const headerSearch = document.getElementById('header-search');
+      const sortSelect = document.getElementById('notif-sort');
+      const clearFiltersBtn = document.getElementById('clear-filters-btn');
+
+      function updateCounts() {
+        const unreadCount = notifications.filter((n) => n.unread).length;
+        const courseCount = notifications.filter((n) => n.category === 'courses' || n.category === 'announcements').length;
+        const reminderCount = notifications.filter((n) => n.priority === 'Important').length;
+
+        document.getElementById('summary-all-count').textContent = notifications.length;
+        document.getElementById('summary-unread-count').textContent = unreadCount;
+        document.getElementById('summary-course-count').textContent = courseCount;
+        document.getElementById('summary-reminder-count').textContent = reminderCount;
+        document.getElementById('header-unread-pill').textContent = unreadCount + ' Unread';
+
+        const badge = document.getElementById('sidebar-unread-badge');
+        if (unreadCount > 0) {
+          badge.hidden = false;
+          badge.textContent = unreadCount;
+        } else {
+          badge.hidden = true;
+        }
+      }
+
+      function renderFeed() {
+        updateCounts();
+        const q = (searchInput.value || headerSearch.value || '').trim().toLowerCase();
+        const sort = sortSelect.value;
+
+        clearFiltersBtn.hidden = activeCat === 'all' && !q;
+
+        let filtered = notifications.filter((n) => {
+          const matchesCat = activeCat === 'all' || (activeCat === 'unread' ? n.unread : n.category === activeCat);
+          const matchesQ = !q || n.title.toLowerCase().includes(q) || n.message.toLowerCase().includes(q);
+          return matchesCat && matchesQ;
+        });
+
+        filtered.sort((a, b) => sort === 'newest' ? a.order - b.order : b.order - a.order);
+
+        feedContainer.innerHTML = '';
+        if (filtered.length === 0) {
+          feedContainer.hidden = true;
+          noResultsEl.hidden = false;
+          return;
+        }
+        feedContainer.hidden = false;
+        noResultsEl.hidden = true;
+
+        const groupsOrder = sort === 'newest'
+          ? ['Today', 'Yesterday', 'Earlier This Week', 'Older']
+          : ['Older', 'Earlier This Week', 'Yesterday', 'Today'];
+
+        groupsOrder.forEach((groupName) => {
+          const items = filtered.filter((n) => n.group === groupName);
+          if (items.length === 0) return;
+
+          const groupSection = document.createElement('div');
+          groupSection.className = 'flex flex-col gap-3';
+
+          const groupHeader = document.createElement('h2');
+          groupHeader.className = 'font-label text-label-md text-on-surface-muted uppercase';
+          groupHeader.textContent = groupName;
+          groupSection.appendChild(groupHeader);
+
+          items.forEach((n) => {
+            const card = document.createElement('article');
+            card.className = n.unread
+              ? 'rounded-lg bg-surface-card border border-primary/50 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4'
+              : 'rounded-lg bg-surface border border-outline-subtle p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4';
+
+            card.innerHTML = `
+              <div class="flex items-start gap-3.5 min-w-0">
+                <div class="w-10 h-10 rounded-md bg-surface-elevated border border-outline flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[20px] ${n.accentClass}" aria-hidden="true">${n.icon}</span>
+                </div>
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    ${n.unread ? '<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-primary text-on-primary font-label text-label-sm">Unread</span>' : '<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-surface-card border border-outline text-on-surface-muted font-label text-label-sm">Read</span>'}
+                    ${n.priority ? '<span class="px-2 py-0.5 rounded-full bg-surface border border-warning/60 text-warning font-label text-label-sm">' + n.priority + '</span>' : ''}
+                    <h3 class="font-label text-label-lg text-on-surface">${n.title}</h3>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty">${n.message}</p>
+                  <p class="font-label text-label-sm text-on-surface-muted tabular-nums mt-0.5">${n.time}</p>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 shrink-0">
+                <a href="${n.href}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90">
+                  <span>${n.actionLabel}</span>
+                </a>
+                <button type="button" data-toggle-read="${n.id}" aria-label="${n.unread ? 'Mark as read' : 'Mark as unread'}" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">${n.unread ? 'mark_email_read' : 'mark_email_unread'}</span>
+                </button>
+              </div>
+            `;
+            groupSection.appendChild(card);
+          });
+
+          feedContainer.appendChild(groupSection);
+        });
+      }
+
+      feedContainer.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-toggle-read]');
+        if (!btn) return;
+        const item = notifications.find((n) => n.id === btn.dataset.toggleRead);
+        if (!item) return;
+        item.unread = !item.unread;
+        renderFeed();
+        announce(item.unread ? 'Marked as unread.' : 'Marked as read.');
+      });
+
+      document.querySelectorAll('.cat-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeCat = tab.dataset.cat;
+          document.querySelectorAll('.cat-tab').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'cat-tab shrink-0 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+          renderFeed();
+        });
+      });
+
+      [searchInput, headerSearch, sortSelect].forEach((el) => {
+        el.addEventListener('input', renderFeed);
+        el.addEventListener('change', renderFeed);
+      });
+
+      function clearAllFilters() {
+        activeCat = 'all';
+        searchInput.value = '';
+        headerSearch.value = '';
+        sortSelect.value = 'newest';
+        document.querySelectorAll('.cat-tab').forEach((t, idx) => {
+          t.setAttribute('aria-selected', String(idx === 0));
+          t.className = idx === 0
+            ? 'cat-tab shrink-0 px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer'
+            : 'cat-tab shrink-0 px-3 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+        });
+        renderFeed();
+      }
+      clearFiltersBtn.addEventListener('click', clearAllFilters);
+      document.getElementById('empty-clear-filters-btn').addEventListener('click', clearAllFilters);
+
+      document.getElementById('mark-all-read-btn').addEventListener('click', () => {
+        const label = document.getElementById('mark-all-read-label');
+        label.textContent = 'Marking...';
+        setTimeout(() => {
+          notifications.forEach((n) => { n.unread = false; });
+          label.textContent = 'Mark All as Read';
+          renderFeed();
+          announce('All notifications marked as read.');
+        }, 350);
+      });
+
+      // State Switcher
+      const loadingView = document.getElementById('notif-loading-view');
+      const errorView = document.getElementById('notif-error-view');
+      const emptyView = document.getElementById('notif-empty-view');
+      const mainContent = document.getElementById('notif-main-content');
+
+      document.querySelectorAll('.view-state-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const state = pill.dataset.viewState;
+          document.querySelectorAll('.view-state-pill').forEach((p) => {
+            const active = p.dataset.viewState === state;
+            p.setAttribute('aria-pressed', String(active));
+            p.className = active
+              ? 'view-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+          loadingView.hidden = state !== 'loading';
+          errorView.hidden = state !== 'error';
+          emptyView.hidden = state !== 'empty';
+          mainContent.hidden = state !== 'default';
+        });
+      });
+
+      // Preferences Modal
+      const prefsModal = document.getElementById('prefs-modal');
+      function openPrefs() { prefsModal.hidden = false; }
+      function closePrefs() { prefsModal.hidden = true; }
+      document.getElementById('open-prefs-btn').addEventListener('click', openPrefs);
+      document.getElementById('open-prefs-from-bar').addEventListener('click', openPrefs);
+      document.getElementById('close-prefs-modal').addEventListener('click', closePrefs);
+      document.getElementById('cancel-prefs-btn').addEventListener('click', closePrefs);
+      document.getElementById('save-prefs-btn').addEventListener('click', () => {
+        closePrefs();
+        announce('Notification preferences saved.');
+      });
+
+      document.querySelectorAll('.pref-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const checked = btn.getAttribute('aria-checked') === 'true';
+          const next = !checked;
+          btn.setAttribute('aria-checked', String(next));
+          btn.className = next
+            ? 'pref-toggle w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer'
+            : 'pref-toggle w-11 h-6 rounded-full bg-surface-elevated border border-outline p-0.5 flex items-center justify-start shrink-0 cursor-pointer';
+          const dot = btn.querySelector('span');
+          dot.className = next ? 'w-5 h-5 rounded-full bg-on-primary' : 'w-5 h-5 rounded-full bg-on-surface-muted';
+        });
+      });
+
+      renderFeed();
+    })();
+  </script>
+
+
+</body></html>
