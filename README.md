@@ -1,4 +1,10 @@
-# EdvoSkill
+<p align="center">
+  <img src="public/edvoskill-logo.svg" alt="EdvoSkill logo" width="72" height="72" />
+</p>
+
+<h1 align="center">EdvoSkill</h1>
+
+<p align="center">An AI-enabled learning platform for learners, instructors, and institutions.</p>
 
 EdvoSkill is an AI-enabled learning platform prototype by Velnix Solutions. It brings course discovery, personalized study tools, instructor workflows, and platform administration into one web app.
 
