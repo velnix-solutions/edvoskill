@@ -1,0 +1,607 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assessment Builder — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 3B. Top Builder Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline">Dashboard</span>
+        </a>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <p id="ab-header-title" class="font-headline text-headline-sm text-on-surface truncate">Module 3: State &amp; Architecture Quiz</p>
+            <span id="ab-status-badge" class="px-2.5 py-0.5 rounded-full bg-surface-card border border-outline text-on-surface-muted font-label text-label-sm shrink-0">Draft</span>
+          </div>
+          <p id="ab-save-status" class="font-label text-label-sm text-secondary">All changes saved • Just now</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="open-qbank-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">library_books</span>
+          <span class="hidden sm:inline">Question Bank</span>
+        </button>
+        <button id="open-preview-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+          <span class="hidden sm:inline">Preview Assessment</span>
+        </button>
+        <button id="ab-save-draft-btn" type="button" class="px-3.5 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer">Save Draft</button>
+        <button id="ab-publish-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">Publish Assessment</button>
+      </div>
+    </header>
+
+    <div class="flex-1 max-w-[1440px] w-full mx-auto p-4 sm:p-6 lg:p-8 flex flex-col gap-6">
+
+      <div id="ab-announcer" aria-live="polite" class="sr-only"></div>
+
+      <!-- State Preview Bar -->
+      <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+        <span class="font-label text-label-md text-on-surface-muted">Studio State:</span>
+        <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview assessment builder states">
+          <button type="button" data-ab-state="default" aria-pressed="true" class="ab-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Default 3-Panel</button>
+          <button type="button" data-ab-state="empty" aria-pressed="false" class="ab-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Empty Questions</button>
+          <button type="button" data-ab-state="save-failed" aria-pressed="false" class="ab-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Save Failed</button>
+          <button type="button" data-ab-state="validation" aria-pressed="false" class="ab-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Validation Error</button>
+        </div>
+      </div>
+
+      <!-- Save Failed / Validation Alert -->
+      <div id="ab-alert-banner" hidden class="rounded-lg bg-surface-card border border-error/60 p-4 flex flex-wrap items-center justify-between gap-3" role="alert">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[20px] text-error" aria-hidden="true">error</span>
+          <p id="ab-alert-text" class="font-body text-body-sm text-on-surface">Auto-save failed. Please retry.</p>
+        </div>
+        <button id="ab-alert-dismiss" type="button" class="px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Retry</button>
+      </div>
+
+      <!-- 4. Assessment Overview & Setup -->
+      <section class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="font-headline text-headline-md text-on-surface">Create Your Assessment</h1>
+            <p class="font-body text-body-sm text-on-surface-muted">Build meaningful assessments to evaluate student understanding and learning progress.</p>
+          </div>
+          <span id="ab-derived-summary" class="px-3 py-1 rounded-full bg-surface border border-outline font-label text-label-md text-secondary tabular-nums">4 Questions • 25 Marks • 30 min</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="flex flex-col gap-1">
+            <label for="ab-title-input" class="font-label text-label-sm text-on-surface-muted uppercase">Assessment Title</label>
+            <input id="ab-title-input" type="text" value="Module 3: State &amp; Architecture Quiz" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="ab-course-select" class="font-label text-label-sm text-on-surface-muted uppercase">Associated Course</label>
+            <select id="ab-course-select" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+              <option>Full-Stack Web Engineering</option>
+              <option>AI Agents &amp; Prompt Systems</option>
+              <option>TypeScript System Design</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="ab-type-select" class="font-label text-label-sm text-on-surface-muted uppercase">Assessment Type</label>
+            <select id="ab-type-select" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+              <option>Quiz</option>
+              <option>Practice Test</option>
+              <option>Graded Assessment</option>
+              <option>Final Examination</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label for="ab-duration-input" class="font-label text-label-sm text-on-surface-muted uppercase">Estimated Duration (min)</label>
+            <input id="ab-duration-input" type="number" value="30" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Three-Panel Authoring Workspace -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Left Panel: Question Navigator (3 cols) -->
+        <aside aria-label="Question navigator" class="lg:col-span-3 rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-label text-label-lg text-on-surface">Questions</h2>
+            <button id="add-question-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-sm cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+              <span>Add Question</span>
+            </button>
+          </div>
+
+          <div id="qnav-empty" hidden class="rounded-md bg-surface border border-outline-subtle p-6 text-center flex flex-col items-center gap-2">
+            <span class="material-symbols-outlined text-[28px] text-on-surface-muted" aria-hidden="true">quiz</span>
+            <p class="font-label text-label-md text-on-surface">No Questions Yet</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Add a question or import from Question Bank.</p>
+          </div>
+
+          <div id="qnav-list" class="flex flex-col gap-2"></div>
+        </aside>
+
+        <!-- Center Panel: Question Editor (6 cols) -->
+        <main id="question-editor-panel" class="lg:col-span-6 rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-outline-subtle">
+            <div>
+              <span id="qe-number-label" class="font-label text-label-sm text-highlight uppercase">Question 1</span>
+              <h2 class="font-headline text-headline-sm text-on-surface">Question Editor</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <label for="qe-type-select" class="sr-only">Question type</label>
+              <select id="qe-type-select" class="px-3 py-1.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-label text-label-md">
+                <option value="mcq">Multiple Choice</option>
+                <option value="multi">Multiple Select</option>
+                <option value="tf">True / False</option>
+                <option value="short">Short Answer</option>
+                <option value="long">Long Answer</option>
+                <option value="blank">Fill in the Blanks</option>
+                <option value="match">Matching</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Rich Question Toolbar -->
+          <div class="flex flex-wrap items-center gap-1 p-1.5 rounded-DEFAULT bg-surface border border-outline-subtle" role="toolbar" aria-label="Question formatting">
+            <button type="button" aria-label="Bold" class="p-1.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-card cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_bold</span></button>
+            <button type="button" aria-label="Italic" class="p-1.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-card cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_italic</span></button>
+            <button type="button" aria-label="Bulleted list" class="p-1.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-card cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_list_bulleted</span></button>
+            <button type="button" aria-label="Numbered list" class="p-1.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-card cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_list_numbered</span></button>
+            <button type="button" aria-label="Code block" class="p-1.5 rounded-sm text-on-surface-muted hover:text-on-surface hover:bg-surface-card cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">code</span></button>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label for="qe-prompt" class="font-label text-label-md text-on-surface">Question Prompt</label>
+            <textarea id="qe-prompt" rows="3" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm"></textarea>
+          </div>
+
+          <!-- Dynamic Answer Configuration -->
+          <div id="qe-answer-config" class="rounded-lg bg-surface border border-outline-subtle p-4 flex flex-col gap-3"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="qe-marks" class="font-label text-label-md text-on-surface">Marks Allocation</label>
+              <input id="qe-marks" type="number" min="1" max="100" value="5" class="px-3.5 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="qe-explanation" class="font-label text-label-md text-on-surface">Answer Explanation</label>
+              <input id="qe-explanation" type="text" placeholder="Shown to students after release..." class="px-3.5 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pt-3 border-t border-outline-subtle">
+            <button id="qe-dup-btn" type="button" class="px-3.5 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Duplicate Question</button>
+            <button id="qe-save-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">Save Question</button>
+          </div>
+        </main>
+
+        <!-- Right Panel: Assessment Settings (3 cols) -->
+        <aside aria-label="Assessment settings" class="lg:col-span-3 rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-4">
+          <h2 class="font-label text-label-lg text-on-surface pb-2 border-b border-outline-subtle">Assessment Settings</h2>
+
+          <div class="flex flex-col gap-3 font-body text-body-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Total Questions</span>
+              <span id="set-total-q" class="font-label text-label-md text-on-surface tabular-nums">4</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Total Marks</span>
+              <span id="set-total-marks" class="font-label text-label-md text-secondary tabular-nums">25</span>
+            </div>
+            <div class="flex flex-col gap-1 pt-2 border-t border-outline-subtle">
+              <label for="set-passing" class="font-label text-label-sm text-on-surface-muted uppercase">Passing Score (%)</label>
+              <input id="set-passing" type="number" value="70" class="px-3 py-1.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+            </div>
+            <div class="flex flex-col gap-1">
+              <label for="set-attempts" class="font-label text-label-sm text-on-surface-muted uppercase">Maximum Attempts</label>
+              <select id="set-attempts" class="px-3 py-1.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                <option>2 Attempts</option>
+                <option>1 Attempt</option>
+                <option>Unlimited</option>
+              </select>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-subtle">
+              <span class="font-label text-label-md text-on-surface">Randomize Questions</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="Randomize Questions" class="ab-switch w-10 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end cursor-pointer"><span class="w-4 h-4 rounded-full bg-on-primary"></span></button>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface">Show Results Immediately</span>
+              <button type="button" role="switch" aria-checked="true" aria-label="Show Results Immediately" class="ab-switch w-10 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end cursor-pointer"><span class="w-4 h-4 rounded-full bg-on-primary"></span></button>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. Question Bank Modal -->
+  <div id="qbank-modal" hidden role="dialog" aria-modal="true" aria-labelledby="qbank-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden my-auto flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between">
+        <h2 id="qbank-title" class="font-headline text-headline-sm text-on-surface">Question Bank</h2>
+        <button id="close-qbank-modal" type="button" aria-label="Close question bank" class="text-on-surface-muted hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+      </div>
+      <div class="p-6 flex flex-col gap-4 max-h-[768px] overflow-y-auto" data-stitch-vh="max-h-[768px]===max-h-[75vh]">
+        <div class="rounded-lg bg-surface-card border border-outline p-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="font-label text-label-lg text-on-surface">What is the primary benefit of normalized Redux/Zustand state?</p>
+            <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Multiple Choice • State Management • 5 Marks</p>
+          </div>
+          <button type="button" class="import-qb-btn px-3.5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md shrink-0 cursor-pointer" data-title="What is the primary benefit of normalized state?">Add</button>
+        </div>
+        <div class="rounded-lg bg-surface-card border border-outline p-4 flex items-center justify-between gap-4">
+          <div>
+            <p class="font-label text-label-lg text-on-surface">Explain when to prefer Server Components over Client Components.</p>
+            <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Short Answer • React Architecture • 10 Marks</p>
+          </div>
+          <button type="button" class="import-qb-btn px-3.5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md shrink-0 cursor-pointer" data-title="Explain Server vs Client Components.">Add</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Student Assessment Preview Modal -->
+  <div id="preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sp-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden my-auto flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between">
+        <div>
+          <span class="font-label text-label-sm text-secondary uppercase">Student Preview (Non-Submitting)</span>
+          <h2 id="sp-title" class="font-headline text-headline-sm text-on-surface">Module 3: State &amp; Architecture Quiz</h2>
+        </div>
+        <button id="close-preview-modal" type="button" aria-label="Close student preview" class="text-on-surface-muted hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+      </div>
+      <div class="p-6 flex flex-col gap-4">
+        <p class="font-label text-label-md text-on-surface-muted tabular-nums">Question 1 of 4 • 5 Marks • 30:00 Time Limit</p>
+        <p id="sp-q-prompt" class="font-body text-body-md text-on-surface">Which hook avoids stale closures when updating state based on the previous value?</p>
+        <div class="flex flex-col gap-2">
+          <div class="p-3 rounded-DEFAULT bg-surface-card border border-outline font-body text-body-sm text-on-surface">A. Functional state updater setCount(c =&gt; c + 1)</div>
+          <div class="p-3 rounded-DEFAULT bg-surface-card border border-outline font-body text-body-sm text-on-surface">B. Direct object mutation</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12. Publish Assessment Modal -->
+  <div id="publish-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pub-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between">
+        <h2 id="pub-title" class="font-headline text-headline-sm text-on-surface">Publish Assessment</h2>
+        <button id="close-pub-modal" type="button" aria-label="Close publish dialog" class="text-on-surface-muted hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+      </div>
+      <div class="p-6 flex flex-col gap-4">
+        <div class="rounded-md bg-surface-card border border-outline p-3.5 flex flex-col gap-2 font-body text-body-sm">
+          <div class="flex items-center justify-between"><span class="text-on-surface">Title &amp; Course</span><span class="text-success font-label text-label-sm">Completed</span></div>
+          <div class="flex items-center justify-between"><span class="text-on-surface">Questions &amp; Marks</span><span class="text-success font-label text-label-sm">Completed</span></div>
+          <div class="flex items-center justify-between"><span class="text-on-surface">Timing &amp; Attempts</span><span class="text-success font-label text-label-sm">Completed</span></div>
+        </div>
+        <div class="flex justify-end gap-2.5">
+          <button id="cancel-pub-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Cancel</button>
+          <button id="confirm-pub-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Confirm Publish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const questions = [
+        { id: 1, type: 'mcq', typeLabel: 'Multiple Choice', prompt: 'Which pattern avoids stale closures when updating state based on the previous value?', marks: 5, options: ['Functional state updater setCount(c => c + 1)', 'Direct state mutation', 'Using var inside render'] },
+        { id: 2, type: 'multi', typeLabel: 'Multiple Select', prompt: 'Which of the following are valid reasons to lift state up to a shared ancestor?', marks: 5, options: ['Two sibling components must stay synchronized', 'Deriving values from a single source of truth', 'Avoiding CSS stylesheets'] },
+        { id: 3, type: 'tf', typeLabel: 'True / False', prompt: 'True or False: Context updates re-render every consumer reading that context value.', marks: 5 },
+        { id: 4, type: 'short', typeLabel: 'Short Answer', prompt: 'Describe when to use useReducer instead of useState in a React component.', marks: 10 }
+      ];
+
+      let activeIdx = 0;
+      const qnavList = document.getElementById('qnav-list');
+      const typeSelect = document.getElementById('qe-type-select');
+      const promptInput = document.getElementById('qe-prompt');
+      const marksInput = document.getElementById('qe-marks');
+      const answerConfig = document.getElementById('qe-answer-config');
+
+      function renderNavigator() {
+        qnavList.innerHTML = '';
+        let totalMarks = 0;
+        questions.forEach((q, idx) => {
+          totalMarks += Number(q.marks) || 0;
+          const active = idx === activeIdx;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = active
+            ? 'w-full text-left rounded-md bg-primary/15 border border-primary p-3 flex flex-col gap-1 cursor-pointer'
+            : 'w-full text-left rounded-md bg-surface border border-outline-subtle hover:border-outline p-3 flex flex-col gap-1 cursor-pointer';
+          btn.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm ${active ? 'text-highlight' : 'text-on-surface-muted'}">Q${idx + 1} • ${q.typeLabel}</span>
+              <span class="font-label text-label-sm text-on-surface tabular-nums">${q.marks}m</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface truncate">${q.prompt}</p>
+          `;
+          btn.addEventListener('click', () => {
+            activeIdx = idx;
+            renderNavigator();
+            loadQuestionEditor();
+          });
+          qnavList.appendChild(btn);
+        });
+        document.getElementById('set-total-q').textContent = questions.length;
+        document.getElementById('set-total-marks').textContent = totalMarks;
+        document.getElementById('ab-derived-summary').textContent = questions.length + ' Questions • ' + totalMarks + ' Marks • 30 min';
+      }
+
+      function renderAnswerConfig(type) {
+        if (type === 'mcq' || type === 'multi') {
+          const inputType = type === 'mcq' ? 'radio' : 'checkbox';
+          const q = questions[activeIdx];
+          const opts = q.options || ['Option A', 'Option B', 'Option C'];
+          answerConfig.innerHTML = `
+            <p class="font-label text-label-md text-on-surface">${type === 'mcq' ? 'Answer Options (Select 1 Correct)' : 'Answer Options (Select Multiple Correct)'}</p>
+            ${opts.map((o, i) => `
+              <div class="flex items-center gap-2.5">
+                <input type="${inputType}" name="correct-opt" ${i === 0 ? 'checked' : ''} aria-label="Mark option ${i + 1} correct" class="text-primary focus:ring-primary bg-surface-card border-outline">
+                <input type="text" value="${o}" aria-label="Option ${i + 1} text" class="flex-1 px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm">
+              </div>
+            `).join('')}
+          `;
+        } else if (type === 'tf') {
+          answerConfig.innerHTML = `
+            <p class="font-label text-label-md text-on-surface">Correct Answer</p>
+            <div class="flex items-center gap-4">
+              <label class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface"><input type="radio" name="tf-ans" checked class="text-primary"> True</label>
+              <label class="inline-flex items-center gap-2 font-body text-body-sm text-on-surface"><input type="radio" name="tf-ans" class="text-primary"> False</label>
+            </div>
+          `;
+        } else if (type === 'blank') {
+          answerConfig.innerHTML = `
+            <label for="blank-ans" class="font-label text-label-md text-on-surface">Accepted Blank Answers (comma-separated)</label>
+            <input id="blank-ans" type="text" value="useState, useReducer" class="px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm">
+          `;
+        } else if (type === 'match') {
+          answerConfig.innerHTML = `
+            <p class="font-label text-label-md text-on-surface">Matching Pairs</p>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" value="useState" aria-label="Left item 1" class="px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm">
+              <input type="text" value="Local component state" aria-label="Right match 1" class="px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm">
+            </div>
+          `;
+        } else {
+          answerConfig.innerHTML = `
+            <label for="short-guide" class="font-label text-label-md text-on-surface">Expected Answer / Evaluation Rubric</label>
+            <textarea id="short-guide" rows="2" class="px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm">Award full marks for mentioning complex state transitions or next state depending on previous state.</textarea>
+          `;
+        }
+      }
+
+      function loadQuestionEditor() {
+        const q = questions[activeIdx];
+        if (!q) return;
+        document.getElementById('qe-number-label').textContent = 'Question ' + (activeIdx + 1);
+        typeSelect.value = q.type;
+        promptInput.value = q.prompt;
+        marksInput.value = q.marks;
+        renderAnswerConfig(q.type);
+      }
+
+      typeSelect.addEventListener('change', () => {
+        questions[activeIdx].type = typeSelect.value;
+        questions[activeIdx].typeLabel = typeSelect.options[typeSelect.selectedIndex].text;
+        renderAnswerConfig(typeSelect.value);
+        renderNavigator();
+      });
+
+      document.getElementById('qe-save-btn').addEventListener('click', () => {
+        questions[activeIdx].prompt = promptInput.value.trim() || 'Untitled Question';
+        questions[activeIdx].marks = Number(marksInput.value) || 1;
+        renderNavigator();
+        document.getElementById('ab-save-status').textContent = 'All changes saved • Just now';
+      });
+
+      document.getElementById('add-question-btn').addEventListener('click', () => {
+        questions.push({ id: questions.length + 1, type: 'mcq', typeLabel: 'Multiple Choice', prompt: 'New Question ' + (questions.length + 1), marks: 5, options: ['Option A', 'Option B'] });
+        activeIdx = questions.length - 1;
+        renderNavigator();
+        loadQuestionEditor();
+      });
+
+      document.getElementById('qe-dup-btn').addEventListener('click', () => {
+        const cur = questions[activeIdx];
+        questions.push({ ...cur, id: questions.length + 1, prompt: cur.prompt + ' (Copy)' });
+        activeIdx = questions.length - 1;
+        renderNavigator();
+        loadQuestionEditor();
+      });
+
+      // Modals
+      const qbankModal = document.getElementById('qbank-modal');
+      const previewModal = document.getElementById('preview-modal');
+      const publishModal = document.getElementById('publish-modal');
+
+      document.getElementById('open-qbank-btn').addEventListener('click', () => { qbankModal.hidden = false; });
+      document.getElementById('close-qbank-modal').addEventListener('click', () => { qbankModal.hidden = true; });
+      document.querySelectorAll('.import-qb-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          questions.push({ id: questions.length + 1, type: 'mcq', typeLabel: 'Multiple Choice', prompt: btn.dataset.title, marks: 5, options: ['Option A', 'Option B'] });
+          activeIdx = questions.length - 1;
+          qbankModal.hidden = true;
+          renderNavigator();
+          loadQuestionEditor();
+        });
+      });
+
+      document.getElementById('open-preview-btn').addEventListener('click', () => {
+        document.getElementById('sp-q-prompt').textContent = questions[activeIdx].prompt;
+        previewModal.hidden = false;
+      });
+      document.getElementById('close-preview-modal').addEventListener('click', () => { previewModal.hidden = true; });
+
+      document.getElementById('ab-publish-btn').addEventListener('click', () => { publishModal.hidden = false; });
+      document.getElementById('close-pub-modal').addEventListener('click', () => { publishModal.hidden = true; });
+      document.getElementById('cancel-pub-btn').addEventListener('click', () => { publishModal.hidden = true; });
+      document.getElementById('confirm-pub-btn').addEventListener('click', () => {
+        publishModal.hidden = true;
+        const b = document.getElementById('ab-status-badge');
+        b.textContent = 'Published';
+        b.className = 'px-2.5 py-0.5 rounded-full bg-success/15 border border-success/40 text-success font-label text-label-sm shrink-0';
+      });
+
+      document.querySelectorAll('.ab-switch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const next = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', String(next));
+          sw.className = next
+            ? 'ab-switch w-10 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end cursor-pointer'
+            : 'ab-switch w-10 h-5 rounded-full bg-surface-elevated border border-outline p-0.5 flex items-center justify-start cursor-pointer';
+          sw.querySelector('span').className = next ? 'w-4 h-4 rounded-full bg-on-primary' : 'w-4 h-4 rounded-full bg-on-surface-muted';
+        });
+      });
+
+      // State Switcher
+      const qnavEmpty = document.getElementById('qnav-empty');
+      const alertBanner = document.getElementById('ab-alert-banner');
+      const alertText = document.getElementById('ab-alert-text');
+      document.querySelectorAll('.ab-state-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const state = pill.dataset.abState;
+          document.querySelectorAll('.ab-state-pill').forEach((p) => {
+            const active = p.dataset.abState === state;
+            p.setAttribute('aria-pressed', String(active));
+            p.className = active
+              ? 'ab-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'ab-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+          qnavEmpty.hidden = state !== 'empty';
+          qnavList.hidden = state === 'empty';
+          alertBanner.hidden = state !== 'save-failed' && state !== 'validation';
+          if (state === 'save-failed') alertText.textContent = 'Auto-save failed due to a connection interruption. Please retry.';
+          if (state === 'validation') alertText.textContent = 'Please add a question prompt and assign at least 1 mark before publishing.';
+        });
+      });
+      document.getElementById('ab-alert-dismiss').addEventListener('click', () => { alertBanner.hidden = true; });
+
+      renderNavigator();
+      loadQuestionEditor();
+    })();
+  </script>
+
+
+</body></html>
