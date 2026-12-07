@@ -1,0 +1,842 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Management — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Instructor Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Instructor portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-on-surface-muted mt-0.5">Instructor Portal</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Instructor main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+          <a href="../edvoskill-course-management/EdvoSkillCourseManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">My Courses</span>
+          </a>
+          <a href="../edvoskill-course-management/EdvoSkillCourseManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">folder_managed</span>
+            <span class="sidebar-text">Course Management</span>
+          </a>
+          <a href="../edvoskill-course-builder/EdvoSkillCourseBuilder.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">add_box</span>
+            <span class="sidebar-text">Course Builder</span>
+          </a>
+          <a href="#student-management-workspace" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">groups</span>
+            <span class="sidebar-text">Students</span>
+          </a>
+          <a href="#assessment-builder" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">quiz</span>
+            <span class="sidebar-text">Assessment Builder</span>
+          </a>
+          <a href="#assignments" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+          <a href="#evaluation-workspace" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">rate_review</span>
+            <span class="sidebar-text">Evaluation Workspace</span>
+          </a>
+          <a href="#instructor-analytics" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">analytics</span>
+            <span class="sidebar-text">Instructor Analytics</span>
+          </a>
+          <a href="#live-class-management" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">videocam</span>
+            <span class="sidebar-text">Live Class Management</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#notifications" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+            <span class="sidebar-text">Notifications</span>
+          </a>
+          <a href="#help" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+            <span class="sidebar-text">Help &amp; Support</span>
+          </a>
+          <a href="#settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-text">Profile &amp; Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAc-c1Jp90hkAAd3RHskRctSHSbhKelt5vfYmfuoeUPVJCoOZAWB5aZltSFo45iq4f95nXfAKPEFa3wqu-ZX_SDrsdueuWwdcUFWUdHif2o2naJUbnM0GYcou393ZwZ4WDc1J1XML1o7hYeDgRqIzcgmx5RpTdX7I-Go-Q4HWTZ3bZKNcta6aIjQi778lFCCC_m3anScTlLEBAPkk4bkFKNJ1cj2svimaRpHvcW9Z_7A03RW4JlFLDjDx1GuRkHSg" alt="Dr. Elena Ross" class="w-9 h-9 rounded-full object-cover border border-primary/50 shrink-0">
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Dr. Elena Ross</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Instructor</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html" class="hover:text-on-surface">Instructor Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Students</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Student Management</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search students by name, email, or ID..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Instructor profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAc-c1Jp90hkAAd3RHskRctSHSbhKelt5vfYmfuoeUPVJCoOZAWB5aZltSFo45iq4f95nXfAKPEFa3wqu-ZX_SDrsdueuWwdcUFWUdHif2o2naJUbnM0GYcou393ZwZ4WDc1J1XML1o7hYeDgRqIzcgmx5RpTdX7I-Go-Q4HWTZ3bZKNcta6aIjQi778lFCCC_m3anScTlLEBAPkk4bkFKNJ1cj2svimaRpHvcW9Z_7A03RW4JlFLDjDx1GuRkHSg" alt="Dr. Elena Ross" class="w-8 h-8 rounded-full object-cover">
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Dr. Ross</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted hidden sm:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="student-management-workspace" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-7 max-w-[1440px] w-full mx-auto">
+
+        <div id="sm-announcer" aria-live="polite" class="sr-only"></div>
+
+        <!-- View State Preview Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-surface-muted">Workspace State:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview student management states">
+            <button type="button" data-sm-state="default" aria-pressed="true" class="sm-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Default Directory</button>
+            <button type="button" data-sm-state="loading" aria-pressed="false" class="sm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-sm-state="empty" aria-pressed="false" class="sm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">No Students</button>
+            <button type="button" data-sm-state="denied" aria-pressed="false" class="sm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Permission Denied</button>
+            <button type="button" data-sm-state="error" aria-pressed="false" class="sm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Network Error</button>
+          </div>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="sm-loading-view" hidden class="flex flex-col gap-6 animate-pulse" aria-label="Loading student directory">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+          <div class="h-72 rounded-lg bg-surface-card border border-outline"></div>
+        </section>
+
+        <!-- Network Error State -->
+        <section id="sm-error-view" hidden class="rounded-lg bg-surface-card border border-error/60 p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-error" aria-hidden="true">cloud_off</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Student Directory</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">We could not retrieve student enrollment records right now. Please try again.</p>
+          <button type="button" data-sm-state="default" class="sm-state-pill px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry</button>
+        </section>
+
+        <!-- Permission Denied State -->
+        <section id="sm-denied-view" hidden class="rounded-lg bg-surface-card border border-warning/60 p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-warning" aria-hidden="true">lock</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Access Restricted</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">You do not have instructor permission to view student records for the selected course.</p>
+          <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Back to Dashboard</a>
+        </section>
+
+        <!-- Empty State -->
+        <section id="sm-empty-view" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">groups</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-on-surface">No Students Yet</h2>
+          <p class="font-body text-body-md text-on-surface-muted max-w-lg text-pretty">Students enrolled in your courses will appear here. Start by creating and publishing a course.</p>
+          <a href="../edvoskill-course-management/EdvoSkillCourseManagement.html" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Manage Courses</a>
+        </section>
+
+        <!-- Default Student Management Content -->
+        <div id="sm-main-content" class="flex flex-col gap-7">
+
+          <!-- 4. Page Header -->
+          <section class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background">Student Management</h1>
+              <p class="font-body text-body-md text-on-surface-muted max-w-2xl text-pretty">Monitor enrolled learners, review their progress, and manage student engagement across your courses.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="../edvoskill-course-management/EdvoSkillCourseManagement.html" class="px-4 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md">Manage Courses</a>
+              <button id="open-export-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Export Students</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 5. Student Overview Metrics (4 Cards) -->
+          <section aria-label="Student overview metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Total Students</span>
+                <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">groups</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">116</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Unique enrolled learners</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Active Students</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">trending_up</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">94</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Active in last 7 days</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Requiring Attention</span>
+                <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">priority_high</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">6</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Inactive 5+ days</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Pending Enrollments</span>
+                <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">person_add</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">2</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Awaiting approval</p>
+            </div>
+          </section>
+
+          <!-- 6. Course-Based Student Filters -->
+          <section aria-label="Filter students" class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-3 items-center">
+              <div class="relative xl:col-span-3">
+                <label for="sm-search" class="sr-only">Search students</label>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="sm-search" type="search" placeholder="Search name, email, or ID..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+              </div>
+
+              <div class="xl:col-span-3">
+                <label for="sm-course-filter" class="sr-only">Filter by course</label>
+                <select id="sm-course-filter" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                  <option value="all">All Courses</option>
+                  <option value="Full-Stack Web Engineering">Full-Stack Web Engineering</option>
+                  <option value="AI Agents &amp; Prompt Systems">AI Agents &amp; Prompt Systems</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-2">
+                <label for="sm-status-filter" class="sr-only">Filter by enrollment status</label>
+                <select id="sm-status-filter" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                  <option value="all">All Statuses</option>
+                  <option value="active">Active</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                  <option value="suspended">Suspended</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-2">
+                <label for="sm-sort" class="sr-only">Sort students</label>
+                <select id="sm-sort" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                  <option value="recent">Recently Enrolled</option>
+                  <option value="alpha">Name A–Z</option>
+                  <option value="high">Highest Progress</option>
+                  <option value="low">Lowest Progress</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-2 flex justify-end">
+                <button id="sm-clear-btn" type="button" class="w-full xl:w-auto px-3.5 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Clear Filters</button>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-subtle">
+              <span id="sm-results-count" class="font-label text-label-md text-on-surface-muted tabular-nums">5 students shown</span>
+            </div>
+          </section>
+
+          <!-- 7. Student Directory Table (Desktop/Tablet) -->
+          <section id="sm-table-wrap" aria-label="Student directory" class="hidden md:block rounded-lg bg-surface-card border border-outline overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[900px]">
+              <thead>
+                <tr class="border-b border-outline bg-surface font-label text-label-md text-on-surface-muted">
+                  <th class="py-3.5 px-4">Student</th>
+                  <th class="py-3.5 px-4">Course</th>
+                  <th class="py-3.5 px-4">Enrollment Date</th>
+                  <th class="py-3.5 px-4">Progress</th>
+                  <th class="py-3.5 px-4">Last Activity</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="sm-table-body" class="divide-y divide-outline-subtle font-body text-body-sm"></tbody>
+            </table>
+          </section>
+
+          <!-- Mobile Student Cards -->
+          <section id="sm-mobile-cards" aria-label="Student directory cards" class="md:hidden flex flex-col gap-3"></section>
+
+          <!-- No Search Results -->
+          <section id="sm-no-results" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-[36px] text-on-surface-muted" aria-hidden="true">search_off</span>
+            <h2 class="font-headline text-headline-sm text-on-surface">No Students Found</h2>
+            <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">No enrolled students match your current search or filters.</p>
+            <button id="sm-empty-reset-btn" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Clear Filters</button>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 8, 9, 10, 11. Student Profile & Progress Detail Modal -->
+  <div id="student-detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sd-modal-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-3xl rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden my-auto flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div id="sd-avatar" class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg flex items-center justify-center">AJ</div>
+          <div>
+            <h2 id="sd-modal-title" class="font-headline text-headline-sm text-on-surface">Alex Johnson</h2>
+            <p id="sd-modal-sub" class="font-body text-body-sm text-on-surface-muted tabular-nums">STU-2026-0418 • alex.johnson@edvoskill.example</p>
+          </div>
+        </div>
+        <button id="close-sd-modal" type="button" aria-label="Close student profile" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-6 max-h-[798px] overflow-y-auto" data-stitch-vh="max-h-[798px]===max-h-[78vh]">
+        <!-- Course Progress Breakdown -->
+        <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 id="sd-course-title" class="font-label text-label-lg text-on-surface">Full-Stack Web Engineering</h3>
+            <span id="sd-progress-pct" class="font-headline text-headline-sm text-secondary tabular-nums">84%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+            <div id="sd-progress-bar" class="h-full bg-secondary rounded-full w-[84%]"></div>
+          </div>
+          <div class="grid grid-cols-3 gap-3 pt-2 font-body text-body-sm">
+            <div>
+              <p class="text-on-surface-muted">Lessons</p>
+              <p class="font-label text-label-md text-on-surface tabular-nums">35 / 42 completed</p>
+            </div>
+            <div>
+              <p class="text-on-surface-muted">Assessments</p>
+              <p class="font-label text-label-md text-on-surface tabular-nums">3 / 4 passed</p>
+            </div>
+            <div>
+              <p class="text-on-surface-muted">Assignments</p>
+              <p class="font-label text-label-md text-on-surface">1 pending review</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Activity Timeline -->
+        <div class="flex flex-col gap-3">
+          <h3 class="font-label text-label-lg text-on-surface">Recent Activity Timeline</h3>
+          <div class="rounded-lg bg-surface-card border border-outline divide-y divide-outline-subtle font-body text-body-sm">
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span class="text-on-surface">Submitted Module 3 Lab Assignment</span>
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums">2 hrs ago</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span class="text-on-surface">Completed Lesson 35: State Normalization</span>
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Yesterday</span>
+            </div>
+            <div class="p-3.5 flex items-center justify-between gap-3">
+              <span class="text-on-surface">Enrolled in Full-Stack Web Engineering</span>
+              <span class="font-label text-label-sm text-on-surface-muted tabular-nums">Oct 12, 2026</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enrollment Management Actions -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-outline-subtle">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-enroll-action="suspend" class="sd-enroll-btn px-3.5 py-2 rounded-DEFAULT bg-surface-card border border-outline text-warning hover:border-warning font-label text-label-md cursor-pointer">Suspend Enrollment</button>
+            <button type="button" data-enroll-action="remove" class="sd-enroll-btn px-3.5 py-2 rounded-DEFAULT bg-surface-card border border-outline text-error hover:border-error font-label text-label-md cursor-pointer">Remove from Course</button>
+          </div>
+          <button id="sd-message-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">mail</span>
+            <span>Send Message</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enrollment Confirmation Dialog -->
+  <div id="enroll-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="ec-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between">
+        <h2 id="ec-title" class="font-headline text-headline-sm text-on-surface">Confirm Enrollment Action</h2>
+        <button id="close-ec-modal" type="button" aria-label="Close confirmation dialog" class="text-on-surface-muted hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+      </div>
+      <div class="p-6 flex flex-col gap-4">
+        <p id="ec-desc" class="font-body text-body-sm text-on-surface-muted text-pretty"></p>
+        <div class="flex justify-end gap-2.5">
+          <button id="cancel-ec-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Cancel</button>
+          <button id="proceed-ec-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Export Students Modal -->
+  <div id="export-modal" hidden role="dialog" aria-modal="true" aria-labelledby="export-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between">
+        <h2 id="export-title" class="font-headline text-headline-sm text-on-surface">Export Students</h2>
+        <button id="close-export-modal" type="button" aria-label="Close export dialog" class="text-on-surface-muted hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+      </div>
+      <div class="p-6 flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="export-format" class="font-label text-label-md text-on-surface">Export Format</label>
+          <select id="export-format" class="px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm">
+            <option>CSV (.csv)</option>
+            <option>Excel (.xlsx)</option>
+          </select>
+        </div>
+        <p id="export-status-msg" hidden class="font-label text-label-md text-success">Export request queued for authorized download.</p>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button id="cancel-export-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Close</button>
+          <button id="confirm-export-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Start Export</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const students = [
+        { id: 'STU-2026-0418', initials: 'AJ', name: 'Alex Johnson', email: 'alex.johnson@edvoskill.example', course: 'Full-Stack Web Engineering', enrolled: 'Oct 12, 2026', enrolledOrder: 20261012, progress: 84, lastActivity: '2 hrs ago', status: 'active' },
+        { id: 'STU-2026-0512', initials: 'ML', name: 'Maya Lin', email: 'maya.lin@edvoskill.example', course: 'Full-Stack Web Engineering', enrolled: 'Oct 18, 2026', enrolledOrder: 20261018, progress: 92, lastActivity: '12 mins ago', status: 'active' },
+        { id: 'STU-2026-0604', initials: 'LP', name: 'Liam Patel', email: 'liam.patel@edvoskill.example', course: 'AI Agents & Prompt Systems', enrolled: 'Nov 02, 2026', enrolledOrder: 20261102, progress: 48, lastActivity: '6 days ago', status: 'active' },
+        { id: 'STU-2026-0719', initials: 'SG', name: 'Sofia Garcia', email: 'sofia.garcia@edvoskill.example', course: 'AI Agents & Prompt Systems', enrolled: 'Dec 05, 2026', enrolledOrder: 20261205, progress: 0, lastActivity: 'Pending approval', status: 'pending' },
+        { id: 'STU-2026-0389', initials: 'NK', name: 'Noah Kim', email: 'noah.kim@edvoskill.example', course: 'Full-Stack Web Engineering', enrolled: 'Sep 05, 2026', enrolledOrder: 20260905, progress: 100, lastActivity: 'Nov 28, 2026', status: 'completed' }
+      ];
+
+      let activeStudent = students[0];
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openMobileBtn = document.getElementById('open-mobile-sidebar');
+      const closeMobileBtn = document.getElementById('close-mobile-sidebar');
+      const collapseBtn = document.getElementById('collapse-sidebar-btn');
+      const collapseIcon = document.getElementById('collapse-icon');
+      const announcer = document.getElementById('sm-announcer');
+
+      function announce(msg) { if (announcer) announcer.textContent = msg; }
+
+      if (openMobileBtn) {
+        openMobileBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeMobileSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !isCollapsed);
+          document.querySelectorAll('.sidebar-text').forEach((el) => {
+            el.classList.toggle('hidden', isCollapsed);
+          });
+          collapseIcon.textContent = isCollapsed ? 'chevron_right' : 'chevron_left';
+        });
+      }
+
+      const statusBadge = {
+        active: { label: 'Active', cls: 'bg-success/15 border border-success/40 text-success' },
+        pending: { label: 'Pending', cls: 'bg-warning/15 border border-warning/40 text-warning' },
+        completed: { label: 'Completed', cls: 'bg-secondary-container text-on-secondary-container' },
+        suspended: { label: 'Suspended', cls: 'bg-surface border border-error/60 text-error' }
+      };
+
+      const tbody = document.getElementById('sm-table-body');
+      const mobileCards = document.getElementById('sm-mobile-cards');
+      const tableWrap = document.getElementById('sm-table-wrap');
+      const noResults = document.getElementById('sm-no-results');
+      const resultsCount = document.getElementById('sm-results-count');
+      const searchInput = document.getElementById('sm-search');
+      const headerSearch = document.getElementById('header-search');
+      const courseFilter = document.getElementById('sm-course-filter');
+      const statusFilter = document.getElementById('sm-status-filter');
+      const sortSelect = document.getElementById('sm-sort');
+
+      function renderStudents() {
+        const q = (searchInput.value || headerSearch.value || '').trim().toLowerCase();
+        const crs = courseFilter.value;
+        const st = statusFilter.value;
+        const sort = sortSelect.value;
+
+        let list = students.filter((s) => {
+          const matchQ = !q || s.name.toLowerCase().includes(q) || s.email.toLowerCase().includes(q) || s.id.toLowerCase().includes(q);
+          const matchCrs = crs === 'all' || s.course === crs;
+          const matchSt = st === 'all' || s.status === st;
+          return matchQ && matchCrs && matchSt;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'alpha') return a.name.localeCompare(b.name);
+          if (sort === 'high') return b.progress - a.progress;
+          if (sort === 'low') return a.progress - b.progress;
+          return b.enrolledOrder - a.enrolledOrder;
+        });
+
+        resultsCount.textContent = list.length + ' students shown';
+        tbody.innerHTML = '';
+        mobileCards.innerHTML = '';
+
+        if (list.length === 0) {
+          tableWrap.classList.add('md:hidden');
+          mobileCards.hidden = true;
+          noResults.hidden = false;
+          return;
+        }
+        tableWrap.classList.remove('md:hidden');
+        mobileCards.hidden = false;
+        noResults.hidden = true;
+
+        list.forEach((s) => {
+          const b = statusBadge[s.status];
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-surface/60';
+          tr.innerHTML = `
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">${s.initials}</span>
+                <div>
+                  <p class="font-label text-label-md text-on-surface">${s.name}</p>
+                  <p class="font-label text-label-sm text-on-surface-muted tabular-nums">${s.id}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-on-surface-muted">${s.course}</td>
+            <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">${s.enrolled}</td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2">
+                <div class="w-20 h-1.5 rounded-full bg-surface-elevated overflow-hidden"><div class="h-full bg-secondary rounded-full" style="width:${s.progress}%"></div></div>
+                <span class="font-label text-label-sm text-on-surface tabular-nums">${s.progress}%</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">${s.lastActivity}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${b.cls}">${b.label}</span></td>
+            <td class="py-3.5 px-4 text-right">
+              <div class="inline-flex items-center gap-2">
+                ${s.status === 'pending' ? `<button type="button" data-enroll="approve" data-id="${s.id}" class="px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-sm cursor-pointer">Approve</button>` : ''}
+                <button type="button" data-view-student="${s.id}" class="font-label text-label-md text-highlight hover:underline cursor-pointer">Profile</button>
+              </div>
+            </td>
+          `;
+          tbody.appendChild(tr);
+
+          const card = document.createElement('article');
+          card.className = 'rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-3';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3">
+                <span class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container font-label text-label-md flex items-center justify-center shrink-0">${s.initials}</span>
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">${s.name}</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">${s.course}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${b.cls}">${b.label}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 font-body text-body-sm text-on-surface-muted tabular-nums">
+              <span>Progress: ${s.progress}%</span>
+              <span>${s.lastActivity}</span>
+            </div>
+            <div class="flex items-center justify-end gap-2 pt-2 border-t border-outline-subtle">
+              <button type="button" data-view-student="${s.id}" class="px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">View Profile</button>
+            </div>
+          `;
+          mobileCards.appendChild(card);
+        });
+      }
+
+      [searchInput, headerSearch, courseFilter, statusFilter, sortSelect].forEach((el) => {
+        el.addEventListener('input', renderStudents);
+        el.addEventListener('change', renderStudents);
+      });
+
+      function clearFilters() {
+        searchInput.value = '';
+        headerSearch.value = '';
+        courseFilter.value = 'all';
+        statusFilter.value = 'all';
+        sortSelect.value = 'recent';
+        renderStudents();
+      }
+      document.getElementById('sm-clear-btn').addEventListener('click', clearFilters);
+      document.getElementById('sm-empty-reset-btn').addEventListener('click', clearFilters);
+
+      // Student Profile Modal & Enrollment Confirmation
+      const sdModal = document.getElementById('student-detail-modal');
+      const ecModal = document.getElementById('enroll-confirm-modal');
+
+      document.getElementById('sm-main-content').addEventListener('click', (e) => {
+        const viewBtn = e.target.closest('button[data-view-student]');
+        if (viewBtn) {
+          const s = students.find((x) => x.id === viewBtn.dataset.viewStudent);
+          if (!s) return;
+          activeStudent = s;
+          document.getElementById('sd-avatar').textContent = s.initials;
+          document.getElementById('sd-modal-title').textContent = s.name;
+          document.getElementById('sd-modal-sub').textContent = s.id + ' • ' + s.email;
+          document.getElementById('sd-course-title').textContent = s.course;
+          document.getElementById('sd-progress-pct').textContent = s.progress + '%';
+          document.getElementById('sd-progress-bar').style.width = s.progress + '%';
+          sdModal.hidden = false;
+        }
+
+        const enrBtn = e.target.closest('button[data-enroll]');
+        if (enrBtn) {
+          const s = students.find((x) => x.id === enrBtn.dataset.id);
+          if (!s) return;
+          activeStudent = s;
+          document.getElementById('ec-title').textContent = 'Approve Enrollment';
+          document.getElementById('ec-desc').textContent = 'Approve enrollment for ' + s.name + ' in ' + s.course + '?';
+          ecModal.hidden = false;
+        }
+      });
+
+      document.querySelectorAll('.sd-enroll-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          sdModal.hidden = true;
+          const act = btn.dataset.enrollAction;
+          document.getElementById('ec-title').textContent = act === 'suspend' ? 'Suspend Enrollment' : 'Remove Student from Course';
+          document.getElementById('ec-desc').textContent = (act === 'suspend' ? 'Suspend ' : 'Remove ') + activeStudent.name + ' from ' + activeStudent.course + '?';
+          ecModal.hidden = false;
+        });
+      });
+
+      document.getElementById('close-sd-modal').addEventListener('click', () => { sdModal.hidden = true; });
+      document.getElementById('close-ec-modal').addEventListener('click', () => { ecModal.hidden = true; });
+      document.getElementById('cancel-ec-btn').addEventListener('click', () => { ecModal.hidden = true; });
+      document.getElementById('proceed-ec-btn').addEventListener('click', () => {
+        ecModal.hidden = true;
+        announce('Enrollment action confirmed.');
+      });
+
+      // Export Modal
+      const exportModal = document.getElementById('export-modal');
+      document.getElementById('open-export-btn').addEventListener('click', () => {
+        document.getElementById('export-status-msg').hidden = true;
+        exportModal.hidden = false;
+      });
+      document.getElementById('close-export-modal').addEventListener('click', () => { exportModal.hidden = true; });
+      document.getElementById('cancel-export-btn').addEventListener('click', () => { exportModal.hidden = true; });
+      document.getElementById('confirm-export-btn').addEventListener('click', () => {
+        document.getElementById('export-status-msg').hidden = false;
+        announce('Student export started.');
+      });
+
+      // State Switcher
+      const loadingView = document.getElementById('sm-loading-view');
+      const errorView = document.getElementById('sm-error-view');
+      const deniedView = document.getElementById('sm-denied-view');
+      const emptyView = document.getElementById('sm-empty-view');
+      const mainContent = document.getElementById('sm-main-content');
+
+      document.querySelectorAll('.sm-state-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const state = pill.dataset.smState;
+          document.querySelectorAll('.sm-state-pill').forEach((p) => {
+            const active = p.dataset.smState === state;
+            p.setAttribute('aria-pressed', String(active));
+            p.className = active
+              ? 'sm-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'sm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+          loadingView.hidden = state !== 'loading';
+          errorView.hidden = state !== 'error';
+          deniedView.hidden = state !== 'denied';
+          emptyView.hidden = state !== 'empty';
+          mainContent.hidden = state !== 'default';
+        });
+      });
+
+      renderStudents();
+    })();
+  </script>
+
+
+</body></html>
