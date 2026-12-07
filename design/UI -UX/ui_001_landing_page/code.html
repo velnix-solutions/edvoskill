@@ -1,0 +1,1076 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EdvoSkill — AI-Powered Learning Platform by Velnix Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ambient-violet {
+      background: radial-gradient(circle at 50% 50%, rgba(112, 71, 255, 0.18) 0%, rgba(8, 13, 27, 0) 70%);
+    }
+    .ambient-cyan {
+      background: radial-gradient(circle at 50% 50%, rgba(25, 198, 210, 0.14) 0%, rgba(8, 13, 27, 0) 70%);
+    }
+    .cta-gradient {
+      background: linear-gradient(135deg, rgba(50, 0, 153, 0.55) 0%, rgba(21, 29, 53, 0.95) 55%, rgba(0, 54, 58, 0.45) 100%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-background/85 backdrop-blur-md border-b border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <!-- Brand -->
+        <a href="#home" class="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT px-1 py-1">
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect width="32" height="32" rx="8" fill="#7047FF"></rect>
+            <path d="M9 11.5L16 8L23 11.5L16 15L9 11.5Z" fill="#F1F4FF"></path>
+            <path d="M9 16.5L16 20L23 16.5" stroke="#19C6D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M9 21L16 24.5L23 21" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-on-background tracking-tight">EdvoSkill</span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+          <a href="#home" class="font-label text-label-lg text-on-background hover:text-highlight transition-colors duration-state-change">Home</a>
+          <a href="#features" class="font-label text-label-lg text-on-surface-muted hover:text-on-background transition-colors duration-state-change">Explore Courses</a>
+          <a href="#audiences" class="font-label text-label-lg text-on-surface-muted hover:text-on-background transition-colors duration-state-change">Students</a>
+          <a href="#audiences" class="font-label text-label-lg text-on-surface-muted hover:text-on-background transition-colors duration-state-change">Instructors</a>
+          <a href="#how-it-works" class="font-label text-label-lg text-on-surface-muted hover:text-on-background transition-colors duration-state-change">About</a>
+        </nav>
+
+        <!-- Auth Actions + Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a href="#cta" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Login</span>
+          </a>
+          <a href="#cta" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight transition-colors duration-state-change shadow-md shadow-primary/25 cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign Up</span>
+          </a>
+          <button id="mobile-menu-btn" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card text-on-surface-card border border-outline hover:bg-surface-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="Mobile navigation" class="hidden lg:hidden border-t border-outline bg-surface px-4 py-4">
+        <div class="flex flex-col gap-2">
+          <a href="#home" class="px-3 py-2 rounded-DEFAULT font-label text-label-lg text-on-background bg-surface-card">Home</a>
+          <a href="#features" class="px-3 py-2 rounded-DEFAULT font-label text-label-lg text-on-surface-muted hover:text-on-background hover:bg-surface-card">Explore Courses</a>
+          <a href="#audiences" class="px-3 py-2 rounded-DEFAULT font-label text-label-lg text-on-surface-muted hover:text-on-background hover:bg-surface-card">Students</a>
+          <a href="#audiences" class="px-3 py-2 rounded-DEFAULT font-label text-label-lg text-on-surface-muted hover:text-on-background hover:bg-surface-card">Instructors</a>
+          <a href="#how-it-works" class="px-3 py-2 rounded-DEFAULT font-label text-label-lg text-on-surface-muted hover:text-on-background hover:bg-surface-card">About</a>
+          <a href="#cta" class="px-3 py-2 rounded-DEFAULT font-label text-label-lg text-on-surface-muted hover:text-on-background hover:bg-surface-card">Login</a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- Hero Section -->
+      <section id="home" class="relative py-16 lg:py-24 overflow-hidden">
+        <div class="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 ambient-violet" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute top-24 right-0 w-96 h-96 ambient-cyan" aria-hidden="true"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-surface-card border border-outline">
+              <span class="w-2 h-2 rounded-full bg-secondary" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md uppercase tracking-wider text-highlight">AI-POWERED LEARNING PLATFORM</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-headline text-display-xl-mobile lg:text-display-xl text-on-background text-balance">Learn Beyond Limits. Build Your Future.</h1>
+
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose">One intelligent learning platform to discover courses, develop skills, connect with instructors, and experience personalized AI-powered learning.</p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#cta" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight transition-colors duration-state-change shadow-lg shadow-primary/30 cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Start Learning</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#gallery" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-surface-card text-on-surface-card border border-outline hover:bg-surface-elevated hover:border-highlight/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary transition-colors duration-state-change cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Courses</span>
+              </a>
+            </div>
+
+            <div class="pt-4 border-t border-outline-subtle grid grid-cols-3 gap-4">
+              <div>
+                <p class="font-headline text-headline-sm text-on-background tabular-nums">120K+</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Active Learners</p>
+              </div>
+              <div>
+                <p class="font-headline text-headline-sm text-secondary tabular-nums">94%</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Completion Lift</p>
+              </div>
+              <div>
+                <p class="font-headline text-headline-sm text-highlight tabular-nums">450+</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Expert Cohorts</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Realistic Student Dashboard Mockup -->
+          <div class="lg:col-span-7">
+            <div class="relative rounded-xl bg-surface border border-outline p-4 sm:p-6 shadow-2xl">
+              <!-- Window Chrome -->
+              <div class="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-outline-subtle">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-md bg-primary/20 border border-primary/40 flex items-center justify-center text-highlight">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">Welcome back, Maya Chen</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Fall Semester • Computer Science Track</p>
+                  </div>
+                </div>
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30">
+                  <span class="w-1.5 h-1.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md tabular-nums">14-Day Streak</span>
+                </span>
+              </div>
+
+              <!-- Dashboard Grid -->
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <!-- Active Courses -->
+                <div class="md:col-span-7 bg-surface-card border border-outline rounded-lg p-4 flex flex-col gap-3">
+                  <div class="flex items-center justify-between">
+                    <h2 class="font-label text-label-lg text-on-surface-card">Active Courses</h2>
+                    <span class="font-label text-label-md text-highlight tabular-nums">3 Enrolled</span>
+                  </div>
+
+                  <!-- Course 1 -->
+                  <div class="p-3 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-lg text-on-surface">Applied Machine Learning</span>
+                      <span class="font-label text-label-md text-secondary tabular-nums">78%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+                      <div class="h-full bg-primary rounded-full" style="width: 78%"></div>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-muted">Module 6: Neural Optimization • 2h 15m left</p>
+                  </div>
+
+                  <!-- Course 2 -->
+                  <div class="p-3 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-2">
+                    <div class="flex items-center justify-between gap-2">
+                      <span class="font-label text-label-lg text-on-surface">Distributed Cloud Systems</span>
+                      <span class="font-label text-label-md text-secondary tabular-nums">64%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+                      <div class="h-full bg-secondary rounded-full" style="width: 64%"></div>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-muted">Module 4: Consensus Protocols • Lab Ready</p>
+                  </div>
+                </div>
+
+                <!-- Learning Activity Chart -->
+                <div class="md:col-span-5 bg-surface-card border border-outline rounded-lg p-4 flex flex-col justify-between gap-3">
+                  <div class="flex items-center justify-between">
+                    <h2 class="font-label text-label-lg text-on-surface-card">Weekly Activity</h2>
+                    <span class="font-label text-label-md text-secondary tabular-nums">14.5 hrs</span>
+                  </div>
+
+                  <div class="flex items-end justify-between gap-2 h-28 pt-2">
+                    <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full rounded-sm bg-primary/50" style="height: 45%"></div>
+                      <span class="font-label text-label-md text-on-surface-muted">M</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full rounded-sm bg-primary/70" style="height: 68%"></div>
+                      <span class="font-label text-label-md text-on-surface-muted">T</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full rounded-sm bg-secondary" style="height: 92%"></div>
+                      <span class="font-label text-label-md text-on-surface-muted">W</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full rounded-sm bg-primary" style="height: 76%"></div>
+                      <span class="font-label text-label-md text-on-surface-muted">T</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full rounded-sm bg-primary/80" style="height: 60%"></div>
+                      <span class="font-label text-label-md text-on-surface-muted">F</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full rounded-sm bg-secondary/80" style="height: 84%"></div>
+                      <span class="font-label text-label-md text-on-surface-muted">S</span>
+                    </div>
+                    <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                      <div class="w-full rounded-sm bg-highlight/60" style="height: 40%"></div>
+                      <span class="font-label text-label-md text-on-surface-muted">S</span>
+                    </div>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">+18% vs last week</p>
+                </div>
+
+                <!-- Upcoming Assignments -->
+                <div class="md:col-span-6 bg-surface-card border border-outline rounded-lg p-4 flex flex-col gap-2.5">
+                  <div class="flex items-center justify-between">
+                    <h2 class="font-label text-label-lg text-on-surface-card">Upcoming Assignments</h2>
+                    <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">schedule</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 py-1.5 border-b border-outline-subtle">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Backprop Lab 4</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Applied ML</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary/20 text-highlight font-label text-label-md tabular-nums">Tomorrow</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2 pt-1">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Raft Consensus Quiz</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Distributed Systems</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface-elevated text-on-surface-muted font-label text-label-md tabular-nums">Fri 5 PM</span>
+                  </div>
+                </div>
+
+                <!-- AI Learning Assistant Preview -->
+                <div class="md:col-span-6 bg-surface-card border border-primary/40 rounded-lg p-4 flex flex-col justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">auto_awesome</span>
+                    </span>
+                    <span class="font-label text-label-lg text-on-surface">EdvoAI Copilot</span>
+                    <span class="ml-auto font-label text-label-md text-secondary">Online</span>
+                  </div>
+                  <p class="font-body text-body-sm text-on-surface-muted">
+                    “Ready to review <span class="text-on-surface font-medium">L2 Regularization</span> before your Backprop Lab 4 deadline?”
+                  </p>
+                  <div class="flex items-center gap-2">
+                    <span class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-outline text-highlight font-label text-label-md">Summarize Lecture 6</span>
+                    <span class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-outline text-secondary font-label text-label-md">Practice Quiz</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platform Features (6 Visually Distinctive Sections) -->
+      <section id="features" class="py-16 lg:py-24 bg-surface border-y border-outline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase tracking-widest text-secondary">PLATFORM CAPABILITIES</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
+              Every Tool Needed to Teach, Learn, and Measure Mastery
+            </h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty">
+              Built as a cohesive dark-mode workspace where AI guidance, live instruction, and real-time analytics live side by side.
+            </p>
+          </div>
+
+          <!-- Varied Bento Grid for 6 Features -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+
+            <!-- Feature 1: AI Learning Assistant (Wide 7-col) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-7 bg-surface-card border border-outline rounded-lg p-6 flex flex-col justify-between gap-6">
+              <div class="flex items-start justify-between gap-4">
+                <div class="flex flex-col gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-highlight font-label text-label-md uppercase tracking-wider">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+                    AI Learning Assistant
+                  </span>
+                  <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-card">Instant Answers Grounded in Your Syllabus</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose">
+                    Ask questions mid-lecture and receive step-by-step explanations linked directly to timestamps, slides, and reading notes.
+                  </p>
+                </div>
+              </div>
+              <div class="bg-surface-elevated border border-outline-subtle rounded-md p-4 flex flex-col gap-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-md">Student</span>
+                  <span class="font-body text-body-sm text-on-surface">Why does batch norm stabilize deeper layers?</span>
+                </div>
+                <div class="flex items-start gap-2 pt-2 border-t border-outline-subtle">
+                  <span class="px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md shrink-0">EdvoAI</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">It normalizes mini-batch activations, smoothing the loss landscape. <span class="text-secondary">Ref: Lecture 05 (14:20)</span></span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 2: Smart Course Management (5-col) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-5 bg-surface-card border border-outline rounded-lg p-6 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-secondary font-label text-label-md uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">account_tree</span>
+                  Smart Course Management
+                </span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-card">Structured Modules, Zero Friction</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">
+                  Organize video lessons, code labs, and reading packets with automated prerequisite pacing.
+                </p>
+              </div>
+              <div class="bg-surface-elevated border border-outline-subtle rounded-md p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="inline-flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-success" aria-hidden="true">check_circle</span> 1. Linear Algebra Primer</span>
+                  <span class="font-label text-label-md text-on-surface-muted tabular-nums">100%</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="inline-flex items-center gap-2 text-on-surface"><span class="material-symbols-outlined text-[16px] text-primary" aria-hidden="true">play_circle</span> 2. Gradient Descent Lab</span>
+                  <span class="font-label text-label-md text-highlight tabular-nums">In Progress</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="inline-flex items-center gap-2 text-on-surface-muted"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">lock</span> 3. Transformer Attention</span>
+                  <span class="font-label text-label-md text-on-surface-muted">Unlocks Fri</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 3: Interactive Assessments (4-col) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 bg-surface-card border border-outline rounded-lg p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-highlight font-label text-label-md uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">quiz</span>
+                  Interactive Assessments
+                </span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Adaptive Quizzes &amp; Code Checks</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Auto-graded rubrics with instant diagnostic hints when a learner gets stuck.
+                </p>
+              </div>
+              <div class="bg-surface-elevated border border-outline-subtle rounded-md p-3.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface">Q3: Time Complexity</span>
+                  <span class="font-label text-label-md text-success tabular-nums">Passed 10/10</span>
+                </div>
+                <div class="px-3 py-2 rounded-sm bg-background border border-outline-subtle font-label text-label-md text-secondary">
+                  O(n log n) — Optimal merge sort
+                </div>
+              </div>
+            </article>
+
+            <!-- Feature 4: Learning Analytics (4-col) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 bg-surface-card border border-outline rounded-lg p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-secondary font-label text-label-md uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">monitoring</span>
+                  Learning Analytics
+                </span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Real-Time Mastery Telemetry</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Track retention velocity, topic bottlenecks, and cohort readiness at a glance.
+                </p>
+              </div>
+              <div class="bg-surface-elevated border border-outline-subtle rounded-md p-3.5 flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface-muted">Concept Retention</span>
+                  <span class="font-label text-label-md text-secondary tabular-nums">89.4%</span>
+                </div>
+                <svg class="w-full h-14" viewBox="0 0 220 50" fill="none" aria-hidden="true">
+                  <path d="M5 42 C40 38, 65 24, 95 28 C125 32, 155 12, 215 8" stroke="#19C6D2" stroke-width="2.5" stroke-linecap="round"></path>
+                  <path d="M5 42 C40 38, 65 24, 95 28 C125 32, 155 12, 215 8 L215 48 L5 48 Z" fill="#19C6D2" fill-opacity="0.12"></path>
+                </svg>
+              </div>
+            </article>
+
+            <!-- Feature 5: Live Virtual Classrooms (4-col) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-4 bg-surface-card border border-outline rounded-lg p-6 flex flex-col justify-between gap-5">
+              <div class="flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-highlight font-label text-label-md uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">videocam</span>
+                  Live Virtual Classrooms
+                </span>
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">HD Seminars &amp; Breakouts</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">
+                  Low-latency video rooms with shared whiteboards and automated AI summaries.
+                </p>
+              </div>
+              <div class="bg-surface-elevated border border-outline-subtle rounded-md p-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-secondary" aria-hidden="true"></span>
+                  <span class="font-label text-label-md text-on-surface">Cohort Room B</span>
+                </div>
+                <span class="px-2.5 py-0.5 rounded-full bg-primary/20 text-highlight font-label text-label-md tabular-nums">42 Live</span>
+              </div>
+            </article>
+
+            <!-- Feature 6: Personalized Recommendations (Full 12-col horizontal strip) -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="md:col-span-12 bg-surface-card border border-outline rounded-lg p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+              <div class="lg:col-span-6 flex flex-col gap-2">
+                <span class="inline-flex items-center gap-1.5 text-secondary font-label text-label-md uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">explore</span>
+                  Personalized Recommendations
+                </span>
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface-card">Adaptive Skill Paths Built Around Your Goals</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted max-w-prose">
+                  EdvoSkill maps quiz performance and career targets to surface the exact next module, workshop, or mentor session you need.
+                </p>
+              </div>
+              <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="p-3.5 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-1">
+                  <span class="font-label text-label-md text-secondary">98% Match</span>
+                  <span class="font-label text-label-lg text-on-surface">LLM Fine-Tuning</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">4h • Intermediate</span>
+                </div>
+                <div class="p-3.5 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-1">
+                  <span class="font-label text-label-md text-highlight">Skill Gap</span>
+                  <span class="font-label text-label-lg text-on-surface">Vector Indexing</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">2.5h • Lab</span>
+                </div>
+                <div class="p-3.5 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-1">
+                  <span class="font-label text-label-md text-secondary">Next Step</span>
+                  <span class="font-label text-label-lg text-on-surface">MLOps Pipelines</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">6h • Certificate</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- AI Experience Showcase -->
+      <section class="py-16 lg:py-24 relative overflow-hidden">
+        <div class="pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 h-96 ambient-violet" aria-hidden="true"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <span class="font-label text-label-md uppercase tracking-widest text-highlight">AI EXPERIENCE SHOWCASE</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-background text-balance">
+              A Study Partner That Knows Every Slide, Paper, and Lab
+            </h2>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty">
+              Unlike generic chatbots, EdvoAI cites your exact course materials, generates targeted practice problems, and adapts to how you learn best.
+            </p>
+            <ul class="flex flex-col gap-3 pt-2">
+              <li class="flex items-center gap-3 font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">verified</span>
+                Direct lecture-timestamp and textbook citations
+              </li>
+              <li class="flex items-center gap-3 font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[20px] text-highlight" aria-hidden="true">bolt</span>
+                Follow-up prompts that deepen conceptual mastery
+              </li>
+              <li class="flex items-center gap-3 font-body text-body-md text-on-surface">
+                <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">lock</span>
+                Private to your enrolled cohorts and institution
+              </li>
+            </ul>
+          </div>
+
+          <!-- Realistic AI Chat Interface -->
+          <div class="lg:col-span-7">
+            <div class="rounded-xl bg-surface-card/90 backdrop-blur-md border border-outline p-5 sm:p-6 shadow-2xl flex flex-col gap-5">
+              <!-- Chat Header -->
+              <div class="flex items-center justify-between pb-4 border-b border-outline-subtle">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+                  </div>
+                  <div>
+                    <p class="font-title text-title-md text-on-surface">EdvoAI Tutor — CS402</p>
+                    <p class="font-body text-body-sm text-secondary">Context: Week 4 • Attention &amp; Transformers</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-on-surface-muted">3 Sources Loaded</span>
+              </div>
+
+              <!-- Student Question -->
+              <div class="flex justify-end">
+                <div class="max-w-lg rounded-lg rounded-br-sm bg-primary text-on-primary px-4 py-3 shadow-md shadow-primary/20">
+                  <p class="font-body text-body-md">
+                    Why do we divide the dot product by the square root of d_k in Scaled Dot-Product Attention?
+                  </p>
+                </div>
+              </div>
+
+              <!-- AI Explanation -->
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-outline flex items-center justify-center text-highlight shrink-0 mt-1">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">psychology</span>
+                </div>
+                <div class="flex-1 rounded-lg bg-surface-elevated border border-outline-subtle p-4 flex flex-col gap-3">
+                  <p class="font-body text-body-md text-on-surface">
+                    When the key dimension <span class="font-medium text-highlight">d_k</span> is large, the dot products grow large in magnitude, pushing the <span class="font-medium text-secondary">softmax</span> function into regions with extremely small gradients.
+                  </p>
+                  <p class="font-body text-body-sm text-on-surface-muted">
+                    Scaling by <span class="text-on-surface font-medium">1 / √d_k</span> keeps the variance of the dot products at 1, ensuring stable gradient flow during backpropagation.
+                  </p>
+
+                  <!-- Course-Resource References -->
+                  <div class="pt-2 border-t border-outline-subtle flex flex-col gap-2">
+                    <span class="font-label text-label-md text-on-surface-muted uppercase tracking-wider">Course References</span>
+                    <div class="flex flex-wrap gap-2">
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-md">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">play_arrow</span>
+                        Lecture 04 • 18:42
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-md">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">description</span>
+                        Reading Packet • p. 14
+                      </span>
+                      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container border border-secondary/30 font-label text-label-md">
+                        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">link</span>
+                        Lab 02 • attention.py
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Suggested Follow-up Questions -->
+              <div class="flex flex-col gap-2 pt-1">
+                <span class="font-label text-label-md text-on-surface-muted">Suggested follow-ups:</span>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="ai-followup px-3 py-1.5 rounded-full bg-surface-elevated border border-outline hover:border-highlight text-on-surface font-label text-label-md transition-colors duration-state-change cursor-pointer">
+                    Show a PyTorch example
+                  </button>
+                  <button type="button" class="ai-followup px-3 py-1.5 rounded-full bg-surface-elevated border border-outline hover:border-highlight text-on-surface font-label text-label-md transition-colors duration-state-change cursor-pointer">
+                    Compare with Multi-Head Attention
+                  </button>
+                  <button type="button" class="ai-followup px-3 py-1.5 rounded-full bg-surface-elevated border border-outline hover:border-highlight text-on-surface font-label text-label-md transition-colors duration-state-change cursor-pointer">
+                    Quiz me on this concept
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section id="how-it-works" class="py-16 lg:py-24 bg-surface border-y border-outline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
+          <div class="text-center max-w-2xl mx-auto flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase tracking-widest text-secondary">HOW IT WORKS</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+              From Sign-Up to Mastery in Three Steps
+            </h2>
+          </div>
+
+          <div class="relative grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Step 1 -->
+            <div class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-full bg-primary text-on-primary font-headline text-headline-sm flex items-center justify-center tabular-nums">1</span>
+                <span class="material-symbols-outlined text-[24px] text-highlight" aria-hidden="true">person_add</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface-card">Create Your Account</h3>
+              <p class="font-body text-body-md text-on-surface-muted">
+                Set your learning goals, current skill level, and preferred schedule in under two minutes.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-full bg-primary text-on-primary font-headline text-headline-sm flex items-center justify-center tabular-nums">2</span>
+                <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">search</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface-card">Discover and Enroll</h3>
+              <p class="font-body text-body-md text-on-surface-muted">
+                Browse AI-curated courses, live instructor cohorts, and hands-on labs matched to your path.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <span class="w-10 h-10 rounded-full bg-secondary text-on-secondary font-headline text-headline-sm flex items-center justify-center tabular-nums">3</span>
+                <span class="material-symbols-outlined text-[24px] text-secondary" aria-hidden="true">trending_up</span>
+              </div>
+              <h3 class="font-headline text-headline-sm text-on-surface-card">Learn and Track Progress</h3>
+              <p class="font-body text-body-md text-on-surface-muted">
+                Study with your EdvoAI copilot, complete interactive assessments, and earn verified credentials.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Audience Sections (Students, Instructors, Institutions) -->
+      <section id="audiences" class="py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-12">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <span class="font-label text-label-md uppercase tracking-widest text-highlight">BUILT FOR EVERY ROLE</span>
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-background">
+              Tailored Workspaces for Students, Instructors, and Institutions
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- Students -->
+            <article class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-3">
+                <span class="inline-flex items-center gap-2 text-secondary font-label text-label-md uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+                  For Students
+                </span>
+                <h3 class="font-headline text-headline-md text-on-surface-card">Stay Focused &amp; Ahead</h3>
+                <p class="font-body text-body-md text-on-surface-muted">
+                  Unified deadlines, AI study guides, and visual skill mastery keep every course on track.
+                </p>
+              </div>
+              <div class="bg-surface-elevated border border-outline-subtle rounded-md p-4 flex flex-col gap-3">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface">Skill Mastery</span>
+                  <span class="font-label text-label-md text-secondary tabular-nums">86%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+                  <div class="h-full bg-secondary rounded-full" style="width: 86%"></div>
+                </div>
+                <div class="flex items-center justify-between text-body-sm text-on-surface-muted">
+                  <span>3 Certificates Earned</span>
+                  <span class="text-highlight">Top 10%</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Instructors -->
+            <article class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-3">
+                <span class="inline-flex items-center gap-2 text-highlight font-label text-label-md uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">co_present</span>
+                  For Instructors
+                </span>
+                <h3 class="font-headline text-headline-md text-on-surface-card">Teach at Scale</h3>
+                <p class="font-body text-body-md text-on-surface-muted">
+                  Automate rubric grading, spot struggling learners early, and host interactive live cohorts.
+                </p>
+              </div>
+              <div class="bg-surface-elevated border border-outline-subtle rounded-md p-4 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface">Cohort Health</span>
+                  <span class="px-2 py-0.5 rounded-full bg-primary/20 text-highlight font-label text-label-md tabular-nums">128 Students</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <div class="p-2.5 rounded-sm bg-background border border-outline-subtle">
+                    <p class="font-label text-label-md text-on-surface-muted">Avg Score</p>
+                    <p class="font-headline text-headline-sm text-secondary tabular-nums">91.2%</p>
+                  </div>
+                  <div class="p-2.5 rounded-sm bg-background border border-outline-subtle">
+                    <p class="font-label text-label-md text-on-surface-muted">AI Graded</p>
+                    <p class="font-headline text-headline-sm text-on-surface tabular-nums">48 / 48</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Institutions -->
+            <article class="bg-surface-card border border-outline rounded-lg p-6 flex flex-col justify-between gap-6">
+              <div class="flex flex-col gap-3">
+                <span class="inline-flex items-center gap-2 text-secondary font-label text-label-md uppercase tracking-wider">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apartment</span>
+                  For Institutions
+                </span>
+                <h3 class="font-headline text-headline-md text-on-surface-card">Enterprise Governance</h3>
+                <p class="font-body text-body-md text-on-surface-muted">
+                  Department-wide telemetry, SSO integration, and curriculum standards across campuses.
+                </p>
+              </div>
+              <div class="bg-surface-elevated border border-outline-subtle rounded-md p-4 flex flex-col gap-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md text-on-surface">Campus Rollout</span>
+                  <span class="font-label text-label-md text-success">SOC2 • SAML</span>
+                </div>
+                <div class="flex items-center justify-between py-1 border-b border-outline-subtle text-body-sm">
+                  <span class="text-on-surface-muted">Engineering Dept</span>
+                  <span class="text-on-surface tabular-nums">1,420 seats</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-on-surface-muted">Data Science Lab</span>
+                  <span class="text-secondary tabular-nums">890 seats</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product Interface Gallery -->
+      <section id="gallery" class="py-16 lg:py-24 bg-surface border-y border-outline">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col gap-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <span class="font-label text-label-md uppercase tracking-widest text-secondary">PRODUCT INTERFACE GALLERY</span>
+              <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+                Explore the EdvoSkill Workspace
+              </h2>
+            </div>
+          </div>
+
+          <!-- Interactive Tabs -->
+          <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="w-full">
+            <div role="tablist" aria-label="Product interface views" class="inline-flex flex-wrap gap-1.5 p-1.5 rounded-lg bg-surface-card border border-outline mb-6">
+              <button role="tab" id="gallery-tab-student" aria-selected="true" aria-controls="gallery-panel-student" tabindex="0" class="gallery-tab inline-flex items-center gap-2 px-4 py-2 rounded-md bg-primary text-on-primary transition-colors duration-tab-switch cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Student Dashboard</span>
+              </button>
+              <button role="tab" id="gallery-tab-workspace" aria-selected="false" aria-controls="gallery-panel-workspace" tabindex="-1" class="gallery-tab inline-flex items-center gap-2 px-4 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-tab-switch cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">menu_book</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Course Workspace</span>
+              </button>
+              <button role="tab" id="gallery-tab-instructor" aria-selected="false" aria-controls="gallery-panel-instructor" tabindex="-1" class="gallery-tab inline-flex items-center gap-2 px-4 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-tab-switch cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">co_present</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Instructor Dashboard</span>
+              </button>
+              <button role="tab" id="gallery-tab-assessment" aria-selected="false" aria-controls="gallery-panel-assessment" tabindex="-1" class="gallery-tab inline-flex items-center gap-2 px-4 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-tab-switch cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_turned_in</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Assessment Interface</span>
+              </button>
+              <button role="tab" id="gallery-tab-analytics" aria-selected="false" aria-controls="gallery-panel-analytics" tabindex="-1" class="gallery-tab inline-flex items-center gap-2 px-4 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated transition-colors duration-tab-switch cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">insights</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Learning Analytics</span>
+              </button>
+            </div>
+
+            <!-- Panel 1: Student Dashboard -->
+            <div role="tabpanel" id="gallery-panel-student" aria-labelledby="gallery-tab-student" tabindex="0" class="gallery-panel rounded-xl bg-surface-card border border-outline p-6">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle flex flex-col gap-2">
+                  <span class="font-label text-label-md text-on-surface-muted">Daily Goal</span>
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums">92% Complete</span>
+                  <span class="font-body text-body-sm text-secondary">45 mins remaining today</span>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle flex flex-col gap-2">
+                  <span class="font-label text-label-md text-on-surface-muted">Current Course</span>
+                  <span class="font-headline text-headline-md text-on-surface">Deep Learning 201</span>
+                  <span class="font-body text-body-sm text-highlight">Module 5 • CNNs</span>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle flex flex-col gap-2">
+                  <span class="font-label text-label-md text-on-surface-muted">Next Live Session</span>
+                  <span class="font-headline text-headline-md text-on-surface tabular-nums">4:00 PM EST</span>
+                  <span class="font-body text-body-sm text-on-surface-muted">Office Hours with Dr. Patel</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 2: Course Workspace -->
+            <div role="tabpanel" id="gallery-panel-workspace" aria-labelledby="gallery-tab-workspace" tabindex="0" hidden class="gallery-panel rounded-xl bg-surface-card border border-outline p-6">
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+                <div class="md:col-span-4 p-4 rounded-lg bg-surface-elevated border border-outline-subtle flex flex-col gap-2">
+                  <span class="font-label text-label-md text-highlight">Syllabus Tree</span>
+                  <p class="font-body text-body-sm text-on-surface">4.1 Attention Mechanisms</p>
+                  <p class="font-body text-body-sm text-secondary">4.2 Positional Encoding (Active)</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">4.3 Decoder Blocks</p>
+                </div>
+                <div class="md:col-span-8 p-4 rounded-lg bg-background border border-outline-subtle flex flex-col justify-between gap-4">
+                  <div class="flex items-center justify-between">
+                    <span class="font-title text-title-md text-on-surface">4.2 Positional Encoding</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums">12:40</span>
+                  </div>
+                  <div class="h-24 rounded-md bg-surface-elevated border border-outline flex items-center justify-center gap-2 text-on-surface-muted">
+                    <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">play_circle</span>
+                    <span class="font-label text-label-lg">Interactive Video &amp; Synchronized Transcript</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 3: Instructor Dashboard -->
+            <div role="tabpanel" id="gallery-panel-instructor" aria-labelledby="gallery-tab-instructor" tabindex="0" hidden class="gallery-panel rounded-xl bg-surface-card border border-outline p-6">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle">
+                  <p class="font-label text-label-md text-on-surface-muted">Active Cohorts</p>
+                  <p class="font-headline text-headline-md text-on-surface tabular-nums">6 Cohorts</p>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle">
+                  <p class="font-label text-label-md text-on-surface-muted">Submissions Pending</p>
+                  <p class="font-headline text-headline-md text-highlight tabular-nums">12 Labs</p>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle">
+                  <p class="font-label text-label-md text-on-surface-muted">Cohort Engagement</p>
+                  <p class="font-headline text-headline-md text-secondary tabular-nums">95.8%</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 4: Assessment Interface -->
+            <div role="tabpanel" id="gallery-panel-assessment" aria-labelledby="gallery-tab-assessment" tabindex="0" hidden class="gallery-panel rounded-xl bg-surface-card border border-outline p-6">
+              <div class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                  <span class="font-title text-title-md text-on-surface">Checkpoint Quiz 4.2 — Transformers</span>
+                  <span class="font-label text-label-md text-secondary tabular-nums">Question 3 of 5</span>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle">
+                  <p class="font-body text-body-md text-on-surface mb-3">Which component prevents future tokens from influencing the current token during training?</p>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div class="p-3 rounded-md bg-primary/20 border border-primary text-on-surface font-label text-label-lg">Causal Attention Mask</div>
+                    <div class="p-3 rounded-md bg-background border border-outline text-on-surface-muted font-label text-label-lg">Layer Normalization</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Panel 5: Learning Analytics -->
+            <div role="tabpanel" id="gallery-panel-analytics" aria-labelledby="gallery-tab-analytics" tabindex="0" hidden class="gallery-panel rounded-xl bg-surface-card border border-outline p-6">
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle">
+                  <p class="font-label text-label-md text-on-surface-muted">Avg Completion Rate</p>
+                  <p class="font-headline text-headline-md text-secondary tabular-nums">91.4%</p>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle">
+                  <p class="font-label text-label-md text-on-surface-muted">Time to Mastery</p>
+                  <p class="font-headline text-headline-md text-on-surface tabular-nums">3.2 wks</p>
+                </div>
+                <div class="p-4 rounded-lg bg-surface-elevated border border-outline-subtle">
+                  <p class="font-label text-label-md text-on-surface-muted">AI Assist Resolution</p>
+                  <p class="font-headline text-headline-md text-highlight tabular-nums">97.1%</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section id="cta" class="py-16 lg:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="relative rounded-xl cta-gradient border border-primary/40 p-8 sm:p-12 lg:p-16 text-center overflow-hidden">
+            <div class="pointer-events-none absolute -bottom-20 right-0 w-80 h-80 ambient-cyan" aria-hidden="true"></div>
+            <div class="relative z-10 flex flex-col items-center gap-6 max-w-2xl mx-auto">
+              <h2 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-background text-balance">
+                Your Learning Journey Starts Here.
+              </h2>
+              <p class="font-body text-body-lg text-on-surface-muted text-pretty">
+                Discover a smarter way to learn, grow your skills, and achieve your goals with EdvoSkill.
+              </p>
+              <a href="#home" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight transition-colors duration-state-change shadow-lg shadow-primary/30 cursor-pointer">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Your Account</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface border-t border-outline">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-outline-subtle">
+          <!-- Brand & Contact -->
+          <div class="lg:col-span-4 flex flex-col gap-4">
+            <div class="inline-flex items-center gap-2.5">
+              <svg class="w-7 h-7 shrink-0" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <rect width="32" height="32" rx="8" fill="#7047FF"></rect>
+                <path d="M9 11.5L16 8L23 11.5L16 15L9 11.5Z" fill="#F1F4FF"></path>
+                <path d="M9 16.5L16 20L23 16.5" stroke="#19C6D2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M9 21L16 24.5L23 21" stroke="#A78BFA" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span class="font-headline text-headline-sm text-on-surface">EdvoSkill</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted max-w-xs">
+              AI-powered Learning Management System engineered by Velnix Solutions for modern learners and educators.
+            </p>
+            <div class="flex flex-col gap-1.5 text-body-sm text-on-surface-muted">
+              <span class="inline-flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">mail</span> hello@edvoskill.com</span>
+              <span>548 Market St, San Francisco, CA</span>
+            </div>
+          </div>
+
+          <!-- Product Links -->
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 class="font-label text-label-lg text-on-surface">Product</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-muted">
+              <li><a href="#features" class="hover:text-on-surface">AI Assistant</a></li>
+              <li><a href="#features" class="hover:text-on-surface">Course Builder</a></li>
+              <li><a href="#gallery" class="hover:text-on-surface">Analytics</a></li>
+              <li><a href="#features" class="hover:text-on-surface">Live Classrooms</a></li>
+            </ul>
+          </div>
+
+          <!-- Student Resources -->
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 class="font-label text-label-lg text-on-surface">Students</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-muted">
+              <li><a href="#features" class="hover:text-on-surface">Explore Courses</a></li>
+              <li><a href="#how-it-works" class="hover:text-on-surface">Skill Paths</a></li>
+              <li><a href="#audiences" class="hover:text-on-surface">Certifications</a></li>
+              <li><a href="#audiences" class="hover:text-on-surface">Study Copilot</a></li>
+            </ul>
+          </div>
+
+          <!-- Instructor Resources -->
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 class="font-label text-label-lg text-on-surface">Instructors</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-muted">
+              <li><a href="#audiences" class="hover:text-on-surface">Teach on EdvoSkill</a></li>
+              <li><a href="#gallery" class="hover:text-on-surface">AI Grading</a></li>
+              <li><a href="#audiences" class="hover:text-on-surface">Cohort Tools</a></li>
+              <li><a href="#audiences" class="hover:text-on-surface">Institutions</a></li>
+            </ul>
+          </div>
+
+          <!-- Company -->
+          <div class="lg:col-span-2 flex flex-col gap-3">
+            <h3 class="font-label text-label-lg text-on-surface">Company</h3>
+            <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-muted">
+              <li><a href="#how-it-works" class="hover:text-on-surface">About Velnix</a></li>
+              <li><a href="#cta" class="hover:text-on-surface">Careers</a></li>
+              <li><a href="#cta" class="hover:text-on-surface">Security</a></li>
+              <li><a href="#cta" class="hover:text-on-surface">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-body text-body-sm text-on-surface-muted">
+          <p>© 2026 Velnix Solutions. All rights reserved.</p>
+          <div class="flex items-center gap-6">
+            <a href="#home" class="hover:text-on-surface">Privacy Policy</a>
+            <a href="#home" class="hover:text-on-surface">Terms &amp; Conditions</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile menu toggle
+    (function () {
+      var btn = document.getElementById('mobile-menu-btn');
+      var nav = document.getElementById('mobile-nav');
+      if (btn && nav) {
+        btn.addEventListener('click', function () {
+          var expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          nav.classList.toggle('hidden');
+        });
+      }
+
+      // Product Interface Gallery Tabs
+      var tabs = document.querySelectorAll('.gallery-tab');
+      var panels = document.querySelectorAll('.gallery-panel');
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var targetId = tab.getAttribute('aria-controls');
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.setAttribute('tabindex', '-1');
+            t.classList.remove('bg-primary', 'text-on-primary');
+            t.classList.add('text-on-surface-muted');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.setAttribute('tabindex', '0');
+          tab.classList.add('bg-primary', 'text-on-primary');
+          tab.classList.remove('text-on-surface-muted');
+
+          panels.forEach(function (p) {
+            if (p.id === targetId) {
+              p.removeAttribute('hidden');
+            } else {
+              p.setAttribute('hidden', '');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
