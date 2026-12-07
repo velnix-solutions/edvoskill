@@ -70,6 +70,14 @@ npm start
 
 The server uses `PORT` when set and otherwise listens on port `3000`.
 
+## CI/CD
+
+GitHub Actions runs the data tests, TypeScript check, and production build for pull requests targeting `main` and pushes to `main`. The workflow is in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
+
+Continuous deployment is handled by the Vercel Git integration. Confirm the repository is connected in Vercel and that `main` is set as the production branch; pull requests receive preview deployments and pushes to `main` trigger production deployments. To prevent unverified changes reaching production, protect `main` in GitHub and require the CI check before merging.
+
+Set `GEMINI_API_KEY` and `SESSION_SECRET` in Vercel's environment variables rather than committing secrets. The Express server currently serves the Vite build with `express.static(dist)`; Vercel's [Express deployment guide](https://vercel.com/docs/frameworks/backend/express) notes that static assets should be served from `public/`, so verify the production deployment serves both the app and its assets correctly.
+
 ## Project layout
 
 ```text
