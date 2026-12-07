@@ -1,0 +1,848 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Progress — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Left Student Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Student portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-on-surface-muted mt-0.5">Learning Platform</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+          <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">My Courses</span>
+          </a>
+          <a href="../edvoskill-course-discovery/EdvoSkillCourseDiscovery.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">explore</span>
+            <span class="sidebar-text">Discover Courses</span>
+          </a>
+          <a href="../edvoskill-assignment-submission/EdvoSkillAssignmentSubmission.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+          <a href="../edvoskill-quiz-interface/EdvoSkillQuizInterface.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">fact_check</span>
+            <span class="sidebar-text">Quizzes &amp; Assessments</span>
+          </a>
+          <a href="#progress-workspace" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Learning Progress</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#live-classes" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">videocam</span>
+            <span class="sidebar-text">Live Classes</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#analytics" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">workspace_premium</span>
+            <span class="sidebar-text">Certificates</span>
+          </a>
+          <a href="../edvoskill-ai-assistant/EdvoSkillAIAssistant.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-highlight hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-text">AI Learning Assistant</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#notifications" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+            <span class="sidebar-text">Notifications</span>
+          </a>
+          <a href="#help" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+            <span class="sidebar-text">Help &amp; Support</span>
+          </a>
+          <a href="#settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-text">Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/50 text-on-primary-container font-label text-label-lg flex items-center justify-center shrink-0">AJ</div>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Alex Johnson</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Student</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="hover:text-on-surface">Student Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Learning Progress</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Learning Progress</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search courses, skills, or assessments..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Student profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center">AJ</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted hidden sm:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="progress-workspace" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-[1440px] w-full mx-auto">
+
+        <div id="prog-announcer" aria-live="polite" class="sr-only"></div>
+
+        <!-- State Preview Switcher -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-surface-muted">Analytics State:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview analytics states">
+            <button type="button" data-prog-state="default" aria-pressed="true" class="prog-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Default</button>
+            <button type="button" data-prog-state="loading" aria-pressed="false" class="prog-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-prog-state="no-activity" aria-pressed="false" class="prog-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">No Activity</button>
+            <button type="button" data-prog-state="no-courses" aria-pressed="false" class="prog-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">No Courses</button>
+            <button type="button" data-prog-state="error" aria-pressed="false" class="prog-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Error</button>
+          </div>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="prog-loading-view" hidden class="flex flex-col gap-6 animate-pulse" aria-label="Loading analytics">
+          <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div class="h-28 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+          <div class="h-72 rounded-lg bg-surface-card border border-outline"></div>
+        </section>
+
+        <!-- Error State -->
+        <section id="prog-error-view" hidden class="rounded-lg bg-surface-card border border-error/60 p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-error" aria-hidden="true">cloud_off</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Learning Analytics</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">We could not retrieve your learning progress records right now. Please try again.</p>
+          <button type="button" data-prog-state="default" class="prog-state-pill px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry</button>
+        </section>
+
+        <!-- No Enrolled Courses State -->
+        <section id="prog-no-courses-view" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-highlight" aria-hidden="true">school</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">No Enrolled Courses Yet</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">Enroll in a course from the catalog to start tracking your lessons, assessments, and study hours.</p>
+          <a href="../edvoskill-course-discovery/EdvoSkillCourseDiscovery.html" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Discover Courses</a>
+        </section>
+
+        <!-- Default Analytics Content -->
+        <div id="prog-main-content" class="flex flex-col gap-8">
+
+          <!-- 4. Learning Overview + Date Range Filter -->
+          <section class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background">Your Learning Journey</h1>
+              <p class="font-body text-body-md text-on-surface-muted">Track your progress, understand your performance, and see how far you&#39;ve come.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Date range filter">
+              <button type="button" data-range="7d" aria-pressed="false" class="range-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Last 7 Days</button>
+              <button type="button" data-range="30d" aria-pressed="true" class="range-btn px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Last 30 Days</button>
+              <button type="button" data-range="90d" aria-pressed="false" class="range-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Last 90 Days</button>
+              <button type="button" data-range="all" aria-pressed="false" class="range-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">All Time</button>
+            </div>
+          </section>
+
+          <!-- No Activity Empty Banner (shown in no-activity state) -->
+          <div id="prog-no-activity-banner" hidden class="rounded-lg bg-surface-card border border-outline p-6 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-start gap-3">
+              <span class="material-symbols-outlined text-[24px] text-secondary shrink-0" aria-hidden="true">insights</span>
+              <div>
+                <p class="font-label text-label-lg text-on-surface">No learning activity recorded in this period</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Resume a lesson or widen your date range to view study session trends.</p>
+              </div>
+            </div>
+            <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md">Resume Learning</a>
+          </div>
+
+          <!-- 5. Key Performance Metrics (4 Cards) -->
+          <section aria-label="Key performance metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+            <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-muted">Enrolled Courses</span>
+                <span class="material-symbols-outlined text-[20px] text-highlight" aria-hidden="true">menu_book</span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">4</p>
+              <p class="font-body text-body-sm text-on-surface-muted">3 active • 1 completed</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-muted">Completed Courses</span>
+                <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">verified</span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">1</p>
+              <p class="font-body text-body-sm text-secondary tabular-nums">25% of enrolled courses</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-muted">Learning Hours</span>
+                <span class="material-symbols-outlined text-[20px] text-highlight" aria-hidden="true">schedule</span>
+              </div>
+              <p id="metric-hours" class="font-headline text-headline-lg text-on-surface tabular-nums">28.5 hrs</p>
+              <p id="metric-hours-sub" class="font-body text-body-sm text-on-surface-muted">Recorded in Last 30 Days</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-on-surface-muted">Average Assessment Score</span>
+                <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">fact_check</span>
+              </div>
+              <p class="font-headline text-headline-lg text-on-surface tabular-nums">88.5%</p>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Across 2 graded assessments</p>
+            </div>
+          </section>
+
+          <!-- 6. Overall Learning Progress & Goal -->
+          <section aria-labelledby="overall-prog-heading" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <h2 id="overall-prog-heading" class="font-headline text-headline-sm text-on-surface">Overall Learning Progress</h2>
+                <span class="font-headline text-headline-md text-secondary tabular-nums">62%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Overall course completion">
+                <div class="h-full bg-primary rounded-full" style="width: 62%;"></div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">46 of 74 total lessons completed across enrolled courses.</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-3">
+                <h2 class="font-headline text-headline-sm text-on-surface">Weekly Learning Goal</h2>
+                <span class="font-label text-label-lg text-highlight tabular-nums">7 / 10 hrs</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Weekly learning goal">
+                <div class="h-full bg-secondary rounded-full" style="width: 70%;"></div>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Completed: 7 Hours • Remaining: 3 Hours this week</p>
+            </div>
+          </section>
+
+          <!-- 7. Learning Activity Analytics -->
+          <section aria-labelledby="activity-heading" class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-5">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 id="activity-heading" class="font-headline text-headline-md text-on-surface">Your Learning Activity</h2>
+                <p id="activity-subtitle" class="font-body text-body-sm text-on-surface-muted">Daily recorded study hours across active sessions.</p>
+              </div>
+              <div class="flex items-center gap-1.5" role="group" aria-label="Activity granularity">
+                <button type="button" data-granularity="daily" aria-pressed="true" class="gran-btn px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Daily</button>
+                <button type="button" data-granularity="weekly" aria-pressed="false" class="gran-btn px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Weekly</button>
+                <button type="button" data-granularity="monthly" aria-pressed="false" class="gran-btn px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Monthly</button>
+              </div>
+            </div>
+
+            <!-- Clean SVG Area Chart -->
+            <div class="w-full overflow-x-auto">
+              <svg id="activity-chart" viewBox="0 0 720 220" role="img" aria-label="Learning activity chart showing study hours over time" class="w-full h-56 min-w-[480px]">
+                <defs>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#7047FF" stop-opacity="0.35"></stop>
+                    <stop offset="100%" stop-color="#7047FF" stop-opacity="0.0"></stop>
+                  </linearGradient>
+                </defs>
+                <!-- Grid lines -->
+                <line x1="40" y1="30" x2="700" y2="30" stroke="#293653" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="80" x2="700" y2="80" stroke="#293653" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="130" x2="700" y2="130" stroke="#293653" stroke-dasharray="4 4"></line>
+                <line x1="40" y1="180" x2="700" y2="180" stroke="#293653"></line>
+                <!-- Y Labels -->
+                <text x="8" y="34" fill="#A6B1CA" font-size="11">3h</text>
+                <text x="8" y="84" fill="#A6B1CA" font-size="11">2h</text>
+                <text x="8" y="134" fill="#A6B1CA" font-size="11">1h</text>
+                <text x="8" y="184" fill="#A6B1CA" font-size="11">0h</text>
+                <!-- Area & Line -->
+                <path id="chart-area" d="M60,145 L165,110 L270,130 L375,70 L480,95 L585,55 L690,85 L690,180 L60,180 Z" fill="url(#areaGrad)"></path>
+                <path id="chart-line" d="M60,145 L165,110 L270,130 L375,70 L480,95 L585,55 L690,85" fill="none" stroke="#7047FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+                <!-- Data Points -->
+                <circle cx="60" cy="145" r="5" fill="#19C6D2" stroke="#080D1B" stroke-width="2"></circle>
+                <circle cx="165" cy="110" r="5" fill="#19C6D2" stroke="#080D1B" stroke-width="2"></circle>
+                <circle cx="270" cy="130" r="5" fill="#19C6D2" stroke="#080D1B" stroke-width="2"></circle>
+                <circle cx="375" cy="70" r="5" fill="#19C6D2" stroke="#080D1B" stroke-width="2"></circle>
+                <circle cx="480" cy="95" r="5" fill="#19C6D2" stroke="#080D1B" stroke-width="2"></circle>
+                <circle cx="585" cy="55" r="5" fill="#19C6D2" stroke="#080D1B" stroke-width="2"></circle>
+                <circle cx="690" cy="85" r="5" fill="#19C6D2" stroke="#080D1B" stroke-width="2"></circle>
+                <!-- X Labels -->
+                <text x="50" y="204" fill="#A6B1CA" font-size="11">Mon</text>
+                <text x="155" y="204" fill="#A6B1CA" font-size="11">Tue</text>
+                <text x="260" y="204" fill="#A6B1CA" font-size="11">Wed</text>
+                <text x="365" y="204" fill="#A6B1CA" font-size="11">Thu</text>
+                <text x="470" y="204" fill="#A6B1CA" font-size="11">Fri</text>
+                <text x="575" y="204" fill="#A6B1CA" font-size="11">Sat</text>
+                <text x="678" y="204" fill="#A6B1CA" font-size="11">Sun</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- 8. Progress by Course -->
+          <section aria-labelledby="courses-prog-heading" class="flex flex-col gap-4">
+            <h2 id="courses-prog-heading" class="font-headline text-headline-md text-on-background">Progress by Course</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <article class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrB-mpkltxRdaZRUftKCLQjD1SryBAN-BaKmkANwoFkIgxHU08qa5Vz_89JxWFuKys6-5QflIoQmxq79kEjqsRQLxRrrKUEQBA-54MZrBS3O3Ru6_fROXQnEiCHWf-FOft7Hk0SL1daXvOgaqdZwmb-tDqcLwVzjdm5iVa-VsD1fGWaWlyjuhkQys7wVUEGoEz8ahp1fGlzh6g8ObjXMsJEQ_To4D6m1ATvI-KPqIWsbw9lY47tI91UYXfRljCmvHh0" alt="Introduction to Python Programming cover" class="w-20 h-14 rounded-DEFAULT object-cover border border-outline-subtle shrink-0">
+                  <div class="min-w-0 flex-1">
+                    <h3 class="font-title text-title-md text-on-surface truncate">Introduction to Python Programming</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">18 / 24 lessons • Last active Dec 5, 2026</p>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums shrink-0">75%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 75%;"></div>
+                </div>
+                <div class="flex justify-end">
+                  <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="px-3.5 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md">Continue Learning</a>
+                </div>
+              </article>
+
+              <article class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCk923KnDgtoCHboQlEnoJhxE9oaBCmkTUHP6EeFyyCDOmh_DdI45vaouc5aDGsjkjCb7XG1m2IqLJWC009QGuE2WRt1zhMMUVkJK3C2mscKk4fqcjznWjyE3-KncHukazIWLD9yu5_c3uTrrHSzsCcc2lP5lMehnlPNVzwMvtfNraCF-FZc5-m5d_5V3SsMV0V4p-EilE_T_wreR_a-UtBJIyjmA2QwnfwKPTajq31RHirYNi_jvcq4Ua1IWcJg" alt="Database Management Systems cover" class="w-20 h-14 rounded-DEFAULT object-cover border border-outline-subtle shrink-0">
+                  <div class="min-w-0 flex-1">
+                    <h3 class="font-title text-title-md text-on-surface truncate">Database Management Systems</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">9 / 14 lessons • Last active Dec 6, 2026</p>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums shrink-0">64%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 64%;"></div>
+                </div>
+                <div class="flex justify-end">
+                  <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="px-3.5 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md">Continue Learning</a>
+                </div>
+              </article>
+
+              <article class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwpVtRFEoMJGABUyW5EK4ZYDIXO60qZRFZd1nzIYZCR90w8pb7bBh5oyMLEIU4vn9JCcGHUYGMkuqOn8XykZkgt9uHnfhebnifE8LXmRpbBbSYAaa1f6chBEALYF0113hSVNwu50sbZ7B_TkaGSnU-6WAoj4-d2lcZR_fDieO0Jw2McUty2hvZaDooHdhB4ML17O2Nh_dJCyuYMp9s5OADAvvDGvLo5L2WV8TibEPr1xhJjuAG6lKG2CRzHXQt_A" alt="Machine Learning Fundamentals cover" class="w-20 h-14 rounded-DEFAULT object-cover border border-outline-subtle shrink-0">
+                  <div class="min-w-0 flex-1">
+                    <h3 class="font-title text-title-md text-on-surface truncate">Machine Learning Fundamentals</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">7 / 20 lessons • Last active Dec 2, 2026</p>
+                  </div>
+                  <span class="font-label text-label-lg text-secondary tabular-nums shrink-0">35%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+                  <div class="h-full bg-primary rounded-full" style="width: 35%;"></div>
+                </div>
+                <div class="flex justify-end">
+                  <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="px-3.5 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md">Continue Learning</a>
+                </div>
+              </article>
+
+              <article class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+                <div class="flex items-start gap-4">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDXmF2QyZehdtUSEWmkSu1uKGAqDNLWxY6WqX69wd6mO2FggLJsdthJvjm4Vqf3ufhBNfIEfr7-9aUjRshtkKeiCGPs-28CDysWy3Q6y9gS_N5w30XY1VQNNxaO1j44PQEzJyxRY1ZMleKcWffV-nin94HATESyBtV04dmQSjl-eo6U2Beuyt8KUL8VRU2W6SLWteK-qaJzlP_S3AJhMW4sFrc-mdVediMNwmCpGAvlyCp8eQ8tCSzrn5rey4sByGM" alt="Software Engineering Principles cover" class="w-20 h-14 rounded-DEFAULT object-cover border border-outline-subtle shrink-0">
+                  <div class="min-w-0 flex-1">
+                    <h3 class="font-title text-title-md text-on-surface truncate">Software Engineering Principles</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted tabular-nums">12 / 12 lessons • Completed Nov 28, 2026</p>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-label-md shrink-0">100%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+                  <div class="h-full bg-success rounded-full" style="width: 100%;"></div>
+                </div>
+                <div class="flex justify-end">
+                  <a href="../edvoskill-course-details/EdvoSkillCourseDetails.html" class="px-3.5 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline hover:border-primary text-on-surface font-label text-label-md">Review Course</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 9 & 10. Assessment Performance & Skills Development -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+            <!-- Assessment Performance -->
+            <section aria-labelledby="assess-perf-heading" class="xl:col-span-7 rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="assess-perf-heading" class="font-headline text-headline-sm text-on-surface">Assessment Performance</h2>
+                <span class="font-label text-label-md text-secondary tabular-nums">Sample Records • Avg 88.5%</span>
+              </div>
+              <div class="overflow-x-auto rounded-md border border-outline-subtle">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-elevated border-b border-outline">
+                    <tr>
+                      <th class="px-4 py-2.5 font-label text-label-md text-on-surface">Assessment</th>
+                      <th class="px-4 py-2.5 font-label text-label-md text-on-surface">Course</th>
+                      <th class="px-4 py-2.5 font-label text-label-md text-on-surface">Score</th>
+                      <th class="px-4 py-2.5 font-label text-label-md text-on-surface">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                    <tr>
+                      <td class="px-4 py-3 font-label text-label-md text-on-surface">Python Basics Quiz</td>
+                      <td class="px-4 py-3 text-on-surface-muted">Python Programming</td>
+                      <td class="px-4 py-3 text-secondary tabular-nums">85%</td>
+                      <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-md">Graded</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-label text-label-md text-on-surface">Database Quiz</td>
+                      <td class="px-4 py-3 text-on-surface-muted">Database Systems</td>
+                      <td class="px-4 py-3 text-secondary tabular-nums">92%</td>
+                      <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-success text-on-success font-label text-label-md">Graded</span></td>
+                    </tr>
+                    <tr>
+                      <td class="px-4 py-3 font-label text-label-md text-on-surface">Software Engineering Test</td>
+                      <td class="px-4 py-3 text-on-surface-muted">Software Engineering</td>
+                      <td class="px-4 py-3 text-on-surface-muted">Pending</td>
+                      <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Under Review</span></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- Skills Development -->
+            <section aria-labelledby="skills-heading" class="xl:col-span-5 rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+              <div>
+                <h2 id="skills-heading" class="font-headline text-headline-sm text-on-surface">Skills Development</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Coursework activity indicators (not formal competency validation).</p>
+              </div>
+              <div class="flex flex-col gap-3.5">
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex justify-between font-label text-label-md">
+                    <span class="text-on-surface">Programming Fundamentals</span>
+                    <span class="text-secondary tabular-nums">75%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+                    <div class="h-full bg-primary rounded-full" style="width: 75%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex justify-between font-label text-label-md">
+                    <span class="text-on-surface">Database Management</span>
+                    <span class="text-secondary tabular-nums">64%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full" style="width: 64%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex justify-between font-label text-label-md">
+                    <span class="text-on-surface">Software Design</span>
+                    <span class="text-secondary tabular-nums">100%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+                    <div class="h-full bg-success rounded-full" style="width: 100%;"></div>
+                  </div>
+                </div>
+                <div class="flex flex-col gap-1.5">
+                  <div class="flex justify-between font-label text-label-md">
+                    <span class="text-on-surface">Data Analysis</span>
+                    <span class="text-secondary tabular-nums">35%</span>
+                  </div>
+                  <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden">
+                    <div class="h-full bg-highlight rounded-full" style="width: 35%;"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- 11 & 12 & 13. Consistency, Achievements & Recommendations -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Learning Consistency -->
+            <section aria-labelledby="consistency-heading" class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="consistency-heading" class="font-headline text-headline-sm text-on-surface">Your Learning Consistency</h2>
+                <span class="font-label text-label-md text-secondary tabular-nums">18 active days • 24 sessions</span>
+              </div>
+              <div class="grid grid-cols-7 gap-2" aria-label="4-week study activity heatmap">
+                <span class="h-8 rounded-sm bg-primary/40 border border-outline-subtle" title="1.0 hr"></span>
+                <span class="h-8 rounded-sm bg-primary border border-primary" title="2.5 hrs"></span>
+                <span class="h-8 rounded-sm bg-surface-elevated border border-outline-subtle" title="No activity"></span>
+                <span class="h-8 rounded-sm bg-primary/70 border border-primary/60" title="1.8 hrs"></span>
+                <span class="h-8 rounded-sm bg-secondary/70 border border-secondary/60" title="2.0 hrs"></span>
+                <span class="h-8 rounded-sm bg-primary border border-primary" title="2.8 hrs"></span>
+                <span class="h-8 rounded-sm bg-primary/40 border border-outline-subtle" title="0.8 hr"></span>
+                <span class="h-8 rounded-sm bg-primary/70 border border-primary/60" title="1.6 hrs"></span>
+                <span class="h-8 rounded-sm bg-surface-elevated border border-outline-subtle" title="No activity"></span>
+                <span class="h-8 rounded-sm bg-primary border border-primary" title="2.2 hrs"></span>
+                <span class="h-8 rounded-sm bg-primary/70 border border-primary/60" title="1.5 hrs"></span>
+                <span class="h-8 rounded-sm bg-secondary/70 border border-secondary/60" title="2.1 hrs"></span>
+                <span class="h-8 rounded-sm bg-surface-elevated border border-outline-subtle" title="No activity"></span>
+                <span class="h-8 rounded-sm bg-primary/40 border border-outline-subtle" title="0.9 hr"></span>
+              </div>
+              <div class="flex items-center justify-between font-label text-label-md text-on-surface-muted">
+                <span>Less activity</span>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-3.5 h-3.5 rounded-sm bg-surface-elevated border border-outline-subtle"></span>
+                  <span class="w-3.5 h-3.5 rounded-sm bg-primary/40"></span>
+                  <span class="w-3.5 h-3.5 rounded-sm bg-primary/70"></span>
+                  <span class="w-3.5 h-3.5 rounded-sm bg-primary"></span>
+                </div>
+                <span>More activity</span>
+              </div>
+            </section>
+
+            <!-- Achievements -->
+            <section aria-labelledby="achievements-heading" class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+              <h2 id="achievements-heading" class="font-headline text-headline-sm text-on-surface">Your Achievements</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-md bg-surface-elevated border border-secondary/50 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[22px] text-secondary shrink-0" aria-hidden="true">workspace_premium</span>
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface">First Course Completed</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Earned Nov 28, 2026</p>
+                  </div>
+                </div>
+                <div class="p-3.5 rounded-md bg-surface-elevated border border-primary/50 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[22px] text-highlight shrink-0" aria-hidden="true">star</span>
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface">Assessment Excellence</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Earned Dec 4, 2026</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <!-- 13. Recommended Next Steps -->
+          <section aria-labelledby="recs-heading" class="rounded-lg bg-surface-card border border-primary/40 p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-highlight" aria-hidden="true">auto_awesome</span>
+                <h2 id="recs-heading" class="font-headline text-headline-sm text-on-surface">Recommended Next Steps</h2>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">AI-Suggested</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col justify-between gap-3">
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Finish Python Module 04</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">6 lessons remaining to complete your Python course.</p>
+                </div>
+                <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="self-start px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md">Resume</a>
+              </div>
+              <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col justify-between gap-3">
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Review Database Normalization</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Practice 1NF–3NF examples with your AI Assistant.</p>
+                </div>
+                <a href="../edvoskill-ai-assistant/EdvoSkillAIAssistant.html" class="self-start px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline hover:border-primary text-on-surface font-label text-label-md">Open AI Assistant</a>
+              </div>
+              <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col justify-between gap-3">
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Complete Weekly Goal</p>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">3 hours left to reach your 10-hour weekly target.</p>
+                </div>
+                <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="self-start px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline hover:border-secondary text-secondary font-label text-label-md">Start Session</a>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var announcer = document.getElementById('prog-announcer');
+
+      // Mobile sidebar
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-mobile-sidebar');
+      var closeBtn = document.getElementById('close-mobile-sidebar');
+      var collapseBtn = document.getElementById('collapse-sidebar-btn');
+      var collapseIcon = document.getElementById('collapse-icon');
+      var sidebarTexts = document.querySelectorAll('.sidebar-text');
+
+      if (openBtn) openBtn.addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      if (closeBtn) closeBtn.addEventListener('click', function () {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      });
+      if (backdrop) backdrop.addEventListener('click', function () {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      });
+
+      var collapsed = false;
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-64', !collapsed);
+          sidebar.classList.toggle('w-20', collapsed);
+          sidebarTexts.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+          collapseIcon.textContent = collapsed ? 'chevron_right' : 'chevron_left';
+        });
+      }
+
+      // Date Range Filter
+      var rangeData = {
+        '7d': { hours: '7.0 hrs', sub: 'Recorded in Last 7 Days' },
+        '30d': { hours: '28.5 hrs', sub: 'Recorded in Last 30 Days' },
+        '90d': { hours: '74.2 hrs', sub: 'Recorded in Last 90 Days' },
+        'all': { hours: '112.0 hrs', sub: 'All recorded learning time' }
+      };
+      document.querySelectorAll('.range-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var r = btn.getAttribute('data-range');
+          document.querySelectorAll('.range-btn').forEach(function (b) {
+            var active = b.getAttribute('data-range') === r;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('bg-surface-card', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-outline', !active);
+            b.classList.toggle('text-on-surface-muted', !active);
+          });
+          document.getElementById('metric-hours').textContent = rangeData[r].hours;
+          document.getElementById('metric-hours-sub').textContent = rangeData[r].sub;
+          announcer.textContent = 'Date filter updated to ' + rangeData[r].sub;
+        });
+      });
+
+      // Activity Granularity Switcher
+      var granPaths = {
+        daily: 'M60,145 L165,110 L270,130 L375,70 L480,95 L585,55 L690,85',
+        weekly: 'M60,130 L165,95 L270,105 L375,60 L480,75 L585,45 L690,65',
+        monthly: 'M60,160 L165,140 L270,115 L375,90 L480,70 L585,50 L690,40'
+      };
+      document.querySelectorAll('.gran-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var g = btn.getAttribute('data-granularity');
+          document.querySelectorAll('.gran-btn').forEach(function (b) {
+            var active = b.getAttribute('data-granularity') === g;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('bg-primary', active);
+            b.classList.toggle('text-on-primary', active);
+            b.classList.toggle('bg-surface-elevated', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-outline', !active);
+            b.classList.toggle('text-on-surface-muted', !active);
+          });
+          var line = granPaths[g];
+          document.getElementById('chart-line').setAttribute('d', line);
+          document.getElementById('chart-area').setAttribute('d', line + ' L690,180 L60,180 Z');
+        });
+      });
+
+      // Analytics State Switcher
+      var mainContent = document.getElementById('prog-main-content');
+      var loadingView = document.getElementById('prog-loading-view');
+      var errorView = document.getElementById('prog-error-view');
+      var noCoursesView = document.getElementById('prog-no-courses-view');
+      var noActBanner = document.getElementById('prog-no-activity-banner');
+
+      document.querySelectorAll('.prog-state-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var s = pill.getAttribute('data-prog-state');
+          document.querySelectorAll('.prog-state-pill').forEach(function (p) {
+            var active = p.getAttribute('data-prog-state') === s;
+            p.setAttribute('aria-pressed', String(active));
+            p.classList.toggle('bg-primary', active);
+            p.classList.toggle('text-on-primary', active);
+            p.classList.toggle('bg-surface-card', !active);
+            p.classList.toggle('border', !active);
+            p.classList.toggle('border-outline', !active);
+            p.classList.toggle('text-on-surface-muted', !active);
+          });
+
+          mainContent.hidden = true;
+          loadingView.hidden = true;
+          errorView.hidden = true;
+          noCoursesView.hidden = true;
+          noActBanner.hidden = true;
+
+          if (s === 'loading') loadingView.hidden = false;
+          else if (s === 'error') errorView.hidden = false;
+          else if (s === 'no-courses') noCoursesView.hidden = false;
+          else {
+            mainContent.hidden = false;
+            if (s === 'no-activity') noActBanner.hidden = false;
+          }
+          announcer.textContent = 'Analytics view changed to ' + s;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
