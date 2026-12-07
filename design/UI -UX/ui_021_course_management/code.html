@@ -1,0 +1,922 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Course Management — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Instructor Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Instructor portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-on-surface-muted mt-0.5">Instructor Portal</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Instructor main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+          <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html#your-courses" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">My Courses</span>
+          </a>
+          <a href="#course-management-workspace" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">folder_managed</span>
+            <span class="sidebar-text">Course Management</span>
+          </a>
+          <a href="#course-builder" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">add_box</span>
+            <span class="sidebar-text">Course Builder</span>
+          </a>
+          <a href="#students" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">groups</span>
+            <span class="sidebar-text">Students</span>
+          </a>
+          <a href="#assessment-builder" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">quiz</span>
+            <span class="sidebar-text">Assessment Builder</span>
+          </a>
+          <a href="#assignments" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+          <a href="#evaluation-workspace" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">rate_review</span>
+            <span class="sidebar-text">Evaluation Workspace</span>
+          </a>
+          <a href="#instructor-analytics" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">analytics</span>
+            <span class="sidebar-text">Instructor Analytics</span>
+          </a>
+          <a href="#live-class-management" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">videocam</span>
+            <span class="sidebar-text">Live Class Management</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#notifications" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+            <span class="sidebar-text">Notifications</span>
+          </a>
+          <a href="#help" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+            <span class="sidebar-text">Help &amp; Support</span>
+          </a>
+          <a href="#settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-text">Profile &amp; Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAc-c1Jp90hkAAd3RHskRctSHSbhKelt5vfYmfuoeUPVJCoOZAWB5aZltSFo45iq4f95nXfAKPEFa3wqu-ZX_SDrsdueuWwdcUFWUdHif2o2naJUbnM0GYcou393ZwZ4WDc1J1XML1o7hYeDgRqIzcgmx5RpTdX7I-Go-Q4HWTZ3bZKNcta6aIjQi778lFCCC_m3anScTlLEBAPkk4bkFKNJ1cj2svimaRpHvcW9Z_7A03RW4JlFLDjDx1GuRkHSg" alt="Dr. Elena Ross" class="w-9 h-9 rounded-full object-cover border border-primary/50 shrink-0">
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Dr. Elena Ross</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Instructor</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html" class="hover:text-on-surface">Instructor Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Course Management</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Course Management</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search courses by title, ID, or category..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <a href="#course-builder" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 h-10 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Create Course</span>
+          </a>
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Instructor profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAc-c1Jp90hkAAd3RHskRctSHSbhKelt5vfYmfuoeUPVJCoOZAWB5aZltSFo45iq4f95nXfAKPEFa3wqu-ZX_SDrsdueuWwdcUFWUdHif2o2naJUbnM0GYcou393ZwZ4WDc1J1XML1o7hYeDgRqIzcgmx5RpTdX7I-Go-Q4HWTZ3bZKNcta6aIjQi778lFCCC_m3anScTlLEBAPkk4bkFKNJ1cj2svimaRpHvcW9Z_7A03RW4JlFLDjDx1GuRkHSg" alt="Dr. Elena Ross" class="w-8 h-8 rounded-full object-cover">
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Dr. Ross</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted hidden sm:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="course-management-workspace" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-7 max-w-[1440px] w-full mx-auto">
+
+        <div id="cm-announcer" aria-live="polite" class="sr-only"></div>
+
+        <!-- View State Preview Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-surface-muted">Workspace State:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview course management states">
+            <button type="button" data-cm-state="default" aria-pressed="true" class="cm-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Default</button>
+            <button type="button" data-cm-state="loading" aria-pressed="false" class="cm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-cm-state="empty" aria-pressed="false" class="cm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">No Courses</button>
+            <button type="button" data-cm-state="error" aria-pressed="false" class="cm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Network Error</button>
+          </div>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="cm-loading-view" hidden class="flex flex-col gap-6 animate-pulse" aria-label="Loading courses">
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+          <div class="h-14 rounded-lg bg-surface-card border border-outline"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+            <div class="h-80 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-80 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-80 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+        </section>
+
+        <!-- Network Error State -->
+        <section id="cm-error-view" hidden class="rounded-lg bg-surface-card border border-error/60 p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-error" aria-hidden="true">cloud_off</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Courses</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">We could not retrieve your course portfolio right now. Please try again.</p>
+          <button type="button" data-cm-state="default" class="cm-state-pill px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry</button>
+        </section>
+
+        <!-- No Courses Created Empty State -->
+        <section id="cm-empty-view" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-4">
+          <div class="w-14 h-14 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container">
+            <span class="material-symbols-outlined text-[28px]" aria-hidden="true">add_box</span>
+          </div>
+          <h2 class="font-headline text-headline-md text-on-surface text-balance">Your Teaching Journey Starts Here</h2>
+          <p class="font-body text-body-md text-on-surface-muted max-w-lg text-pretty">You haven&#39;t created any courses yet. Build your first course and start sharing your knowledge with learners.</p>
+          <a href="#course-builder" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Create Your First Course</a>
+        </section>
+
+        <!-- Default Course Management Content -->
+        <div id="cm-main-content" class="flex flex-col gap-7">
+
+          <!-- 4. Page Header -->
+          <section class="flex flex-wrap items-end justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background">Course Management</h1>
+              <p class="font-body text-body-md text-on-surface-muted">Create, organize, and manage your courses from one central workspace.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html" class="px-4 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md">View Instructor Dashboard</a>
+              <a href="#course-builder" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Create New Course</span>
+              </a>
+            </div>
+          </section>
+
+          <!-- 5. Course Overview Metrics (4 Cards) -->
+          <section aria-label="Course portfolio metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Total Courses</span>
+                <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">folder_managed</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">4</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Managed portfolio</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Published Courses</span>
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">public</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">2</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Open for learners</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Draft Courses</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">edit_note</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">1</p>
+              <p class="font-body text-body-sm text-on-surface-muted">In preparation</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Archived Courses</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">inventory_2</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">0</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Historical records</p>
+            </div>
+          </section>
+
+          <!-- 6. Course Status Navigation Tabs -->
+          <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Course publication status">
+            <button type="button" role="tab" aria-selected="true" data-status-tab="all" class="status-tab shrink-0 px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">All Courses (4)</button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="published" class="status-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Published (2)</button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="draft" class="status-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Drafts (1)</button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="pending" class="status-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Pending Review (1)</button>
+            <button type="button" role="tab" aria-selected="false" data-status-tab="archived" class="status-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Archived (0)</button>
+          </div>
+
+          <!-- 7. Search, Filters & Sorting Toolbar -->
+          <section aria-label="Search and filter courses" class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-3">
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-3 items-center">
+              <div class="relative xl:col-span-4">
+                <label for="cm-search-input" class="sr-only">Search courses</label>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="cm-search-input" type="search" placeholder="Search by title, ID, or category..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+              </div>
+
+              <div class="xl:col-span-2">
+                <label for="cm-filter-cat" class="sr-only">Filter by category</label>
+                <select id="cm-filter-cat" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                  <option value="all">All Categories</option>
+                  <option value="Web Engineering">Web Engineering</option>
+                  <option value="Artificial Intelligence">Artificial Intelligence</option>
+                  <option value="Software Architecture">Software Architecture</option>
+                  <option value="Data &amp; Databases">Data &amp; Databases</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-2">
+                <label for="cm-filter-level" class="sr-only">Filter by skill level</label>
+                <select id="cm-filter-level" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                  <option value="all">All Levels</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-2">
+                <label for="cm-sort" class="sr-only">Sort courses</label>
+                <select id="cm-sort" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                  <option value="updated">Recently Updated</option>
+                  <option value="created">Recently Created</option>
+                  <option value="alpha">Alphabetical</option>
+                  <option value="enrolled">Most Enrolled</option>
+                </select>
+              </div>
+
+              <div class="xl:col-span-2 flex items-center justify-between gap-2">
+                <button id="cm-clear-btn" type="button" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Clear</button>
+                <div class="flex items-center rounded-DEFAULT bg-surface border border-outline p-0.5" role="group" aria-label="View layout toggle">
+                  <button id="view-grid-btn" type="button" aria-pressed="true" aria-label="Grid view" class="p-1.5 rounded-sm bg-primary text-on-primary cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">grid_view</span>
+                  </button>
+                  <button id="view-table-btn" type="button" aria-pressed="false" aria-label="Table view" class="p-1.5 rounded-sm text-on-surface-muted hover:text-on-surface cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_rows</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-subtle">
+              <span id="cm-results-count" class="font-label text-label-md text-on-surface-muted tabular-nums">4 courses shown</span>
+            </div>
+          </section>
+
+          <!-- 8A. Course Grid View -->
+          <section id="cm-grid-view" aria-label="Courses grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch"></section>
+
+          <!-- 8B. Course Table View -->
+          <section id="cm-table-view" hidden aria-label="Courses table" class="rounded-lg bg-surface-card border border-outline overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr class="border-b border-outline bg-surface font-label text-label-md text-on-surface-muted">
+                  <th class="py-3.5 px-4">Course</th>
+                  <th class="py-3.5 px-4">Category</th>
+                  <th class="py-3.5 px-4">Students</th>
+                  <th class="py-3.5 px-4">Status</th>
+                  <th class="py-3.5 px-4">Last Updated</th>
+                  <th class="py-3.5 px-4">Created</th>
+                  <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cm-table-body" class="divide-y divide-outline-subtle font-body text-body-sm"></tbody>
+            </table>
+          </section>
+
+          <!-- Contextual Empty State (No Results / No Drafts / No Archived) -->
+          <section id="cm-contextual-empty" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-[36px] text-on-surface-muted" aria-hidden="true">inventory_2</span>
+            <h2 id="cm-empty-title" class="font-headline text-headline-sm text-on-surface">No Courses Found</h2>
+            <p id="cm-empty-desc" class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">Try changing your search terms or adjusting your filters.</p>
+            <button id="cm-empty-reset-btn" type="button" class="mt-1 px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Clear Filters</button>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 11. Course Details Preview Modal -->
+  <div id="course-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden my-auto flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between gap-4">
+        <h2 id="preview-modal-title" class="font-headline text-headline-sm text-on-surface">Course Preview</h2>
+        <button id="close-preview-modal" type="button" aria-label="Close course preview" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-6 flex flex-col gap-5 max-h-[798px] overflow-y-auto" data-stitch-vh="max-h-[798px]===max-h-[78vh]">
+        <img id="preview-img" src="https://lh3.googleusercontent.com/aida/ALJJyrB-mpkltxRdaZRUftKCLQjD1SryBAN-BaKmkANwoFkIgxHU08qa5Vz_89JxWFuKys6-5QflIoQmxq79kEjqsRQLxRrrKUEQBA-54MZrBS3O3Ru6_fROXQnEiCHWf-FOft7Hk0SL1daXvOgaqdZwmb-tDqcLwVzjdm5iVa-VsD1fGWaWlyjuhkQys7wVUEGoEz8ahp1fGlzh6g8ObjXMsJEQ_To4D6m1ATvI-KPqIWsbw9lY47tI91UYXfRljCmvHh0" alt="Course cover" class="w-full h-44 object-cover rounded-lg border border-outline">
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="preview-status" class="px-2.5 py-0.5 rounded-full bg-success/15 border border-success/40 text-success font-label text-label-sm">Published</span>
+          <span id="preview-cat" class="font-label text-label-md text-secondary">Web Engineering</span>
+          <span id="preview-level" class="font-label text-label-md text-on-surface-muted">• Intermediate</span>
+        </div>
+        <div>
+          <h3 id="preview-title" class="font-headline text-headline-md text-on-surface">Full-Stack Web Engineering</h3>
+          <p id="preview-desc" class="font-body text-body-sm text-on-surface-muted mt-1.5 text-pretty"></p>
+        </div>
+        <div class="rounded-md bg-surface-card border border-outline p-4 grid grid-cols-2 sm:grid-cols-3 gap-3 font-body text-body-sm">
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted uppercase">Enrolled</p>
+            <p id="preview-students" class="font-label text-label-lg text-on-surface mt-0.5 tabular-nums">64 students</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted uppercase">Curriculum</p>
+            <p id="preview-modules" class="font-label text-label-lg text-on-surface mt-0.5 tabular-nums">8 Modules</p>
+          </div>
+          <div>
+            <p class="font-label text-label-sm text-on-surface-muted uppercase">Last Updated</p>
+            <p id="preview-updated" class="font-label text-label-lg text-on-surface mt-0.5 tabular-nums">Dec 4, 2026</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-end gap-2.5 pt-3 border-t border-outline-subtle">
+          <a href="#students" class="px-4 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md">Manage Students</a>
+          <a href="#course-builder" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90">Open Course Builder</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lifecycle Confirmation Modal (Publish / Archive / Delete) -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between gap-4">
+        <h2 id="confirm-modal-title" class="font-headline text-headline-sm text-on-surface">Confirm Action</h2>
+        <button id="close-confirm-modal" type="button" aria-label="Close confirmation dialog" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-6 flex flex-col gap-4">
+        <p id="confirm-modal-desc" class="font-body text-body-sm text-on-surface-muted text-pretty"></p>
+        <div id="confirm-delete-guard" hidden class="flex flex-col gap-1.5">
+          <label for="confirm-delete-input" class="font-label text-label-md text-on-surface">Type <span class="text-error">DELETE</span> to confirm</label>
+          <input id="confirm-delete-input" type="text" placeholder="DELETE" class="px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm">
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button id="cancel-confirm-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+          <button id="proceed-confirm-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="63c09c3cf6f8a26e===../../images/course_cover_fullstack.jpg|||a14fa97b88b826bc===../../images/course_cover_ai_agents.jpg|||3c7935f3a53ffb14===../../images/course_cover_typescript.jpg|||4b85567d3f36b309===../../images/course_cover_databases.jpg">
+    (function () {
+      const courses = [
+        {
+          id: 'CRS-104',
+          title: 'Full-Stack Web Engineering',
+          desc: 'Build production web applications with modular React architecture, REST APIs, and relational persistence.',
+          category: 'Web Engineering',
+          level: 'Intermediate',
+          status: 'published',
+          students: 64,
+          modules: '8 Modules • 42 Lessons',
+          updated: 'Dec 4, 2026',
+          created: 'Aug 12, 2026',
+          updatedOrder: 20261204,
+          createdOrder: 20260812,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrB-mpkltxRdaZRUftKCLQjD1SryBAN-BaKmkANwoFkIgxHU08qa5Vz_89JxWFuKys6-5QflIoQmxq79kEjqsRQLxRrrKUEQBA-54MZrBS3O3Ru6_fROXQnEiCHWf-FOft7Hk0SL1daXvOgaqdZwmb-tDqcLwVzjdm5iVa-VsD1fGWaWlyjuhkQys7wVUEGoEz8ahp1fGlzh6g8ObjXMsJEQ_To4D6m1ATvI-KPqIWsbw9lY47tI91UYXfRljCmvHh0'
+        },
+        {
+          id: 'CRS-208',
+          title: 'AI Agents & Prompt Systems',
+          desc: 'Design reliable tool-calling workflows, structured outputs, and evaluation harnesses for LLM agents.',
+          category: 'Artificial Intelligence',
+          level: 'Advanced',
+          status: 'published',
+          students: 52,
+          modules: '6 Modules • 28 Lessons',
+          updated: 'Dec 2, 2026',
+          created: 'Sep 19, 2026',
+          updatedOrder: 20261202,
+          createdOrder: 20260919,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrBwpVtRFEoMJGABUyW5EK4ZYDIXO60qZRFZd1nzIYZCR90w8pb7bBh5oyMLEIU4vn9JCcGHUYGMkuqOn8XykZkgt9uHnfhebnifE8LXmRpbBbSYAaa1f6chBEALYF0113hSVNwu50sbZ7B_TkaGSnU-6WAoj4-d2lcZR_fDieO0Jw2McUty2hvZaDooHdhB4ML17O2Nh_dJCyuYMp9s5OADAvvDGvLo5L2WV8TibEPr1xhJjuAG6lKG2CRzHXQt_A'
+        },
+        {
+          id: 'CRS-312',
+          title: 'TypeScript System Design',
+          desc: 'Type-safe domain modeling, generics, and scalable monorepo patterns for engineering teams.',
+          category: 'Software Architecture',
+          level: 'Intermediate',
+          status: 'draft',
+          students: 0,
+          modules: '5 Modules • 19 Lessons',
+          updated: 'Nov 29, 2026',
+          created: 'Nov 15, 2026',
+          updatedOrder: 20261129,
+          createdOrder: 20261115,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDXmF2QyZehdtUSEWmkSu1uKGAqDNLWxY6WqX69wd6mO2FggLJsdthJvjm4Vqf3ufhBNfIEfr7-9aUjRshtkKeiCGPs-28CDysWy3Q6y9gS_N5w30XY1VQNNxaO1j44PQEzJyxRY1ZMleKcWffV-nin94HATESyBtV04dmQSjl-eo6U2Beuyt8KUL8VRU2W6SLWteK-qaJzlP_S3AJhMW4sFrc-mdVediMNwmCpGAvlyCp8eQ8tCSzrn5rey4sByGM'
+        },
+        {
+          id: 'CRS-118',
+          title: 'Database Management Systems',
+          desc: 'Relational schema normalization, indexing strategies, query planning, and transaction isolation.',
+          category: 'Data & Databases',
+          level: 'Beginner',
+          status: 'pending',
+          students: 0,
+          modules: '7 Modules • 31 Lessons',
+          updated: 'Dec 1, 2026',
+          created: 'Oct 28, 2026',
+          updatedOrder: 20261201,
+          createdOrder: 20261028,
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrDCk923KnDgtoCHboQlEnoJhxE9oaBCmkTUHP6EeFyyCDOmh_DdI45vaouc5aDGsjkjCb7XG1m2IqLJWC009QGuE2WRt1zhMMUVkJK3C2mscKk4fqcjznWjyE3-KncHukazIWLD9yu5_c3uTrrHSzsCcc2lP5lMehnlPNVzwMvtfNraCF-FZc5-m5d_5V3SsMV0V4p-EilE_T_wreR_a-UtBJIyjmA2QwnfwKPTajq31RHirYNi_jvcq4Ua1IWcJg'
+        }
+      ];
+
+      let activeTab = 'all';
+      let viewMode = 'grid';
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openMobileBtn = document.getElementById('open-mobile-sidebar');
+      const closeMobileBtn = document.getElementById('close-mobile-sidebar');
+      const collapseBtn = document.getElementById('collapse-sidebar-btn');
+      const collapseIcon = document.getElementById('collapse-icon');
+      const announcer = document.getElementById('cm-announcer');
+
+      function announce(msg) { if (announcer) announcer.textContent = msg; }
+
+      if (openMobileBtn) {
+        openMobileBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeMobileSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !isCollapsed);
+          document.querySelectorAll('.sidebar-text').forEach((el) => {
+            el.classList.toggle('hidden', isCollapsed);
+          });
+          collapseIcon.textContent = isCollapsed ? 'chevron_right' : 'chevron_left';
+        });
+      }
+
+      const statusBadge = {
+        published: { label: 'Published', cls: 'bg-success/15 border border-success/40 text-success' },
+        draft: { label: 'Draft', cls: 'bg-surface border border-outline text-on-surface-muted' },
+        pending: { label: 'Pending Review', cls: 'bg-warning/15 border border-warning/40 text-warning' },
+        archived: { label: 'Archived', cls: 'bg-surface-elevated border border-outline text-on-surface-muted' }
+      };
+
+      const gridEl = document.getElementById('cm-grid-view');
+      const tableEl = document.getElementById('cm-table-view');
+      const tableBody = document.getElementById('cm-table-body');
+      const contextualEmpty = document.getElementById('cm-contextual-empty');
+      const emptyTitle = document.getElementById('cm-empty-title');
+      const emptyDesc = document.getElementById('cm-empty-desc');
+      const resultsCount = document.getElementById('cm-results-count');
+      const searchInput = document.getElementById('cm-search-input');
+      const headerSearch = document.getElementById('header-search');
+      const catSelect = document.getElementById('cm-filter-cat');
+      const levelSelect = document.getElementById('cm-filter-level');
+      const sortSelect = document.getElementById('cm-sort');
+
+      function renderCourses() {
+        const q = (searchInput.value || headerSearch.value || '').trim().toLowerCase();
+        const cat = catSelect.value;
+        const lvl = levelSelect.value;
+        const sort = sortSelect.value;
+
+        let list = courses.filter((c) => {
+          const matchesTab = activeTab === 'all' || c.status === activeTab;
+          const matchesQ = !q || c.title.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || c.category.toLowerCase().includes(q);
+          const matchesCat = cat === 'all' || c.category === cat;
+          const matchesLvl = lvl === 'all' || c.level === lvl;
+          return matchesTab && matchesQ && matchesCat && matchesLvl;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'updated') return b.updatedOrder - a.updatedOrder;
+          if (sort === 'created') return b.createdOrder - a.createdOrder;
+          if (sort === 'enrolled') return b.students - a.students;
+          return a.title.localeCompare(b.title);
+        });
+
+        resultsCount.textContent = list.length + ' courses shown';
+
+        if (list.length === 0) {
+          gridEl.hidden = true;
+          tableEl.hidden = true;
+          contextualEmpty.hidden = false;
+          if (activeTab === 'archived' && !q) {
+            emptyTitle.textContent = 'No Archived Courses';
+            emptyDesc.textContent = 'Archived courses will appear here when you move them out of your active course list.';
+          } else if (activeTab === 'draft' && !q) {
+            emptyTitle.textContent = 'No Draft Courses';
+            emptyDesc.textContent = 'Courses you save before publishing will appear here.';
+          } else {
+            emptyTitle.textContent = 'No Courses Found';
+            emptyDesc.textContent = 'Try changing your search terms or adjusting your filters.';
+          }
+          return;
+        }
+
+        contextualEmpty.hidden = true;
+        gridEl.hidden = viewMode !== 'grid';
+        tableEl.hidden = viewMode !== 'table';
+
+        gridEl.innerHTML = '';
+        tableBody.innerHTML = '';
+
+        list.forEach((c) => {
+          const b = statusBadge[c.status];
+          const card = document.createElement('article');
+          card.className = 'rounded-lg bg-surface-card border border-outline overflow-hidden flex flex-col justify-between h-full';
+          card.innerHTML = `
+            <div>
+              <img src="${c.img}" alt="${c.title}" class="w-full h-40 object-cover">
+              <div class="p-5 flex flex-col gap-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-secondary uppercase">${c.category}</span>
+                  <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${b.cls}">${b.label}</span>
+                </div>
+                <h3 class="font-label text-label-lg text-on-surface">${c.title}</h3>
+                <p class="font-body text-body-sm text-on-surface-muted line-clamp-2">${c.desc}</p>
+                <div class="flex items-center justify-between gap-2 font-body text-body-sm text-on-surface-muted tabular-nums pt-1">
+                  <span>${c.students} students • ${c.level}</span>
+                  <span>${c.id}</span>
+                </div>
+              </div>
+            </div>
+            <div class="px-5 py-3 border-t border-outline-subtle flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <button type="button" data-preview="${c.id}" class="px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">Preview</button>
+                <a href="#course-builder" class="px-3 py-1.5 rounded-DEFAULT bg-surface border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md">Edit</a>
+              </div>
+              <div class="flex items-center gap-1">
+                ${c.status === 'draft' ? `<button type="button" data-confirm="publish" data-id="${c.id}" aria-label="Publish ${c.title}" class="p-1.5 rounded-DEFAULT text-success hover:bg-surface cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">publish</span></button>` : ''}
+                <button type="button" data-confirm="archive" data-id="${c.id}" aria-label="Archive ${c.title}" class="p-1.5 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">inventory_2</span></button>
+                <button type="button" data-confirm="delete" data-id="${c.id}" aria-label="Delete ${c.title}" class="p-1.5 rounded-DEFAULT text-on-surface-muted hover:text-error hover:bg-surface cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span></button>
+              </div>
+            </div>
+          `;
+          gridEl.appendChild(card);
+
+          const row = document.createElement('tr');
+          row.className = 'hover:bg-surface/60';
+          row.innerHTML = `
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-3">
+                <img src="${c.img}" alt="${c.title}" class="w-12 h-9 rounded-sm object-cover shrink-0">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">${c.title}</p>
+                  <p class="font-label text-label-sm text-on-surface-muted tabular-nums">${c.id}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 text-on-surface-muted">${c.category}</td>
+            <td class="py-3.5 px-4 text-on-surface tabular-nums">${c.students}</td>
+            <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${b.cls}">${b.label}</span></td>
+            <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">${c.updated}</td>
+            <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">${c.created}</td>
+            <td class="py-3.5 px-4 text-right">
+              <button type="button" data-preview="${c.id}" class="font-label text-label-md text-highlight hover:underline cursor-pointer mr-3">Preview</button>
+              <a href="#course-builder" class="font-label text-label-md text-on-surface hover:underline">Edit</a>
+            </td>
+          `;
+          tableBody.appendChild(row);
+        });
+      }
+
+      document.querySelectorAll('.status-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeTab = tab.dataset.statusTab;
+          document.querySelectorAll('.status-tab').forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', String(active));
+            t.className = active
+              ? 'status-tab shrink-0 px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'status-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+          renderCourses();
+        });
+      });
+
+      const viewGridBtn = document.getElementById('view-grid-btn');
+      const viewTableBtn = document.getElementById('view-table-btn');
+      viewGridBtn.addEventListener('click', () => {
+        viewMode = 'grid';
+        viewGridBtn.setAttribute('aria-pressed', 'true');
+        viewTableBtn.setAttribute('aria-pressed', 'false');
+        viewGridBtn.className = 'p-1.5 rounded-sm bg-primary text-on-primary cursor-pointer';
+        viewTableBtn.className = 'p-1.5 rounded-sm text-on-surface-muted hover:text-on-surface cursor-pointer';
+        renderCourses();
+      });
+      viewTableBtn.addEventListener('click', () => {
+        viewMode = 'table';
+        viewTableBtn.setAttribute('aria-pressed', 'true');
+        viewGridBtn.setAttribute('aria-pressed', 'false');
+        viewTableBtn.className = 'p-1.5 rounded-sm bg-primary text-on-primary cursor-pointer';
+        viewGridBtn.className = 'p-1.5 rounded-sm text-on-surface-muted hover:text-on-surface cursor-pointer';
+        renderCourses();
+      });
+
+      [searchInput, headerSearch, catSelect, levelSelect, sortSelect].forEach((el) => {
+        el.addEventListener('input', renderCourses);
+        el.addEventListener('change', renderCourses);
+      });
+
+      function clearFilters() {
+        activeTab = 'all';
+        searchInput.value = '';
+        headerSearch.value = '';
+        catSelect.value = 'all';
+        levelSelect.value = 'all';
+        sortSelect.value = 'updated';
+        document.querySelectorAll('.status-tab').forEach((t, idx) => {
+          t.setAttribute('aria-selected', String(idx === 0));
+          t.className = idx === 0
+            ? 'status-tab shrink-0 px-3.5 py-2 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer'
+            : 'status-tab shrink-0 px-3.5 py-2 rounded-full bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+        });
+        renderCourses();
+      }
+      document.getElementById('cm-clear-btn').addEventListener('click', clearFilters);
+      document.getElementById('cm-empty-reset-btn').addEventListener('click', clearFilters);
+
+      // Preview & Confirm Modals
+      const previewModal = document.getElementById('course-preview-modal');
+      const confirmModal = document.getElementById('confirm-modal');
+
+      document.getElementById('cm-main-content').addEventListener('click', (e) => {
+        const prevBtn = e.target.closest('button[data-preview]');
+        if (prevBtn) {
+          const c = courses.find((x) => x.id === prevBtn.dataset.preview);
+          if (!c) return;
+          document.getElementById('preview-img').src = c.img;
+          document.getElementById('preview-title').textContent = c.title;
+          document.getElementById('preview-desc').textContent = c.desc;
+          document.getElementById('preview-cat').textContent = c.category;
+          document.getElementById('preview-level').textContent = '• ' + c.level;
+          document.getElementById('preview-students').textContent = c.students + ' students';
+          document.getElementById('preview-modules').textContent = c.modules;
+          document.getElementById('preview-updated').textContent = c.updated;
+          const b = statusBadge[c.status];
+          const stEl = document.getElementById('preview-status');
+          stEl.textContent = b.label;
+          stEl.className = 'px-2.5 py-0.5 rounded-full font-label text-label-sm ' + b.cls;
+          previewModal.hidden = false;
+        }
+
+        const confBtn = e.target.closest('button[data-confirm]');
+        if (confBtn) {
+          const c = courses.find((x) => x.id === confBtn.dataset.id);
+          if (!c) return;
+          const action = confBtn.dataset.confirm;
+          const titleEl = document.getElementById('confirm-modal-title');
+          const descEl = document.getElementById('confirm-modal-desc');
+          const delGuard = document.getElementById('confirm-delete-guard');
+          const proceedBtn = document.getElementById('proceed-confirm-btn');
+
+          delGuard.hidden = action !== 'delete';
+          if (action === 'publish') {
+            titleEl.textContent = 'Publish Course';
+            descEl.textContent = 'Validate and publish "' + c.title + '" so eligible learners can enroll?';
+            proceedBtn.className = 'px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer';
+            proceedBtn.textContent = 'Publish Course';
+          } else if (action === 'archive') {
+            titleEl.textContent = 'Archive Course';
+            descEl.textContent = 'Move "' + c.title + '" to Archived? It will no longer accept new enrollments.';
+            proceedBtn.className = 'px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer';
+            proceedBtn.textContent = 'Archive Course';
+          } else {
+            titleEl.textContent = 'Delete Course';
+            descEl.textContent = 'Permanently delete "' + c.title + '"? This action requires confirmation and cannot be undone.';
+            proceedBtn.className = 'px-4 py-2 rounded-DEFAULT bg-error text-on-error font-label text-label-md cursor-pointer';
+            proceedBtn.textContent = 'Delete Course';
+          }
+          confirmModal.hidden = false;
+        }
+      });
+
+      document.getElementById('close-preview-modal').addEventListener('click', () => { previewModal.hidden = true; });
+      document.getElementById('close-confirm-modal').addEventListener('click', () => { confirmModal.hidden = true; });
+      document.getElementById('cancel-confirm-btn').addEventListener('click', () => { confirmModal.hidden = true; });
+      document.getElementById('proceed-confirm-btn').addEventListener('click', () => {
+        confirmModal.hidden = true;
+        announce('Course action confirmed.');
+      });
+
+      // State Switcher
+      const loadingView = document.getElementById('cm-loading-view');
+      const errorView = document.getElementById('cm-error-view');
+      const emptyView = document.getElementById('cm-empty-view');
+      const mainContent = document.getElementById('cm-main-content');
+
+      document.querySelectorAll('.cm-state-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const state = pill.dataset.cmState;
+          document.querySelectorAll('.cm-state-pill').forEach((p) => {
+            const active = p.dataset.cmState === state;
+            p.setAttribute('aria-pressed', String(active));
+            p.className = active
+              ? 'cm-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'cm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+          loadingView.hidden = state !== 'loading';
+          errorView.hidden = state !== 'error';
+          emptyView.hidden = state !== 'empty';
+          mainContent.hidden = state !== 'default';
+        });
+      });
+
+      renderCourses();
+    })();
+  </script>
+
+
+</body></html>
