@@ -1,0 +1,566 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create a New Password — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ambient-violet {
+      background: radial-gradient(circle at 50% 25%, rgba(112, 71, 255, 0.22) 0%, rgba(8, 13, 27, 0) 65%);
+    }
+    .ambient-cyan {
+      background: radial-gradient(circle at 80% 80%, rgba(25, 198, 210, 0.14) 0%, rgba(8, 13, 27, 0) 60%);
+    }
+    .grid-blueprint {
+      background-image:
+        linear-gradient(to right, rgba(41, 54, 83, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41, 54, 83, 0.22) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] relative flex flex-col items-center justify-between gap-6 p-4 sm:p-8 overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Subtle Ambient Lighting & Grid -->
+    <div class="pointer-events-none absolute inset-0 grid-blueprint opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-2xl h-96 ambient-violet" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 ambient-cyan" aria-hidden="true"></div>
+
+    <!-- Minimal Header -->
+    <header class="relative z-10 w-full max-w-lg flex items-center justify-between gap-4 py-2">
+      <a href="../edvoskill-landing/EdvoSkillLanding.html" class="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT px-1 py-1">
+        <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+          <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+          <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+          <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+          <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+        </svg>
+        <div class="flex flex-col">
+          <span class="font-headline text-headline-sm text-on-background leading-none">EdvoSkill</span>
+          <span class="font-label text-label-md text-secondary mt-0.5">Secure Account Recovery</span>
+        </div>
+      </a>
+
+      <a href="../edvoskill-login/EdvoSkillLogin.html" class="inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm px-2 py-1">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Login</span>
+      </a>
+    </header>
+
+    <!-- Main Reset Card -->
+    <main class="relative z-10 w-full max-w-lg rounded-xl bg-surface border border-outline shadow-2xl p-6 sm:p-10">
+
+      <!-- States 1–5 & 8: Password Reset Form View -->
+      <section id="reset-form-view" class="flex flex-col items-center text-center gap-6">
+        <!-- Custom Security Illustration -->
+        <div class="py-1 flex items-center justify-center">
+          <svg class="w-28 h-24" viewBox="0 0 120 96" fill="none" aria-hidden="true">
+            <circle cx="60" cy="48" r="40" fill="#7047FF" fill-opacity="0.14"></circle>
+            <circle cx="22" cy="26" r="2.5" fill="#19C6D2"></circle>
+            <circle cx="98" cy="24" r="2.5" fill="#A78BFA"></circle>
+            <rect x="92" y="68" width="6" height="6" rx="1.5" transform="rotate(20 92 68)" fill="#19C6D2" fill-opacity="0.8"></rect>
+            <!-- Security Shield -->
+            <path d="M60 16L88 26V48C88 64.5 76 76.5 60 82C44 76.5 32 64.5 32 48V26L60 16Z" fill="#151D35" stroke="#293653" stroke-width="2"></path>
+            <!-- Lock Body -->
+            <rect x="49" y="44" width="22" height="17" rx="4" fill="#7047FF" fill-opacity="0.25" stroke="#A78BFA" stroke-width="2"></rect>
+            <path d="M53 44V39C53 35.1 56.1 32 60 32C63.9 32 67 35.1 67 39V44" stroke="#19C6D2" stroke-width="2" stroke-linecap="round"></path>
+            <circle cx="60" cy="52.5" r="2" fill="#19C6D2"></circle>
+          </svg>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Create a New Password</h1>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Choose a strong password to secure your EdvoSkill account. Make sure it is different from your previous password.
+          </p>
+        </div>
+
+        <!-- Network / Server Error Banner (State 8) -->
+        <div id="reset-banner" role="alert" hidden class="w-full rounded-md p-3.5 border border-error/50 bg-error/10 text-on-surface text-left flex items-start gap-3">
+          <span class="material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-error" aria-hidden="true">error</span>
+          <div class="flex-1 flex flex-col gap-1">
+            <p id="reset-banner-title" class="font-label text-label-lg"></p>
+            <p id="reset-banner-desc" class="font-body text-body-sm text-on-surface-muted"></p>
+            <button id="reset-retry-btn" type="button" class="self-start font-label text-label-md text-secondary underline hover:text-on-surface cursor-pointer">
+              Retry Password Reset
+            </button>
+          </div>
+        </div>
+
+        <form id="reset-form" novalidate class="w-full flex flex-col gap-5 text-left">
+          <!-- Field 1: New Password -->
+          <div class="flex flex-col gap-2">
+            <label for="newPassword" class="font-label text-label-lg text-on-surface">New Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="newPassword" name="newPassword" type="password" autocomplete="new-password" placeholder="Enter your new password" aria-describedby="strength-hint req-list error-newPassword" required class="w-full pl-10 pr-11 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/35 focus:outline-none font-body text-body-md transition-colors duration-state-change">
+              <button type="button" id="toggle-new-pw" aria-label="Show new password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm p-0.5 cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+
+            <!-- Strength Indicator -->
+            <div class="flex flex-col gap-1.5 pt-0.5">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex-1 grid grid-cols-4 gap-1.5">
+                  <div id="str-1" class="h-1.5 rounded-full bg-outline"></div>
+                  <div id="str-2" class="h-1.5 rounded-full bg-outline"></div>
+                  <div id="str-3" class="h-1.5 rounded-full bg-outline"></div>
+                  <div id="str-4" class="h-1.5 rounded-full bg-outline"></div>
+                </div>
+                <span id="strength-label" class="font-label text-label-md text-on-surface-muted">Not entered</span>
+              </div>
+              <p id="strength-hint" class="font-body text-body-sm text-on-surface-muted">
+                Use at least 12 characters with mixed case, numbers, and symbols.
+              </p>
+            </div>
+
+            <!-- Compact 5-item Password Requirements Checklist -->
+            <ul id="req-list" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 p-3 rounded-md bg-surface-card border border-outline-subtle font-body text-body-sm text-on-surface-muted">
+              <li id="req-len" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span> Minimum 12 characters</li>
+              <li id="req-upper" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span> One uppercase letter</li>
+              <li id="req-lower" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span> One lowercase letter</li>
+              <li id="req-num" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span> One number</li>
+              <li id="req-sym" class="inline-flex items-center gap-1.5 sm:col-span-2"><span class="material-symbols-outlined text-[15px]" aria-hidden="true">radio_button_unchecked</span> One special character</li>
+            </ul>
+
+            <p id="error-newPassword" role="alert" hidden class="inline-flex items-center gap-1.5 font-body text-body-sm text-error">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              <span id="error-newPassword-text"></span>
+            </p>
+          </div>
+
+          <!-- Field 2: Confirm New Password -->
+          <div class="flex flex-col gap-1.5">
+            <label for="confirmNewPassword" class="font-label text-label-lg text-on-surface">Confirm New Password</label>
+            <div class="relative">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+              <input id="confirmNewPassword" name="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Re-enter your new password" aria-describedby="error-confirmNewPassword match-confirmNewPassword" required class="w-full pl-10 pr-11 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/35 focus:outline-none font-body text-body-md transition-colors duration-state-change">
+              <button type="button" id="toggle-confirm-pw" aria-label="Show confirm password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm p-0.5 cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+            <p id="error-confirmNewPassword" role="alert" hidden class="inline-flex items-center gap-1.5 font-body text-body-sm text-error">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+              <span id="error-confirmNewPassword-text">Passwords do not match.</span>
+            </p>
+            <p id="match-confirmNewPassword" role="status" hidden class="inline-flex items-center gap-1.5 font-body text-body-sm text-secondary">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              <span>Passwords match</span>
+            </p>
+          </div>
+
+          <!-- Primary CTA -->
+          <button id="reset-btn" type="submit" disabled data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight disabled:bg-surface-elevated disabled:text-on-surface-muted disabled:border disabled:border-outline disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight transition-colors duration-state-change shadow-lg shadow-primary/25 cursor-pointer">
+            <span id="reset-spinner" hidden class="w-4 h-4 border-2 border-on-primary/30 border-t-on-primary rounded-full animate-spin motion-reduce:animate-none" aria-hidden="true"></span>
+            <span id="reset-label" data-design-text-token="label-lg" class="font-label text-label-lg">Reset Password</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- State 6: Password Successfully Reset -->
+      <section id="reset-success-view" hidden class="flex flex-col items-center text-center gap-6 py-2">
+        <div class="w-20 h-20 rounded-full bg-secondary-container border-2 border-secondary flex items-center justify-center text-secondary shadow-lg shadow-secondary/20">
+          <span class="material-symbols-outlined text-[40px]" aria-hidden="true">verified_user</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Password Reset Successful</h2>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Your password has been updated successfully. You can now sign in using your new password.
+          </p>
+        </div>
+
+        <a href="../edvoskill-login/EdvoSkillLogin.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight transition-colors duration-state-change shadow-lg shadow-primary/30 cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Go to Login</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- State 7: Invalid or Expired Reset Link -->
+      <section id="reset-expired-view" hidden class="flex flex-col items-center text-center gap-6 py-2">
+        <div class="w-20 h-20 rounded-full bg-warning/15 border-2 border-warning/60 flex items-center justify-center text-warning">
+          <span class="material-symbols-outlined text-[38px]" aria-hidden="true">link_off</span>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Reset Link Expired</h2>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            This password reset link is invalid or has expired. Request a new link to continue.
+          </p>
+        </div>
+
+        <div class="w-full flex flex-col gap-3">
+          <a href="../edvoskill-forgot-password/EdvoSkillForgotPassword.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight transition-colors duration-state-change shadow-lg shadow-primary/30 cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Request New Reset Link</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <a href="../edvoskill-login/EdvoSkillLogin.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface underline py-1">
+            Back to Login
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Interactive State Preview Bar (States 1–8) -->
+    <aside aria-label="Reset password state preview controls" class="relative z-10 w-full max-w-2xl rounded-lg bg-surface-card/80 border border-outline p-3 flex flex-wrap items-center justify-center gap-1.5">
+      <span class="font-label text-label-md text-on-surface-muted mr-1">States:</span>
+      <button type="button" data-reset-state="default" class="reset-pill px-2 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md cursor-pointer">01 Default</button>
+      <button type="button" data-reset-state="entry" class="reset-pill px-2 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">02 Typing</button>
+      <button type="button" data-reset-state="mismatch" class="reset-pill px-2 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">03 Mismatch</button>
+      <button type="button" data-reset-state="valid" class="reset-pill px-2 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">04 Valid</button>
+      <button type="button" data-reset-state="submitting" class="reset-pill px-2 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">05 Submitting</button>
+      <button type="button" data-reset-state="success" class="reset-pill px-2 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">06 Success</button>
+      <button type="button" data-reset-state="expired" class="reset-pill px-2 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">07 Expired Link</button>
+      <button type="button" data-reset-state="error" class="reset-pill px-2 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">08 Error</button>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('reset-form');
+      var newPw = document.getElementById('newPassword');
+      var confirmPw = document.getElementById('confirmNewPassword');
+      var toggleNew = document.getElementById('toggle-new-pw');
+      var toggleConfirm = document.getElementById('toggle-confirm-pw');
+
+      var resetBtn = document.getElementById('reset-btn');
+      var resetSpinner = document.getElementById('reset-spinner');
+      var resetLabel = document.getElementById('reset-label');
+
+      var formView = document.getElementById('reset-form-view');
+      var successView = document.getElementById('reset-success-view');
+      var expiredView = document.getElementById('reset-expired-view');
+
+      var banner = document.getElementById('reset-banner');
+      var bannerTitle = document.getElementById('reset-banner-title');
+      var bannerDesc = document.getElementById('reset-banner-desc');
+      var retryBtn = document.getElementById('reset-retry-btn');
+
+      var errConfirm = document.getElementById('error-confirmNewPassword');
+      var matchConfirm = document.getElementById('match-confirmNewPassword');
+
+      var isSubmitting = false;
+
+      function setupToggle(btn, input, labelText) {
+        btn.addEventListener('click', function () {
+          var isPw = input.getAttribute('type') === 'password';
+          input.setAttribute('type', isPw ? 'text' : 'password');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isPw ? 'visibility_off' : 'visibility';
+          btn.setAttribute('aria-label', (isPw ? 'Hide ' : 'Show ') + labelText);
+        });
+      }
+      setupToggle(toggleNew, newPw, 'new password');
+      setupToggle(toggleConfirm, confirmPw, 'confirm password');
+
+      function updateChecklistItem(id, met) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var icon = el.querySelector('.material-symbols-outlined');
+        if (met) {
+          el.classList.remove('text-on-surface-muted');
+          el.classList.add('text-secondary');
+          if (icon) icon.textContent = 'check_circle';
+        } else {
+          el.classList.remove('text-secondary');
+          el.classList.add('text-on-surface-muted');
+          if (icon) icon.textContent = 'radio_button_unchecked';
+        }
+      }
+
+      function evaluatePolicy(pw) {
+        var checks = {
+          len: pw.length >= 12,
+          upper: /[A-Z]/.test(pw),
+          lower: /[a-z]/.test(pw),
+          num: /[0-9]/.test(pw),
+          sym: /[^A-Za-z0-9]/.test(pw)
+        };
+        updateChecklistItem('req-len', checks.len);
+        updateChecklistItem('req-upper', checks.upper);
+        updateChecklistItem('req-lower', checks.lower);
+        updateChecklistItem('req-num', checks.num);
+        updateChecklistItem('req-sym', checks.sym);
+
+        var count = (checks.len ? 1 : 0) + (checks.upper ? 1 : 0) + (checks.lower ? 1 : 0) + (checks.num ? 1 : 0) + (checks.sym ? 1 : 0);
+        var tier = count <= 1 ? 1 : count <= 3 ? 2 : count === 4 ? 3 : 4;
+
+        var bars = [document.getElementById('str-1'), document.getElementById('str-2'), document.getElementById('str-3'), document.getElementById('str-4')];
+        var label = document.getElementById('strength-label');
+        var hint = document.getElementById('strength-hint');
+        var colors = ['bg-error', 'bg-warning', 'bg-secondary', 'bg-success'];
+        var labels = ['Weak', 'Fair', 'Good', 'Strong'];
+
+        bars.forEach(function (bar, i) {
+          bar.className = 'h-1.5 rounded-full ' + (pw.length > 0 && i < tier ? colors[tier - 1] : 'bg-outline');
+        });
+
+        if (pw.length === 0) {
+          label.textContent = 'Not entered';
+          label.className = 'font-label text-label-md text-on-surface-muted';
+          hint.textContent = 'Use at least 12 characters with mixed case, numbers, and symbols.';
+        } else {
+          label.textContent = labels[tier - 1];
+          label.className = 'font-label text-label-md ' + (tier >= 3 ? 'text-secondary' : 'text-warning');
+          hint.textContent = tier === 4
+            ? 'Meets all EdvoSkill password policy requirements.'
+            : 'Add remaining character types or length to meet policy.';
+        }
+
+        return count === 5;
+      }
+
+      function validateForm() {
+        var policyMet = evaluatePolicy(newPw.value);
+        var hasConfirm = confirmPw.value.length > 0;
+        var matches = hasConfirm && confirmPw.value === newPw.value;
+
+        if (hasConfirm && !matches) {
+          errConfirm.removeAttribute('hidden');
+          matchConfirm.setAttribute('hidden', '');
+          confirmPw.classList.remove('border-outline');
+          confirmPw.classList.add('border-error');
+        } else if (matches && policyMet) {
+          errConfirm.setAttribute('hidden', '');
+          matchConfirm.removeAttribute('hidden');
+          confirmPw.classList.remove('border-error');
+          confirmPw.classList.add('border-outline');
+        } else {
+          errConfirm.setAttribute('hidden', '');
+          matchConfirm.setAttribute('hidden', '');
+          confirmPw.classList.remove('border-error');
+          confirmPw.classList.add('border-outline');
+        }
+
+        if (policyMet && matches && !isSubmitting) {
+          resetBtn.removeAttribute('disabled');
+        } else {
+          resetBtn.setAttribute('disabled', 'disabled');
+        }
+        return policyMet && matches;
+      }
+
+      newPw.addEventListener('input', validateForm);
+      confirmPw.addEventListener('input', validateForm);
+
+      function submitReset() {
+        if (!validateForm() || isSubmitting) return;
+        isSubmitting = true;
+        banner.setAttribute('hidden', '');
+        resetBtn.setAttribute('disabled', 'disabled');
+        resetSpinner.removeAttribute('hidden');
+        resetLabel.textContent = 'Updating Password...';
+
+        var params = new URLSearchParams(window.location.search);
+        var token = params.get('token') || '';
+
+        fetch('/api/auth/reset-password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ token: token, newPassword: newPw.value })
+        }).then(function (res) {
+          if (res.status === 400 || res.status === 410) {
+            formView.setAttribute('hidden', '');
+            expiredView.removeAttribute('hidden');
+            return;
+          }
+          if (!res.ok) throw new Error('Reset unavailable');
+          formView.setAttribute('hidden', '');
+          successView.removeAttribute('hidden');
+        }).catch(function () {
+          bannerTitle.textContent = 'Unable to Update Password';
+          bannerDesc.textContent = 'We could not reach the recovery service. Check your connection and try again.';
+          banner.removeAttribute('hidden');
+        }).finally(function () {
+          isSubmitting = false;
+          resetSpinner.setAttribute('hidden', '');
+          resetLabel.textContent = 'Reset Password';
+          validateForm();
+        });
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitReset();
+      });
+
+      retryBtn.addEventListener('click', submitReset);
+
+      // State Preview Controls
+      function applyState(state) {
+        formView.removeAttribute('hidden');
+        successView.setAttribute('hidden', '');
+        expiredView.setAttribute('hidden', '');
+        banner.setAttribute('hidden', '');
+        resetSpinner.setAttribute('hidden', '');
+        resetLabel.textContent = 'Reset Password';
+
+        if (state === 'default') {
+          newPw.value = '';
+          confirmPw.value = '';
+          validateForm();
+        } else if (state === 'entry') {
+          newPw.value = 'EdvoSkill2026';
+          confirmPw.value = '';
+          validateForm();
+        } else if (state === 'mismatch') {
+          newPw.value = 'EdvoSkill!2026';
+          confirmPw.value = 'EdvoSkill!2025';
+          validateForm();
+        } else if (state === 'valid') {
+          newPw.value = 'EdvoSkill!2026';
+          confirmPw.value = 'EdvoSkill!2026';
+          validateForm();
+        } else if (state === 'submitting') {
+          newPw.value = 'EdvoSkill!2026';
+          confirmPw.value = 'EdvoSkill!2026';
+          validateForm();
+          resetBtn.setAttribute('disabled', 'disabled');
+          resetSpinner.removeAttribute('hidden');
+          resetLabel.textContent = 'Updating Password...';
+        } else if (state === 'success') {
+          formView.setAttribute('hidden', '');
+          successView.removeAttribute('hidden');
+        } else if (state === 'expired') {
+          formView.setAttribute('hidden', '');
+          expiredView.removeAttribute('hidden');
+        } else if (state === 'error') {
+          newPw.value = 'EdvoSkill!2026';
+          confirmPw.value = 'EdvoSkill!2026';
+          validateForm();
+          bannerTitle.textContent = 'Unable to Update Password';
+          bannerDesc.textContent = 'We could not reach the recovery service right now. Please try again.';
+          banner.removeAttribute('hidden');
+        }
+      }
+
+      document.querySelectorAll('.reset-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.reset-pill').forEach(function (p) {
+            p.classList.remove('bg-primary', 'text-on-primary');
+            p.classList.add('bg-surface-elevated', 'text-on-surface-muted');
+          });
+          pill.classList.add('bg-primary', 'text-on-primary');
+          pill.classList.remove('bg-surface-elevated', 'text-on-surface-muted');
+          applyState(pill.getAttribute('data-reset-state'));
+        });
+      });
+
+      validateForm();
+    })();
+  </script>
+
+
+</body></html>
