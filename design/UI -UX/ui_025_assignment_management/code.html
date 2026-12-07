@@ -1,0 +1,1582 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment Management — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Instructor Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Instructor portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-on-surface-muted mt-0.5">Instructor Portal</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Instructor main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+          <a href="../edvoskill-course-management/EdvoSkillCourseManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">My Courses</span>
+          </a>
+          <a href="../edvoskill-course-management/EdvoSkillCourseManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">folder_managed</span>
+            <span class="sidebar-text">Course Management</span>
+          </a>
+          <a href="../edvoskill-course-builder/EdvoSkillCourseBuilder.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">add_box</span>
+            <span class="sidebar-text">Course Builder</span>
+          </a>
+          <a href="../edvoskill-student-management/EdvoSkillStudentManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">groups</span>
+            <span class="sidebar-text">Students</span>
+          </a>
+          <a href="../edvoskill-assessment-builder/EdvoSkillAssessmentBuilder.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">quiz</span>
+            <span class="sidebar-text">Assessment Builder</span>
+          </a>
+          <a href="#assignment-management-workspace" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+          <a href="#evaluation-workspace" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">rate_review</span>
+            <span class="sidebar-text">Evaluation Workspace</span>
+          </a>
+          <a href="#instructor-analytics" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">analytics</span>
+            <span class="sidebar-text">Instructor Analytics</span>
+          </a>
+          <a href="#live-class-management" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">videocam</span>
+            <span class="sidebar-text">Live Class Management</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#notifications" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+            <span class="sidebar-text">Notifications</span>
+          </a>
+          <a href="#help" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+            <span class="sidebar-text">Help &amp; Support</span>
+          </a>
+          <a href="#settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-text">Profile &amp; Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAc-c1Jp90hkAAd3RHskRctSHSbhKelt5vfYmfuoeUPVJCoOZAWB5aZltSFo45iq4f95nXfAKPEFa3wqu-ZX_SDrsdueuWwdcUFWUdHif2o2naJUbnM0GYcou393ZwZ4WDc1J1XML1o7hYeDgRqIzcgmx5RpTdX7I-Go-Q4HWTZ3bZKNcta6aIjQi778lFCCC_m3anScTlLEBAPkk4bkFKNJ1cj2svimaRpHvcW9Z_7A03RW4JlFLDjDx1GuRkHSg" alt="Dr. Elena Ross" class="w-9 h-9 rounded-full object-cover border border-primary/50 shrink-0">
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Dr. Elena Ross</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Instructor</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-instructor-dashboard/EdvoSkillInstructorDashboard.html" class="hover:text-on-surface">Instructor Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Assignments</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Assignment Management</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search assignments by title or course..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <button id="topbar-create-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="hidden sm:inline">Create Assignment</span>
+          </button>
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Instructor profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAc-c1Jp90hkAAd3RHskRctSHSbhKelt5vfYmfuoeUPVJCoOZAWB5aZltSFo45iq4f95nXfAKPEFa3wqu-ZX_SDrsdueuWwdcUFWUdHif2o2naJUbnM0GYcou393ZwZ4WDc1J1XML1o7hYeDgRqIzcgmx5RpTdX7I-Go-Q4HWTZ3bZKNcta6aIjQi778lFCCC_m3anScTlLEBAPkk4bkFKNJ1cj2svimaRpHvcW9Z_7A03RW4JlFLDjDx1GuRkHSg" alt="Dr. Elena Ross" class="w-8 h-8 rounded-full object-cover">
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Dr. Ross</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted hidden sm:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="assignment-management-workspace" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+
+        <div id="am-announcer" aria-live="polite" class="sr-only"></div>
+
+        <!-- View State Preview Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-label text-label-md text-on-surface-muted">Workspace State:</span>
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-surface-elevated text-highlight border border-outline">Prototype Sample Data</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview assignment management states">
+            <button type="button" data-am-state="default" aria-pressed="true" class="am-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Default</button>
+            <button type="button" data-am-state="create" aria-pressed="false" class="am-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Create Form</button>
+            <button type="button" data-am-state="details" aria-pressed="false" class="am-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Details &amp; Submissions</button>
+            <button type="button" data-am-state="empty" aria-pressed="false" class="am-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">No Assignments</button>
+            <button type="button" data-am-state="loading" aria-pressed="false" class="am-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-am-state="error" aria-pressed="false" class="am-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Network Error</button>
+            <button type="button" data-am-state="denied" aria-pressed="false" class="am-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Permission Denied</button>
+          </div>
+        </div>
+
+        <!-- Toast Feedback Banner -->
+        <div id="am-toast" hidden role="status" class="rounded-md bg-surface-elevated border border-secondary/50 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="am-toast-icon" class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">check_circle</span>
+            <p id="am-toast-text" class="font-body text-body-sm text-on-surface"></p>
+          </div>
+          <button id="am-toast-close" type="button" aria-label="Dismiss notification" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="am-loading-view" hidden class="flex flex-col gap-6 animate-pulse" aria-label="Loading assignments">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+          <div class="h-12 rounded-lg bg-surface-card border border-outline"></div>
+          <div class="h-80 rounded-lg bg-surface-card border border-outline"></div>
+        </section>
+
+        <!-- Network Error State -->
+        <section id="am-error-view" hidden class="rounded-lg bg-surface-card border border-error/60 p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-error" aria-hidden="true">cloud_off</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Assignments</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">We could not retrieve assignment records from the server. Check your connection and retry.</p>
+          <button type="button" data-am-state="default" class="am-state-pill px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry Connection</button>
+        </section>
+
+        <!-- Permission Denied State -->
+        <section id="am-denied-view" hidden class="rounded-lg bg-surface-card border border-warning/60 p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-warning" aria-hidden="true">lock</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Assignment Access Restricted</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">Your current role does not have permission to manage assignments for this course. Contact your institution administrator.</p>
+          <button type="button" data-am-state="default" class="am-state-pill px-5 py-2.5 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg cursor-pointer">Return to Overview</button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: DEFAULT ASSIGNMENT MANAGEMENT WORKSPACE            -->
+        <!-- ========================================================= -->
+        <div id="am-main-view" class="flex flex-col gap-6">
+
+          <!-- Page Header -->
+          <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background text-balance">Assignment Management</h1>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">Create, organize, publish, and track assignments across your courses.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <div>
+                <label for="header-course-select" class="sr-only">Select course</label>
+                <select id="header-course-select" class="px-3.5 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                  <option value="all">All Courses</option>
+                  <option value="Full-Stack TypeScript">Full-Stack TypeScript</option>
+                  <option value="AI Agents &amp; LLM Systems">AI Agents &amp; LLM Systems</option>
+                  <option value="Distributed Databases">Distributed Databases</option>
+                </select>
+              </div>
+              <button id="export-report-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">download</span>
+                <span>Export Report</span>
+              </button>
+              <button id="header-create-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Create Assignment</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Four Compact Metric Cards -->
+          <section aria-label="Assignment overview metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Total Assignments</span>
+                <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-outline-subtle inline-flex items-center justify-center text-highlight">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="metric-total" class="font-headline text-headline-md text-on-surface tabular-nums">6</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Across 3 courses</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Active Assignments</span>
+                <span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">
+                  <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+                  Live
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="metric-active" class="font-headline text-headline-md text-on-surface tabular-nums">3</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Published &amp; open</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Pending Submissions</span>
+                <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-outline-subtle inline-flex items-center justify-center text-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">schedule</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="metric-pending" class="font-headline text-headline-md text-on-surface tabular-nums">26</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Expected uploads</span>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-3 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Awaiting Evaluation</span>
+                <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-outline-subtle inline-flex items-center justify-center text-warning">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+                </span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2">
+                <span id="metric-review" class="font-headline text-headline-md text-on-surface tabular-nums">19</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Needs grading</span>
+              </div>
+            </article>
+          </section>
+
+          <!-- Central Workspace Card: Tabs + Filters + Table -->
+          <section class="rounded-lg bg-surface-card border border-outline flex flex-col">
+
+            <!-- Status Tabs -->
+            <div class="px-4 sm:px-6 pt-4 border-b border-outline flex items-center justify-between gap-4 overflow-x-auto">
+              <div role="tablist" aria-label="Assignment status tabs" class="flex items-center gap-2 min-w-max">
+                <button type="button" role="tab" aria-selected="true" data-tab-status="all" class="am-status-tab px-3.5 py-2.5 border-b-2 border-primary text-on-surface font-label text-label-lg cursor-pointer inline-flex items-center gap-2">
+                  <span>All Assignments</span>
+                  <span id="tab-count-all" class="px-2 py-0.5 rounded-full bg-surface-elevated text-on-surface-muted font-label text-label-sm tabular-nums">6</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab-status="Draft" class="am-status-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg cursor-pointer inline-flex items-center gap-2">
+                  <span>Drafts</span>
+                  <span id="tab-count-draft" class="px-2 py-0.5 rounded-full bg-surface-elevated text-on-surface-muted font-label text-label-sm tabular-nums">1</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab-status="Published" class="am-status-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg cursor-pointer inline-flex items-center gap-2">
+                  <span>Published</span>
+                  <span id="tab-count-published" class="px-2 py-0.5 rounded-full bg-surface-elevated text-on-surface-muted font-label text-label-sm tabular-nums">3</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab-status="Closed" class="am-status-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg cursor-pointer inline-flex items-center gap-2">
+                  <span>Closed</span>
+                  <span id="tab-count-closed" class="px-2 py-0.5 rounded-full bg-surface-elevated text-on-surface-muted font-label text-label-sm tabular-nums">1</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-tab-status="Archived" class="am-status-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg cursor-pointer inline-flex items-center gap-2">
+                  <span>Archived</span>
+                  <span id="tab-count-archived" class="px-2 py-0.5 rounded-full bg-surface-elevated text-on-surface-muted font-label text-label-sm tabular-nums">1</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Search & Filters Toolbar -->
+            <div class="p-4 sm:px-6 border-b border-outline-subtle bg-surface/60 flex flex-col gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+                <div class="relative lg:col-span-2">
+                  <label for="filter-search" class="sr-only">Search assignments</label>
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="filter-search" type="search" placeholder="Filter by title or course..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                </div>
+
+                <div>
+                  <label for="filter-course" class="sr-only">Filter by course</label>
+                  <select id="filter-course" class="w-full px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                    <option value="all">Course: All</option>
+                    <option value="Full-Stack TypeScript">Full-Stack TypeScript</option>
+                    <option value="AI Agents &amp; LLM Systems">AI Agents &amp; LLM Systems</option>
+                    <option value="Distributed Databases">Distributed Databases</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="filter-due" class="sr-only">Filter by due date</label>
+                  <select id="filter-due" class="w-full px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                    <option value="all">Due Date: Any</option>
+                    <option value="soon">Due Soon (7 days)</option>
+                    <option value="later">Upcoming</option>
+                    <option value="past">Past Due</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="filter-submission" class="sr-only">Filter by submission status</label>
+                  <select id="filter-submission" class="w-full px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                    <option value="all">Submissions: All</option>
+                    <option value="needs-review">Awaiting Review</option>
+                    <option value="graded">Fully Evaluated</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="filter-sort" class="sr-only">Sort assignments</label>
+                  <select id="filter-sort" class="w-full px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                    <option value="due-asc">Sort: Due Date</option>
+                    <option value="newest">Sort: Newest</option>
+                    <option value="oldest">Sort: Oldest</option>
+                    <option value="submissions">Sort: Most Submissions</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p id="filter-summary" class="font-body text-body-sm text-on-surface-muted tabular-nums">Showing 6 of 6 assignments</p>
+                <button id="clear-filters-btn" type="button" class="inline-flex items-center gap-1.5 font-label text-label-md text-highlight hover:text-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_alt_off</span>
+                  <span>Clear All Filters</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Empty State (No Assignments / No Search Results) -->
+            <div id="am-empty-state" hidden class="p-12 text-center flex flex-col items-center gap-3">
+              <span class="w-12 h-12 rounded-full bg-surface-elevated border border-outline inline-flex items-center justify-center text-on-surface-muted">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">assignment_late</span>
+              </span>
+              <h2 id="am-empty-title" class="font-headline text-headline-sm text-on-surface">No Assignments Found</h2>
+              <p id="am-empty-desc" class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">No assignments match your current filters. Clear filters or create a new assignment.</p>
+              <div class="flex flex-wrap items-center justify-center gap-3 mt-1">
+                <button id="empty-reset-btn" type="button" class="px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Reset Filters</button>
+                <button id="empty-create-btn" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">+ Create Assignment</button>
+              </div>
+            </div>
+
+            <!-- Desktop Assignment Table -->
+            <div id="am-table-wrap" class="hidden lg:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface/40">
+                    <th scope="col" class="py-3.5 px-5 min-w-[320px] font-label text-label-md text-on-surface-muted">Assignment</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted">Course</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted">Due Date</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted">Assigned</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted">Submissions</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted">Awaiting Review</th>
+                    <th scope="col" class="py-3.5 px-4 font-label text-label-md text-on-surface-muted">Status</th>
+                    <th scope="col" class="py-3.5 px-5 text-right font-label text-label-md text-on-surface-muted">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="am-table-body" class="divide-y divide-outline-subtle"></tbody>
+              </table>
+            </div>
+
+            <!-- Mobile / Tablet Assignment Cards -->
+            <div id="am-mobile-cards" class="lg:hidden p-4 flex flex-col gap-3"></div>
+          </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: CREATE ASSIGNMENT WORKFLOW                        -->
+        <!-- ========================================================= -->
+        <section id="am-create-view" hidden aria-label="Create assignment workflow" class="flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button id="create-back-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>Back to Assignments</span>
+              </button>
+              <div>
+                <h1 class="font-headline text-headline-md text-on-background">Create New Assignment</h1>
+                <p class="font-body text-body-sm text-on-surface-muted">Configure instructions, submission rules, schedule, and rubric before publishing.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="font-label text-label-sm px-2.5 py-1 rounded-full bg-surface-elevated border border-outline text-highlight">Draft Auto-Ready</span>
+            </div>
+          </div>
+
+          <!-- 5-Step Progress Indicator -->
+          <nav aria-label="Assignment creation steps" class="rounded-lg bg-surface-card border border-outline p-4">
+            <ol class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+              <li class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center shrink-0 tabular-nums">1</span>
+                <span class="font-label text-label-md text-on-surface">Information</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-md inline-flex items-center justify-center shrink-0 tabular-nums">2</span>
+                <span class="font-label text-label-md text-on-surface">Submissions</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-md inline-flex items-center justify-center shrink-0 tabular-nums">3</span>
+                <span class="font-label text-label-md text-on-surface">Schedule</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-md inline-flex items-center justify-center shrink-0 tabular-nums">4</span>
+                <span class="font-label text-label-md text-on-surface">Grading</span>
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-full bg-surface-elevated border border-outline text-on-surface font-label text-label-md inline-flex items-center justify-center shrink-0 tabular-nums">5</span>
+                <span class="font-label text-label-md text-on-surface">Review</span>
+              </li>
+            </ol>
+          </nav>
+
+          <!-- Validation Alert Banner -->
+          <div id="create-validation-banner" hidden role="alert" class="rounded-md bg-error/10 border border-error/50 px-4 py-3 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-error shrink-0 mt-0.5" aria-hidden="true">error</span>
+            <div>
+              <p class="font-label text-label-lg text-error">Required fields missing</p>
+              <p id="create-validation-msg" class="font-body text-body-sm text-on-surface-muted">Please complete Assignment Title, Course Selection, Due Date, and Maximum Marks before publishing.</p>
+            </div>
+          </div>
+
+          <form id="create-assignment-form" novalidate class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+            <div class="xl:col-span-2 flex flex-col gap-6">
+
+              <!-- Section A: Assignment Information -->
+              <section class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-outline-subtle pb-3">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Section A — Assignment Information</h2>
+                  <span class="font-label text-label-sm text-on-surface-muted">Required</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="sm:col-span-2 flex flex-col gap-1.5">
+                    <label for="ca-title" class="font-label text-label-md text-on-surface">Assignment Title <span class="text-error">*</span></label>
+                    <input id="ca-title" type="text" value="Build a Multi-Agent Tool Router" placeholder="e.g., Build a Multi-Agent Tool Router" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-course" class="font-label text-label-md text-on-surface">Course Selection <span class="text-error">*</span></label>
+                    <select id="ca-course" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                      <option value="AI Agents &amp; LLM Systems">AI Agents &amp; LLM Systems</option>
+                      <option value="Full-Stack TypeScript">Full-Stack TypeScript</option>
+                      <option value="Distributed Databases">Distributed Databases</option>
+                    </select>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-module" class="font-label text-label-md text-on-surface">Module or Lesson</label>
+                    <select id="ca-module" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                      <option value="Module 4: Orchestration &amp; Tool Use">Module 4: Orchestration &amp; Tool Use</option>
+                      <option value="Module 3: Type-Safe API Contracts">Module 3: Type-Safe API Contracts</option>
+                      <option value="Module 5: Consensus &amp; Sharding">Module 5: Consensus &amp; Sharding</option>
+                    </select>
+                  </div>
+
+                  <div class="sm:col-span-2 flex flex-col gap-1.5">
+                    <label for="ca-short-desc" class="font-label text-label-md text-on-surface">Short Description</label>
+                    <input id="ca-short-desc" type="text" value="Design a deterministic tool-calling router with fallback validation and structured JSON logs." class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                  </div>
+
+                  <div class="sm:col-span-2 flex flex-col gap-1.5">
+                    <label for="ca-instructions" class="font-label text-label-md text-on-surface">Detailed Instructions</label>
+                    <textarea id="ca-instructions" rows="4" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">Implement a TypeScript tool router supporting at least 3 distinct tools, schema validation, and retry handling. Include unit tests and a concise architecture README.</textarea>
+                  </div>
+
+                  <div class="sm:col-span-2 flex flex-col gap-1.5">
+                    <label for="ca-objectives" class="font-label text-label-md text-on-surface">Learning Objectives</label>
+                    <input id="ca-objectives" type="text" value="Apply structured tool schemas; enforce deterministic error recovery; document system tradeoffs." class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none">
+                  </div>
+                </div>
+              </section>
+
+              <!-- Section B: Submission Requirements -->
+              <section class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-outline-subtle pb-3">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Section B — Submission Requirements</h2>
+                  <span class="font-label text-label-sm text-on-surface-muted">Server-validated policy</span>
+                </div>
+
+                <fieldset class="flex flex-col gap-2">
+                  <legend class="font-label text-label-md text-on-surface mb-1">Submission Mode</legend>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <label class="flex items-center gap-2.5 p-3 rounded-DEFAULT bg-surface border border-outline cursor-pointer">
+                      <input type="radio" name="ca-sub-mode" value="File Upload" class="text-primary focus:ring-primary">
+                      <span class="font-label text-label-md text-on-surface">File Upload</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-DEFAULT bg-surface border border-outline cursor-pointer">
+                      <input type="radio" name="ca-sub-mode" value="Text Submission" class="text-primary focus:ring-primary">
+                      <span class="font-label text-label-md text-on-surface">Text Submission</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-DEFAULT bg-surface-elevated border border-primary cursor-pointer">
+                      <input type="radio" name="ca-sub-mode" value="File and Text Submission" checked class="text-primary focus:ring-primary">
+                      <span class="font-label text-label-md text-on-surface">File &amp; Text</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-formats" class="font-label text-label-md text-on-surface">Allowed Formats</label>
+                    <input id="ca-formats" type="text" value=".zip, .pdf, .md" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-max-size" class="font-label text-label-md text-on-surface">Max Upload Size</label>
+                    <select id="ca-max-size" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option value="10 MB">10 MB</option>
+                      <option value="25 MB" selected>25 MB (Platform Max)</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-max-files" class="font-label text-label-md text-on-surface">Max Files</label>
+                    <input id="ca-max-files" type="number" min="1" max="5" value="3" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-word-count" class="font-label text-label-md text-on-surface">Minimum Word Count (Reflection)</label>
+                    <input id="ca-word-count" type="number" value="300" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-group-mode" class="font-label text-label-md text-on-surface">Submission Ownership</label>
+                    <select id="ca-group-mode" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option value="Individual">Individual Submission</option>
+                      <option value="Group">Group Submission (2-3 students)</option>
+                    </select>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Section C: Schedule & Availability -->
+              <section class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-outline-subtle pb-3">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Section C — Schedule &amp; Availability</h2>
+                  <span class="font-label text-label-sm px-2.5 py-0.5 rounded-sm bg-secondary/15 text-secondary">PST (UTC-08:00)</span>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-available-from" class="font-label text-label-md text-on-surface">Available From</label>
+                    <input id="ca-available-from" type="date" value="2026-12-07" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-due-date" class="font-label text-label-md text-on-surface">Due Date <span class="text-error">*</span></label>
+                    <input id="ca-due-date" type="date" value="2026-12-18" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-due-time" class="font-label text-label-md text-on-surface">Due Time</label>
+                    <input id="ca-due-time" type="time" value="23:59" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-timezone" class="font-label text-label-md text-on-surface">Time Zone</label>
+                    <select id="ca-timezone" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option value="America/Los_Angeles (PST)">America/Los_Angeles (PST)</option>
+                      <option value="America/New_York (EST)">America/New_York (EST)</option>
+                      <option value="UTC">UTC</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-late-policy" class="font-label text-label-md text-on-surface">Late Submission Policy</label>
+                    <select id="ca-late-policy" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option value="Allow with 10% daily penalty">Allow with 10% daily penalty (up to 3 days)</option>
+                      <option value="Strict deadline cutoff">Strict deadline cutoff</option>
+                      <option value="Allow late without penalty">Allow late without penalty</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center justify-between p-3 rounded-DEFAULT bg-surface border border-outline">
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">Open Immediately on Publish</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Make visible to enrolled students</p>
+                    </div>
+                    <input id="ca-open-now" type="checkbox" checked aria-label="Open immediately on publish" class="w-4 h-4 rounded text-primary focus:ring-primary">
+                  </div>
+                </div>
+              </section>
+
+              <!-- Section D: Grading Configuration -->
+              <section class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-outline-subtle pb-3">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Section D — Grading Configuration</h2>
+                  <button id="add-rubric-btn" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                    <span>Add Criterion</span>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-max-marks" class="font-label text-label-md text-on-surface">Maximum Marks <span class="text-error">*</span></label>
+                    <input id="ca-max-marks" type="number" value="100" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-feedback-mode" class="font-label text-label-md text-on-surface">Feedback Visibility</label>
+                    <select id="ca-feedback-mode" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option value="Release with marks">Release with marks</option>
+                      <option value="Manual release">Manual release</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="ca-resubmission" class="font-label text-label-md text-on-surface">Resubmission Policy</label>
+                    <select id="ca-resubmission" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option value="Up to 2 attempts before due date">Up to 2 attempts before due date</option>
+                      <option value="Single submission only">Single submission only</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="rubric-criteria-list" class="flex flex-col gap-3">
+                  <div class="p-3.5 rounded-DEFAULT bg-surface border border-outline grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                    <div class="sm:col-span-4">
+                      <p class="font-label text-label-md text-on-surface">Router Architecture &amp; Types</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Clean tool registry &amp; strict TypeScript contracts</p>
+                    </div>
+                    <div class="sm:col-span-5">
+                      <span class="font-body text-body-sm text-on-surface-muted">Levels: Exemplary (40) · Proficient (30) · Developing (15)</span>
+                    </div>
+                    <div class="sm:col-span-3 text-right">
+                      <span class="font-label text-label-md text-secondary tabular-nums">40 Marks</span>
+                    </div>
+                  </div>
+                  <div class="p-3.5 rounded-DEFAULT bg-surface border border-outline grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                    <div class="sm:col-span-4">
+                      <p class="font-label text-label-md text-on-surface">Validation &amp; Fallback Tests</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Edge-case coverage and retry resilience</p>
+                    </div>
+                    <div class="sm:col-span-5">
+                      <span class="font-body text-body-sm text-on-surface-muted">Levels: Exemplary (60) · Proficient (45) · Developing (25)</span>
+                    </div>
+                    <div class="sm:col-span-3 text-right">
+                      <span class="font-label text-label-md text-secondary tabular-nums">60 Marks</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <!-- Section E: Review & Publish Sticky Summary -->
+            <aside class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-5 xl:sticky xl:top-24">
+              <div class="border-b border-outline-subtle pb-3">
+                <span class="font-label text-label-sm text-highlight">Section E</span>
+                <h2 class="font-headline text-headline-sm text-on-surface">Review &amp; Publish</h2>
+                <p class="font-body text-body-sm text-on-surface-muted mt-1">Verify assignment summary before publishing to students.</p>
+              </div>
+
+              <dl class="flex flex-col gap-3 text-body-sm">
+                <div class="flex items-start justify-between gap-2">
+                  <dt class="text-on-surface-muted">Title</dt>
+                  <dd id="summary-title" class="text-on-surface font-label text-label-md text-right">Build a Multi-Agent Tool Router</dd>
+                </div>
+                <div class="flex items-start justify-between gap-2">
+                  <dt class="text-on-surface-muted">Course</dt>
+                  <dd id="summary-course" class="text-on-surface text-right">AI Agents &amp; LLM Systems</dd>
+                </div>
+                <div class="flex items-start justify-between gap-2">
+                  <dt class="text-on-surface-muted">Submission</dt>
+                  <dd id="summary-submission" class="text-on-surface text-right">File &amp; Text (Max 25 MB)</dd>
+                </div>
+                <div class="flex items-start justify-between gap-2">
+                  <dt class="text-on-surface-muted">Due Date</dt>
+                  <dd id="summary-due" class="text-on-surface tabular-nums text-right">2026-12-18 · 23:59 PST</dd>
+                </div>
+                <div class="flex items-start justify-between gap-2">
+                  <dt class="text-on-surface-muted">Total Marks</dt>
+                  <dd id="summary-marks" class="text-secondary font-label text-label-md tabular-nums text-right">100 Marks</dd>
+                </div>
+              </dl>
+
+              <div class="pt-3 border-t border-outline-subtle flex flex-col gap-2.5">
+                <button id="ca-publish-btn" type="button" class="w-full py-2.5 px-4 rounded-md bg-primary text-on-primary hover:bg-primary/90 font-label text-label-lg cursor-pointer inline-flex items-center justify-center gap-2">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">publish</span>
+                  <span>Publish Assignment</span>
+                </button>
+                <button id="ca-preview-btn" type="button" class="w-full py-2.5 px-4 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer inline-flex items-center justify-center gap-2">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                  <span>Preview as Student</span>
+                </button>
+                <button id="ca-draft-btn" type="button" class="w-full py-2.5 px-4 rounded-md bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer inline-flex items-center justify-center gap-2">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                  <span>Save as Draft</span>
+                </button>
+              </div>
+            </aside>
+          </form>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: ASSIGNMENT DETAILS & SUBMISSION TRACKING          -->
+        <!-- ========================================================= -->
+        <section id="am-details-view" hidden aria-label="Assignment details and submission tracking" class="flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <button id="details-back-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>All Assignments</span>
+              </button>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h1 id="detail-title" class="font-headline text-headline-md text-on-background">Distributed KV Store Replication</h1>
+                  <span id="detail-status-badge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
+                    Published
+                  </span>
+                </div>
+                <p id="detail-course-module" class="font-body text-body-sm text-on-surface-muted">Distributed Databases · Module 4: Raft Consensus</p>
+              </div>
+            </div>
+
+            <!-- Contextual Actions -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="detail-edit-btn" type="button" class="px-3.5 py-2 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                <span>Edit Assignment</span>
+              </button>
+              <button id="detail-preview-btn" type="button" class="px-3.5 py-2 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                <span>Preview as Student</span>
+              </button>
+              <button id="detail-eval-btn" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md cursor-pointer inline-flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+                <span>Open Evaluation Workspace</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Published Edit Guardrail Notice -->
+          <div class="rounded-md bg-surface-card border border-secondary/40 px-4 py-3 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+            <p class="font-body text-body-sm text-on-surface-muted">This assignment is currently <strong class="text-on-surface font-semibold">Published</strong> with active student submissions. Instructions and due date extensions remain editable; changing maximum marks or file formats is locked to protect existing submissions.</p>
+          </div>
+
+          <!-- Assignment Overview Grid -->
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <div class="rounded-lg bg-surface-card border border-outline p-4">
+              <p class="font-label text-label-md text-on-surface-muted">Published On</p>
+              <p id="detail-published" class="font-headline text-title-md text-on-surface mt-1 tabular-nums">Dec 01, 2026</p>
+            </div>
+            <div class="rounded-lg bg-surface-card border border-outline p-4">
+              <p class="font-label text-label-md text-on-surface-muted">Due Date</p>
+              <p id="detail-due" class="font-headline text-title-md text-warning mt-1 tabular-nums">Dec 09, 2026 · 23:59</p>
+            </div>
+            <div class="rounded-lg bg-surface-card border border-outline p-4">
+              <p class="font-label text-label-md text-on-surface-muted">Maximum Marks</p>
+              <p id="detail-marks" class="font-headline text-title-md text-on-surface mt-1 tabular-nums">100 Points</p>
+            </div>
+            <div class="rounded-lg bg-surface-card border border-outline p-4">
+              <p class="font-label text-label-md text-on-surface-muted">Submission Mode</p>
+              <p id="detail-mode" class="font-headline text-title-md text-secondary mt-1">File &amp; Text (.zip, .pdf)</p>
+            </div>
+          </div>
+
+          <!-- Submission Tracking Table Card -->
+          <section class="rounded-lg bg-surface-card border border-outline flex flex-col">
+            <div class="p-4 sm:px-6 border-b border-outline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 class="font-headline text-headline-sm text-on-surface">Submission Tracking</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Monitor student uploads, late flags, and evaluation progress. AI-assisted feedback remains advisory.</p>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <label for="sub-search" class="sr-only">Search student</label>
+                <input id="sub-search" type="search" placeholder="Search student or ID..." class="px-3 py-1.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                <label for="sub-status-filter" class="sr-only">Filter submission status</label>
+                <select id="sub-status-filter" class="px-3 py-1.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                  <option value="all">Submission: All</option>
+                  <option value="Submitted">Submitted</option>
+                  <option value="Submitted Late">Submitted Late</option>
+                  <option value="Resubmitted">Resubmitted</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Graded">Graded</option>
+                  <option value="Not Submitted">Not Submitted</option>
+                </select>
+                <label for="eval-status-filter" class="sr-only">Filter evaluation status</label>
+                <select id="eval-status-filter" class="px-3 py-1.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                  <option value="all">Evaluation: All</option>
+                  <option value="Pending">Pending</option>
+                  <option value="In Progress">In Progress</option>
+                  <option value="Graded">Graded</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface/40">
+                    <th scope="col" class="py-3 px-5 font-label text-label-md text-on-surface-muted">Student</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Student ID</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Submitted At</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Submission Status</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Evaluation Status</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Marks</th>
+                    <th scope="col" class="py-3 px-5 text-right font-label text-label-md text-on-surface-muted">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="sub-table-body" class="divide-y divide-outline-subtle"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Student Preview Modal -->
+  <div id="student-preview-modal" hidden role="dialog" aria-modal="true" aria-labelledby="preview-modal-title" class="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-5 max-h-[921px] overflow-y-auto" data-stitch-vh="max-h-[921px]===max-h-[90vh]">
+      <div class="flex items-start justify-between gap-4 border-b border-outline-subtle pb-3">
+        <div>
+          <span class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-secondary/15 text-secondary">Student View Preview</span>
+          <h2 id="preview-modal-title" class="font-headline text-headline-sm text-on-surface mt-2">Build a Multi-Agent Tool Router</h2>
+        </div>
+        <button id="close-preview-modal" type="button" aria-label="Close student preview" class="w-8 h-8 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface inline-flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-3">
+        <p class="font-body text-body-sm text-on-surface-muted">Due Dec 18, 2026 at 23:59 PST · 100 Marks · File &amp; Text Submission</p>
+        <div class="p-4 rounded-DEFAULT bg-surface border border-outline-subtle">
+          <p class="font-label text-label-md text-on-surface mb-1">Instructions</p>
+          <p id="preview-modal-instructions" class="font-body text-body-sm text-on-surface-muted">Implement a TypeScript tool router supporting at least 3 distinct tools, schema validation, and retry handling. Include unit tests and a concise architecture README.</p>
+        </div>
+        <div class="p-4 rounded-DEFAULT bg-surface border border-outline-subtle flex items-center justify-between">
+          <span class="font-body text-body-sm text-on-surface-muted">Allowed Formats: .zip, .pdf, .md (Max 25 MB)</span>
+          <span class="font-label text-label-sm text-highlight">Up to 2 attempts</span>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <button id="preview-modal-done" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Close Preview</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog (Publish / Close / Archive / Delete) -->
+  <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+      <div class="flex items-start gap-3">
+        <span id="confirm-modal-icon" class="material-symbols-outlined text-[24px] text-primary shrink-0 mt-0.5" aria-hidden="true">publish</span>
+        <div>
+          <h2 id="confirm-modal-title" class="font-headline text-headline-sm text-on-surface">Publish Assignment?</h2>
+          <p id="confirm-modal-desc" class="font-body text-body-sm text-on-surface-muted mt-1">Once published, enrolled students will be notified and can begin submitting work.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2.5 pt-2">
+        <button id="confirm-cancel-btn" type="button" class="px-4 py-2 rounded-md bg-surface border border-outline text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="confirm-proceed-btn" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Confirm Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ASSIGNMENTS = [
+        {
+          id: 'ASG-101',
+          title: 'Distributed KV Store Replication',
+          desc: 'Implement Raft leader election and log replication with fault injection.',
+          course: 'Distributed Databases',
+          module: 'Module 4: Raft Consensus',
+          dueDate: '2026-12-09',
+          dueLabel: 'Dec 09, 2026 · 23:59',
+          urgency: 'Due in 3 days',
+          assignedDate: 'Dec 01, 2026',
+          submitted: 34,
+          eligible: 42,
+          awaitingReview: 11,
+          status: 'Published'
+        },
+        {
+          id: 'ASG-102',
+          title: 'Type-Safe GraphQL Gateway',
+          desc: 'Build a schema-first API gateway with Zod runtime validation.',
+          course: 'Full-Stack TypeScript',
+          module: 'Module 3: API Contracts',
+          dueDate: '2026-12-12',
+          dueLabel: 'Dec 12, 2026 · 23:59',
+          urgency: 'Due in 6 days',
+          assignedDate: 'Nov 28, 2026',
+          submitted: 48,
+          eligible: 56,
+          awaitingReview: 6,
+          status: 'Published'
+        },
+        {
+          id: 'ASG-103',
+          title: 'RAG Evaluation Harness',
+          desc: 'Benchmark retrieval precision and faithfulness across 50 test queries.',
+          course: 'AI Agents & LLM Systems',
+          module: 'Module 2: Retrieval Pipelines',
+          dueDate: '2026-12-16',
+          dueLabel: 'Dec 16, 2026 · 23:59',
+          urgency: 'Upcoming',
+          assignedDate: 'Dec 03, 2026',
+          submitted: 21,
+          eligible: 31,
+          awaitingReview: 2,
+          status: 'Published'
+        },
+        {
+          id: 'ASG-104',
+          title: 'Multi-Agent Memory Compaction',
+          desc: 'Draft specification for episodic memory pruning in long-running agents.',
+          course: 'AI Agents & LLM Systems',
+          module: 'Module 5: Agent Memory',
+          dueDate: '2026-12-22',
+          dueLabel: 'Dec 22, 2026 · 23:59',
+          urgency: 'Not published',
+          assignedDate: '—',
+          submitted: 0,
+          eligible: 31,
+          awaitingReview: 0,
+          status: 'Draft'
+        },
+        {
+          id: 'ASG-105',
+          title: 'B-Tree Page Serialization Lab',
+          desc: 'Serialize fixed-size 4KB slotted pages with checksum verification.',
+          course: 'Distributed Databases',
+          module: 'Module 2: Storage Engines',
+          dueDate: '2026-11-24',
+          dueLabel: 'Nov 24, 2026 · 23:59',
+          urgency: 'Past due',
+          assignedDate: 'Nov 10, 2026',
+          submitted: 41,
+          eligible: 42,
+          awaitingReview: 0,
+          status: 'Closed'
+        },
+        {
+          id: 'ASG-106',
+          title: 'Monorepo Workspace Migration',
+          desc: 'Previous cohort project template archived after term completion.',
+          course: 'Full-Stack TypeScript',
+          module: 'Module 1: Tooling',
+          dueDate: '2026-10-18',
+          dueLabel: 'Oct 18, 2026 · 23:59',
+          urgency: 'Archived',
+          assignedDate: 'Oct 02, 2026',
+          submitted: 54,
+          eligible: 54,
+          awaitingReview: 0,
+          status: 'Archived'
+        }
+      ];
+
+      const SUBMISSIONS = [
+        { name: 'Maya Lin', initials: 'ML', id: 'STU-4821', submittedAt: 'Dec 05, 2026 · 18:42', subStatus: 'Submitted', evalStatus: 'Pending', marks: '—' },
+        { name: 'Devon Brooks', initials: 'DB', id: 'STU-4834', submittedAt: 'Dec 05, 2026 · 21:15', subStatus: 'Resubmitted', evalStatus: 'In Progress', marks: '—' },
+        { name: 'Priya Nair', initials: 'PN', id: 'STU-4809', submittedAt: 'Dec 04, 2026 · 14:08', subStatus: 'Graded', evalStatus: 'Graded', marks: '94 / 100' },
+        { name: 'Lucas Meyer', initials: 'LM', id: 'STU-4852', submittedAt: 'Dec 06, 2026 · 01:12', subStatus: 'Submitted Late', evalStatus: 'Pending', marks: '—' },
+        { name: 'Amina Hassan', initials: 'AH', id: 'STU-4867', submittedAt: '—', subStatus: 'Not Submitted', evalStatus: 'Pending', marks: '—' }
+      ];
+
+      let activeTab = 'all';
+      let currentViewState = 'default';
+      let openMenuId = null;
+      let pendingConfirmAction = null;
+
+      // Sidebar mobile & collapse controls
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-mobile-sidebar').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      document.getElementById('close-mobile-sidebar').addEventListener('click', closeMobileSidebar);
+      backdrop.addEventListener('click', closeMobileSidebar);
+
+      document.getElementById('collapse-sidebar-btn').addEventListener('click', () => {
+        sidebar.classList.toggle('w-64');
+        sidebar.classList.toggle('w-20');
+        sidebar.querySelectorAll('.sidebar-text').forEach((el) => el.classList.toggle('hidden'));
+        const icon = document.getElementById('collapse-icon');
+        icon.textContent = sidebar.classList.contains('w-20') ? 'chevron_right' : 'chevron_left';
+      });
+
+      function showToast(msg, iconName) {
+        const toast = document.getElementById('am-toast');
+        document.getElementById('am-toast-text').textContent = msg;
+        document.getElementById('am-toast-icon').textContent = iconName || 'check_circle';
+        toast.hidden = false;
+      }
+      document.getElementById('am-toast-close').addEventListener('click', () => {
+        document.getElementById('am-toast').hidden = true;
+      });
+
+      function statusBadgeHTML(status) {
+        if (status === 'Published') {
+          return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success/15 text-success font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>Published</span>';
+        }
+        if (status === 'Draft') {
+          return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-elevated text-highlight border border-outline font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">edit_note</span>Draft</span>';
+        }
+        if (status === 'Closed') {
+          return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning/15 text-warning font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock_clock</span>Closed</span>';
+        }
+        return '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface border border-outline text-on-surface-muted font-label text-label-sm"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">inventory_2</span>Archived</span>';
+      }
+
+      function getFilteredAssignments() {
+        if (currentViewState === 'empty') return [];
+        const q = (document.getElementById('filter-search').value || document.getElementById('header-search').value || '').trim().toLowerCase();
+        const course = document.getElementById('filter-course').value;
+        const due = document.getElementById('filter-due').value;
+        const sub = document.getElementById('filter-submission').value;
+        const sort = document.getElementById('filter-sort').value;
+
+        let list = ASSIGNMENTS.filter((a) => {
+          if (activeTab !== 'all' && a.status !== activeTab) return false;
+          if (course !== 'all' && a.course !== course) return false;
+          if (q && !a.title.toLowerCase().includes(q) && !a.course.toLowerCase().includes(q)) return false;
+          if (due === 'soon' && !a.urgency.includes('days')) return false;
+          if (due === 'past' && a.urgency !== 'Past due') return false;
+          if (due === 'later' && a.urgency !== 'Upcoming') return false;
+          if (sub === 'needs-review' && a.awaitingReview === 0) return false;
+          if (sub === 'graded' && a.awaitingReview > 0) return false;
+          return true;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'submissions') return b.submitted - a.submitted;
+          if (sort === 'newest') return b.id.localeCompare(a.id);
+          if (sort === 'oldest') return a.id.localeCompare(b.id);
+          return a.dueDate.localeCompare(b.dueDate);
+        });
+        return list;
+      }
+
+      function renderAssignments() {
+        const list = getFilteredAssignments();
+        const tbody = document.getElementById('am-table-body');
+        const mobile = document.getElementById('am-mobile-cards');
+        const empty = document.getElementById('am-empty-state');
+        const tableWrap = document.getElementById('am-table-wrap');
+
+        document.getElementById('filter-summary').textContent = `Showing ${list.length} of ${ASSIGNMENTS.length} assignments`;
+
+        if (list.length === 0) {
+          empty.hidden = false;
+          tableWrap.classList.add('lg:hidden');
+          mobile.innerHTML = '';
+          tbody.innerHTML = '';
+          return;
+        }
+
+        empty.hidden = true;
+        tableWrap.classList.remove('lg:hidden');
+
+        tbody.innerHTML = list.map((a) => {
+          const pct = a.eligible ? Math.round((a.submitted / a.eligible) * 100) : 0;
+          const urgencyTone = a.urgency.includes('3 days') ? 'text-warning' : 'text-on-surface-muted';
+          return `
+            <tr class="hover:bg-surface/60 transition-colors duration-state-change">
+              <td class="py-4 px-5">
+                <div class="flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-outline-subtle inline-flex items-center justify-center text-highlight shrink-0 mt-0.5">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">description</span>
+                  </span>
+                  <div>
+                    <button type="button" data-open-detail="${a.id}" class="font-label text-label-md text-on-surface hover:text-highlight text-left cursor-pointer">${a.title}</button>
+                    <p class="font-body text-body-sm text-on-surface-muted line-clamp-1">${a.desc}</p>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4">
+                <p class="font-label text-label-md text-on-surface">${a.course}</p>
+                <p class="font-body text-body-sm text-on-surface-muted">${a.module}</p>
+              </td>
+              <td class="py-4 px-4 tabular-nums">
+                <p class="font-body text-body-sm text-on-surface">${a.dueLabel}</p>
+                <p class="font-label text-label-sm ${urgencyTone}">${a.urgency}</p>
+              </td>
+              <td class="py-4 px-4 font-body text-body-sm text-on-surface-muted tabular-nums">${a.assignedDate}</td>
+              <td class="py-4 px-4">
+                <div class="flex flex-col gap-1.5 min-w-[110px]">
+                  <span class="font-label text-label-md text-on-surface tabular-nums">${a.submitted} / ${a.eligible}</span>
+                  <div class="w-full h-1.5 rounded-full bg-surface overflow-hidden">
+                    <div class="h-1.5 rounded-full bg-secondary" style="width: ${pct}%"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-4 px-4 tabular-nums">
+                ${a.awaitingReview > 0
+                  ? `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm">${a.awaitingReview} pending</span>`
+                  : `<span class="font-body text-body-sm text-on-surface-muted">0</span>`
+                }
+              </td>
+              <td class="py-4 px-4">${statusBadgeHTML(a.status)}</td>
+              <td class="py-4 px-5 text-right relative">
+                <button type="button" data-menu-btn="${a.id}" aria-label="Actions for ${a.title}" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">more_vert</span>
+                </button>
+                <div id="menu-${a.id}" hidden class="absolute right-5 top-12 z-20 w-52 rounded-md bg-surface-elevated border border-outline p-1.5 text-left flex flex-col gap-0.5 shadow-lg">
+                  <button type="button" data-open-detail="${a.id}" class="px-3 py-2 rounded-DEFAULT text-on-surface hover:bg-surface-card font-label text-label-md text-left cursor-pointer">View Details</button>
+                  <button type="button" data-edit-asg="${a.id}" class="px-3 py-2 rounded-DEFAULT text-on-surface hover:bg-surface-card font-label text-label-md text-left cursor-pointer">Edit Assignment</button>
+                  <button type="button" data-preview-asg="${a.id}" class="px-3 py-2 rounded-DEFAULT text-on-surface hover:bg-surface-card font-label text-label-md text-left cursor-pointer">Preview as Student</button>
+                  <button type="button" data-open-detail="${a.id}" class="px-3 py-2 rounded-DEFAULT text-on-surface hover:bg-surface-card font-label text-label-md text-left cursor-pointer">View Submissions</button>
+                  <button type="button" data-eval-asg="${a.id}" class="px-3 py-2 rounded-DEFAULT text-secondary hover:bg-surface-card font-label text-label-md text-left cursor-pointer">Open Evaluation Workspace</button>
+                  <button type="button" data-confirm-action="close" data-asg-id="${a.id}" class="px-3 py-2 rounded-DEFAULT text-warning hover:bg-surface-card font-label text-label-md text-left cursor-pointer">Close Assignment</button>
+                  <button type="button" data-confirm-action="archive" data-asg-id="${a.id}" class="px-3 py-2 rounded-DEFAULT text-on-surface-muted hover:bg-surface-card font-label text-label-md text-left cursor-pointer">Archive Assignment</button>
+                  <button type="button" data-confirm-action="delete" data-asg-id="${a.id}" class="px-3 py-2 rounded-DEFAULT text-error hover:bg-surface-card font-label text-label-md text-left cursor-pointer">Delete Assignment</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+
+        mobile.innerHTML = list.map((a) => `
+          <article class="rounded-md bg-surface border border-outline p-4 flex flex-col gap-3">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <button type="button" data-open-detail="${a.id}" class="font-label text-label-lg text-on-surface text-left cursor-pointer">${a.title}</button>
+                <p class="font-body text-body-sm text-on-surface-muted">${a.course} · ${a.module}</p>
+              </div>
+              ${statusBadgeHTML(a.status)}
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-body-sm">
+              <div><span class="text-on-surface-muted">Due:</span> <span class="text-on-surface tabular-nums">${a.dueLabel}</span></div>
+              <div><span class="text-on-surface-muted">Submissions:</span> <span class="text-on-surface tabular-nums">${a.submitted}/${a.eligible}</span></div>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-subtle">
+              <span class="font-label text-label-sm text-warning tabular-nums">${a.awaitingReview} awaiting review</span>
+              <button type="button" data-open-detail="${a.id}" class="px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">View Details</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function renderSubmissions() {
+        const q = (document.getElementById('sub-search').value || '').trim().toLowerCase();
+        const subFilter = document.getElementById('sub-status-filter').value;
+        const evalFilter = document.getElementById('eval-status-filter').value;
+
+        const filtered = SUBMISSIONS.filter((s) => {
+          if (q && !s.name.toLowerCase().includes(q) && !s.id.toLowerCase().includes(q)) return false;
+          if (subFilter !== 'all' && s.subStatus !== subFilter) return false;
+          if (evalFilter !== 'all' && s.evalStatus !== evalFilter) return false;
+          return true;
+        });
+
+        document.getElementById('sub-table-body').innerHTML = filtered.map((s) => `
+          <tr class="hover:bg-surface/60">
+            <td class="py-3.5 px-5">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-full bg-primary/20 border border-primary/40 text-highlight font-label text-label-sm inline-flex items-center justify-center shrink-0">${s.initials}</span>
+                <span class="font-label text-label-md text-on-surface">${s.name}</span>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted tabular-nums">${s.id}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted tabular-nums">${s.submittedAt}</td>
+            <td class="py-3.5 px-4 font-label text-label-sm text-on-surface">${s.subStatus}</td>
+            <td class="py-3.5 px-4 font-label text-label-sm text-secondary">${s.evalStatus}</td>
+            <td class="py-3.5 px-4 font-label text-label-md text-on-surface tabular-nums">${s.marks}</td>
+            <td class="py-3.5 px-5 text-right">
+              <button type="button" class="sub-eval-btn px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer">
+                ${s.evalStatus === 'Graded' ? 'View Submission' : 'Evaluate'}
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function setWorkspaceState(state) {
+        currentViewState = state;
+        document.querySelectorAll('.am-state-pill').forEach((btn) => {
+          const active = btn.dataset.amState === state;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'am-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+            : 'am-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+        });
+
+        document.getElementById('am-main-view').hidden = !(state === 'default' || state === 'empty');
+        document.getElementById('am-create-view').hidden = state !== 'create';
+        document.getElementById('am-details-view').hidden = state !== 'details';
+        document.getElementById('am-loading-view').hidden = state !== 'loading';
+        document.getElementById('am-error-view').hidden = state !== 'error';
+        document.getElementById('am-denied-view').hidden = state !== 'denied';
+
+        if (state === 'default' || state === 'empty') renderAssignments();
+        if (state === 'details') renderSubmissions();
+      }
+
+      // State pills
+      document.querySelectorAll('.am-state-pill').forEach((btn) => {
+        btn.addEventListener('click', () => setWorkspaceState(btn.dataset.amState));
+      });
+
+      // Status Tabs
+      document.querySelectorAll('.am-status-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeTab = tab.dataset.tabStatus;
+          document.querySelectorAll('.am-status-tab').forEach((t) => {
+            const selected = t === tab;
+            t.setAttribute('aria-selected', selected ? 'true' : 'false');
+            t.classList.toggle('border-primary', selected);
+            t.classList.toggle('text-on-surface', selected);
+            t.classList.toggle('border-transparent', !selected);
+            t.classList.toggle('text-on-surface-muted', !selected);
+          });
+          renderAssignments();
+        });
+      });
+
+      // Filters
+      ['filter-search', 'header-search'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', renderAssignments);
+      });
+      ['filter-course', 'filter-due', 'filter-submission', 'filter-sort'].forEach((id) => {
+        document.getElementById(id).addEventListener('change', renderAssignments);
+      });
+      document.getElementById('header-course-select').addEventListener('change', (e) => {
+        document.getElementById('filter-course').value = e.target.value;
+        renderAssignments();
+      });
+
+      function resetFilters() {
+        activeTab = 'all';
+        document.getElementById('filter-search').value = '';
+        document.getElementById('header-search').value = '';
+        document.getElementById('filter-course').value = 'all';
+        document.getElementById('header-course-select').value = 'all';
+        document.getElementById('filter-due').value = 'all';
+        document.getElementById('filter-submission').value = 'all';
+        if (currentViewState === 'empty') setWorkspaceState('default');
+        else renderAssignments();
+      }
+      document.getElementById('clear-filters-btn').addEventListener('click', resetFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetFilters);
+
+      // Create / Back navigation
+      ['topbar-create-btn', 'header-create-btn', 'empty-create-btn'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => setWorkspaceState('create'));
+      });
+      document.getElementById('create-back-btn').addEventListener('click', () => setWorkspaceState('default'));
+      document.getElementById('details-back-btn').addEventListener('click', () => setWorkspaceState('default'));
+
+      // Export Report
+      document.getElementById('export-report-btn').addEventListener('click', () => {
+        showToast('Assignment summary report queued for export.', 'download_done');
+      });
+
+      // Delegated clicks for table actions & menus
+      document.addEventListener('click', (e) => {
+        const menuBtn = e.target.closest('[data-menu-btn]');
+        if (menuBtn) {
+          const id = menuBtn.dataset.menuBtn;
+          if (openMenuId && openMenuId !== id) {
+            const prev = document.getElementById(`menu-${openMenuId}`);
+            if (prev) prev.hidden = true;
+          }
+          const menu = document.getElementById(`menu-${id}`);
+          menu.hidden = !menu.hidden;
+          openMenuId = menu.hidden ? null : id;
+          return;
+        }
+
+        if (openMenuId && !e.target.closest(`#menu-${openMenuId}`)) {
+          const prev = document.getElementById(`menu-${openMenuId}`);
+          if (prev) prev.hidden = true;
+          openMenuId = null;
+        }
+
+        const detailBtn = e.target.closest('[data-open-detail]');
+        if (detailBtn) {
+          const asg = ASSIGNMENTS.find((a) => a.id === detailBtn.dataset.openDetail);
+          if (asg) {
+            document.getElementById('detail-title').textContent = asg.title;
+            document.getElementById('detail-course-module').textContent = `${asg.course} · ${asg.module}`;
+            document.getElementById('detail-published').textContent = asg.assignedDate;
+            document.getElementById('detail-due').textContent = asg.dueLabel;
+          }
+          setWorkspaceState('details');
+          return;
+        }
+
+        const editBtn = e.target.closest('[data-edit-asg]');
+        if (editBtn) {
+          setWorkspaceState('create');
+          return;
+        }
+
+        const previewBtn = e.target.closest('[data-preview-asg]');
+        if (previewBtn) {
+          document.getElementById('student-preview-modal').hidden = false;
+          return;
+        }
+
+        const evalBtn = e.target.closest('[data-eval-asg], .sub-eval-btn');
+        if (evalBtn) {
+          showToast('Opening UI-026 Evaluation Workspace for selected submission.', 'rate_review');
+          return;
+        }
+
+        const confirmTrigger = e.target.closest('[data-confirm-action]');
+        if (confirmTrigger) {
+          const action = confirmTrigger.dataset.confirmAction;
+          pendingConfirmAction = action;
+          const titleEl = document.getElementById('confirm-modal-title');
+          const descEl = document.getElementById('confirm-modal-desc');
+          const btnEl = document.getElementById('confirm-proceed-btn');
+          if (action === 'close') {
+            titleEl.textContent = 'Close Assignment?';
+            descEl.textContent = 'Students will no longer be able to submit new files once closed.';
+            btnEl.textContent = 'Close Assignment';
+          } else if (action === 'archive') {
+            titleEl.textContent = 'Archive Assignment?';
+            descEl.textContent = 'Archived assignments move out of active course lists while preserving grades.';
+            btnEl.textContent = 'Archive Assignment';
+          } else {
+            titleEl.textContent = 'Delete Draft Assignment?';
+            descEl.textContent = 'This permanently removes the assignment configuration.';
+            btnEl.textContent = 'Delete Assignment';
+          }
+          document.getElementById('confirm-modal').hidden = false;
+        }
+      });
+
+      // Submission filters
+      ['sub-search'].forEach((id) => document.getElementById(id).addEventListener('input', renderSubmissions));
+      ['sub-status-filter', 'eval-status-filter'].forEach((id) => document.getElementById(id).addEventListener('change', renderSubmissions));
+
+      // Create Form Actions
+      document.getElementById('ca-preview-btn').addEventListener('click', () => {
+        document.getElementById('preview-modal-title').textContent = document.getElementById('ca-title').value || 'Untitled Assignment';
+        document.getElementById('preview-modal-instructions').textContent = document.getElementById('ca-instructions').value;
+        document.getElementById('student-preview-modal').hidden = false;
+      });
+      document.getElementById('detail-preview-btn').addEventListener('click', () => {
+        document.getElementById('preview-modal-title').textContent = document.getElementById('detail-title').textContent;
+        document.getElementById('student-preview-modal').hidden = false;
+      });
+      document.getElementById('detail-edit-btn').addEventListener('click', () => setWorkspaceState('create'));
+      document.getElementById('detail-eval-btn').addEventListener('click', () => {
+        showToast('Navigating to UI-026 — Evaluation Workspace.', 'rate_review');
+      });
+
+      document.getElementById('close-preview-modal').addEventListener('click', () => {
+        document.getElementById('student-preview-modal').hidden = true;
+      });
+      document.getElementById('preview-modal-done').addEventListener('click', () => {
+        document.getElementById('student-preview-modal').hidden = true;
+      });
+
+      document.getElementById('ca-draft-btn').addEventListener('click', () => {
+        document.getElementById('create-validation-banner').hidden = true;
+        showToast('Assignment saved to Drafts.', 'save');
+        setWorkspaceState('default');
+      });
+
+      document.getElementById('ca-publish-btn').addEventListener('click', () => {
+        const title = document.getElementById('ca-title').value.trim();
+        const due = document.getElementById('ca-due-date').value.trim();
+        const marks = document.getElementById('ca-max-marks').value.trim();
+        if (!title || !due || !marks) {
+          document.getElementById('create-validation-banner').hidden = false;
+          return;
+        }
+        document.getElementById('create-validation-banner').hidden = true;
+        pendingConfirmAction = 'publish';
+        document.getElementById('confirm-modal-title').textContent = 'Publish Assignment?';
+        document.getElementById('confirm-modal-desc').textContent = `"${title}" will be published to ${document.getElementById('ca-course').value} with a due date of ${due}.`;
+        document.getElementById('confirm-proceed-btn').textContent = 'Confirm Publish';
+        document.getElementById('confirm-modal').hidden = false;
+      });
+
+      document.getElementById('confirm-cancel-btn').addEventListener('click', () => {
+        document.getElementById('confirm-modal').hidden = true;
+      });
+      document.getElementById('confirm-proceed-btn').addEventListener('click', () => {
+        document.getElementById('confirm-modal').hidden = true;
+        if (pendingConfirmAction === 'publish') {
+          showToast('Assignment published successfully.', 'check_circle');
+          setWorkspaceState('default');
+        } else {
+          showToast(`Assignment ${pendingConfirmAction} action completed.`, 'check_circle');
+        }
+      });
+
+      // Live summary sync
+      ['ca-title', 'ca-course', 'ca-due-date', 'ca-due-time', 'ca-max-marks'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', () => {
+          document.getElementById('summary-title').textContent = document.getElementById('ca-title').value || 'Untitled Assignment';
+          document.getElementById('summary-course').textContent = document.getElementById('ca-course').value;
+          document.getElementById('summary-due').textContent = `${document.getElementById('ca-due-date').value} · ${document.getElementById('ca-due-time').value}`;
+          document.getElementById('summary-marks').textContent = `${document.getElementById('ca-max-marks').value || 0} Marks`;
+        });
+      });
+
+      // Initialize
+      renderAssignments();
+    })();
+  </script>
+
+
+</body></html>
