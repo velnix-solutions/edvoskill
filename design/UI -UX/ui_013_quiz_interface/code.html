@@ -1,0 +1,708 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database Fundamentals — Quiz 01 — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- A. Top Assessment Header -->
+    <header class="sticky top-0 z-30 bg-surface border-b border-outline px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" aria-label="EdvoSkill Home" class="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+          <svg class="w-8 h-8" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+            <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+            <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+            <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+            <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+          </svg>
+        </a>
+        <div class="min-w-0">
+          <p class="font-label text-label-md text-on-surface-muted truncate">Introduction to Database Systems</p>
+          <h1 class="font-headline text-headline-sm text-on-surface truncate">Database Fundamentals — Quiz 01</h1>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <!-- Question Progress -->
+        <span id="header-q-progress" class="px-3 py-1.5 rounded-full bg-surface-card border border-outline font-label text-label-md text-on-surface tabular-nums">Question 04 of 15</span>
+
+        <!-- Timer -->
+        <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">timer</span>
+          <span>18:42</span>
+        </div>
+
+        <!-- Save Status -->
+        <span id="header-save-status" class="hidden md:inline-flex items-center gap-1.5 font-label text-label-md text-secondary">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">cloud_done</span>
+          <span>Saved</span>
+        </span>
+
+        <!-- Instructions Shortcut -->
+        <button type="button" data-quiz-state="instructions" class="quiz-state-pill hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline hover:border-primary text-on-surface font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">info</span>
+          <span>Instructions</span>
+        </button>
+
+        <!-- Mobile Navigator Toggle -->
+        <button id="open-nav-drawer" type="button" aria-controls="question-navigator" aria-expanded="false" class="lg:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">apps</span>
+          <span>Navigator</span>
+        </button>
+
+        <!-- Exit Assessment -->
+        <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline hover:border-error text-on-surface-muted hover:text-on-surface font-label text-label-md">Exit</a>
+      </div>
+    </header>
+
+    <!-- Main Body -->
+    <div class="flex-1 flex flex-col lg:flex-row relative">
+
+      <!-- Mobile Drawer Backdrop -->
+      <div id="nav-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm lg:hidden"></div>
+
+      <!-- B. Main Question Workspace -->
+      <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-4xl mx-auto w-full">
+
+        <div id="quiz-announcer" aria-live="polite" class="sr-only"></div>
+
+        <!-- State Preview Switcher Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-3.5 py-2 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-surface-muted">Assessment State:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview assessment states">
+            <button type="button" data-quiz-state="in-progress" aria-pressed="true" class="quiz-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">In Progress</button>
+            <button type="button" data-quiz-state="instructions" aria-pressed="false" class="quiz-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Instructions</button>
+            <button type="button" data-quiz-state="review" aria-pressed="false" class="quiz-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Review &amp; Submit</button>
+            <button type="button" data-quiz-state="submitted" aria-pressed="false" class="quiz-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Submitted</button>
+            <button type="button" data-quiz-state="network-error" aria-pressed="false" class="quiz-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Network Error</button>
+            <button type="button" data-quiz-state="unavailable" aria-pressed="false" class="quiz-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Unavailable</button>
+          </div>
+        </div>
+
+        <!-- Network Error Banner -->
+        <div id="quiz-network-banner" hidden class="rounded-lg bg-surface-card border border-error p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <span class="material-symbols-outlined text-[24px] text-error shrink-0" aria-hidden="true">wifi_off</span>
+            <div>
+              <p class="font-label text-label-lg text-on-surface">Connection interrupted</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Your last answer could not be synced. Do not close this tab while reconnecting.</p>
+            </div>
+          </div>
+          <button type="button" data-quiz-state="in-progress" class="quiz-state-pill px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Retry Sync</button>
+        </div>
+
+        <!-- Assessment Unavailable State -->
+        <section id="quiz-unavailable-view" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-highlight" aria-hidden="true">lock_clock</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Assessment Unavailable</h2>
+          <p class="font-body text-body-md text-on-surface-muted max-w-md text-pretty">This assessment window has closed or your maximum number of attempts has been reached.</p>
+          <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Return to Course</a>
+        </section>
+
+        <!-- Instructions State (Before Starting) -->
+        <section id="quiz-instructions-view" hidden class="rounded-lg bg-surface-card border border-outline p-6 sm:p-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <span class="self-start px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">Assessment Instructions</span>
+            <h2 class="font-headline text-headline-md text-on-surface">Database Fundamentals — Quiz 01</h2>
+            <p class="font-body text-body-md text-on-surface-muted">Review the configured assessment rules before continuing your attempt.</p>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle">
+              <p class="font-label text-label-md text-on-surface-muted">Questions</p>
+              <p class="font-headline text-headline-sm text-on-surface tabular-nums">15</p>
+            </div>
+            <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle">
+              <p class="font-label text-label-md text-on-surface-muted">Total Marks</p>
+              <p class="font-headline text-headline-sm text-on-surface tabular-nums">30</p>
+            </div>
+            <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle">
+              <p class="font-label text-label-md text-on-surface-muted">Time Limit</p>
+              <p class="font-headline text-headline-sm text-secondary tabular-nums">25 mins</p>
+            </div>
+            <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle">
+              <p class="font-label text-label-md text-on-surface-muted">Attempt</p>
+              <p class="font-headline text-headline-sm text-on-surface tabular-nums">1 of 2</p>
+            </div>
+          </div>
+
+          <ul class="flex flex-col gap-2 font-body text-body-sm text-on-surface-muted">
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+              <span>You may navigate freely between questions and flag items for review before submitting.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+              <span>Answers are saved automatically and synchronized with the server.</span>
+            </li>
+          </ul>
+
+          <div class="flex justify-end pt-2 border-t border-outline-subtle">
+            <button type="button" data-quiz-state="in-progress" class="quiz-state-pill px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight font-label text-label-lg cursor-pointer">Resume Assessment</button>
+          </div>
+        </section>
+
+        <!-- Active Assessment Question View -->
+        <section id="quiz-in-progress-view" class="flex flex-col gap-6">
+
+          <!-- Question Type Preview Selector -->
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-label text-label-md text-on-surface-muted">Question Format:</span>
+            <button type="button" data-qtype="mcq" aria-pressed="true" class="qtype-pill px-2.5 py-1 rounded-DEFAULT bg-secondary-container text-on-secondary-container font-label text-label-md cursor-pointer">Multiple Choice (Q04)</button>
+            <button type="button" data-qtype="multi" aria-pressed="false" class="qtype-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Multiple Select</button>
+            <button type="button" data-qtype="tf" aria-pressed="false" class="qtype-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">True / False</button>
+            <button type="button" data-qtype="short" aria-pressed="false" class="qtype-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Short Answer</button>
+            <button type="button" data-qtype="fill" aria-pressed="false" class="qtype-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Fill in Blanks</button>
+          </div>
+
+          <!-- Question Card -->
+          <article aria-labelledby="question-stem" class="rounded-lg bg-surface-card border border-outline p-6 sm:p-8 flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-outline-subtle">
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="q-number-badge" class="px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md tabular-nums">Question 04</span>
+                <span id="q-type-badge" class="px-3 py-1 rounded-full bg-surface-elevated border border-outline font-label text-label-md text-on-surface-muted">Multiple Choice</span>
+                <span class="font-label text-label-md text-secondary tabular-nums">2 Marks</span>
+              </div>
+              <span id="q-flagged-badge" hidden class="px-2.5 py-1 rounded-full bg-warning text-on-warning font-label text-label-md inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">flag</span>
+                <span>Marked for Review</span>
+              </span>
+            </div>
+
+            <!-- Question Format 1: Multiple Choice (Default) -->
+            <div id="qtype-mcq" class="qtype-panel flex flex-col gap-5">
+              <div class="flex flex-col gap-1.5">
+                <h2 id="question-stem" class="font-headline text-headline-sm text-on-surface text-pretty">Which of the following database concepts helps reduce data redundancy?</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Select one option.</p>
+              </div>
+
+              <fieldset class="flex flex-col gap-3">
+                <legend class="sr-only">Answer choices for Question 04</legend>
+                <label class="mcq-option p-4 rounded-md bg-primary-container/50 border border-primary flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="q4" value="A" checked class="w-4 h-4 text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface">A. Database Normalization</span>
+                </label>
+                <label class="mcq-option p-4 rounded-md bg-surface-elevated border border-outline hover:border-primary/60 flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="q4" value="B" class="w-4 h-4 text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface">B. Data Duplication</span>
+                </label>
+                <label class="mcq-option p-4 rounded-md bg-surface-elevated border border-outline hover:border-primary/60 flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="q4" value="C" class="w-4 h-4 text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface">C. File Fragmentation</span>
+                </label>
+                <label class="mcq-option p-4 rounded-md bg-surface-elevated border border-outline hover:border-primary/60 flex items-center gap-3.5 cursor-pointer">
+                  <input type="radio" name="q4" value="D" class="w-4 h-4 text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface">D. Denormalization</span>
+                </label>
+              </fieldset>
+            </div>
+
+            <!-- Question Format 2: Multiple Select -->
+            <div id="qtype-multi" hidden class="qtype-panel flex flex-col gap-5">
+              <div class="flex flex-col gap-1.5">
+                <h2 class="font-headline text-headline-sm text-on-surface">Which of the following are valid properties of a Primary Key?</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Select all that apply.</p>
+              </div>
+              <fieldset class="flex flex-col gap-3">
+                <legend class="sr-only">Multiple select options</legend>
+                <label class="p-4 rounded-md bg-surface-elevated border border-outline hover:border-primary/60 flex items-center gap-3.5 cursor-pointer">
+                  <input type="checkbox" checked class="w-4 h-4 rounded-sm text-primary bg-surface-card border-outline focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface">Uniquely identifies each row in a table</span>
+                </label>
+                <label class="p-4 rounded-md bg-surface-elevated border border-outline hover:border-primary/60 flex items-center gap-3.5 cursor-pointer">
+                  <input type="checkbox" checked class="w-4 h-4 rounded-sm text-primary bg-surface-card border-outline focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface">Cannot contain NULL values</span>
+                </label>
+                <label class="p-4 rounded-md bg-surface-elevated border border-outline hover:border-primary/60 flex items-center gap-3.5 cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 rounded-sm text-primary bg-surface-card border-outline focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface">Must always be an integer data type</span>
+                </label>
+              </fieldset>
+            </div>
+
+            <!-- Question Format 3: True / False -->
+            <div id="qtype-tf" hidden class="qtype-panel flex flex-col gap-5">
+              <div class="flex flex-col gap-1.5">
+                <h2 class="font-headline text-headline-sm text-on-surface">A table in Third Normal Form (3NF) must already satisfy Second Normal Form (2NF).</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Select True or False.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <label class="p-5 rounded-md bg-primary-container/50 border border-primary flex items-center gap-3 cursor-pointer">
+                  <input type="radio" name="q_tf" value="true" checked class="w-4 h-4 text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface">True</span>
+                </label>
+                <label class="p-5 rounded-md bg-surface-elevated border border-outline hover:border-primary/60 flex items-center gap-3 cursor-pointer">
+                  <input type="radio" name="q_tf" value="false" class="w-4 h-4 text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span class="font-label text-label-lg text-on-surface">False</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Question Format 4: Short Answer -->
+            <div id="qtype-short" hidden class="qtype-panel flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <h2 class="font-headline text-headline-sm text-on-surface">Explain why transitive dependencies are removed when normalizing a table to 3NF.</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Maximum 300 characters.</p>
+              </div>
+              <div>
+                <label for="short-answer-input" class="sr-only">Short answer response</label>
+                <textarea id="short-answer-input" rows="4" maxlength="300" placeholder="Type your concise explanation here..." class="w-full rounded-md bg-surface-elevated border border-outline p-3.5 text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm"></textarea>
+                <p id="short-char-count" class="font-label text-label-md text-on-surface-muted mt-1.5 text-right tabular-nums">0 / 300 characters</p>
+              </div>
+            </div>
+
+            <!-- Question Format 5: Fill in the Blanks -->
+            <div id="qtype-fill" hidden class="qtype-panel flex flex-col gap-4">
+              <div class="flex flex-col gap-1.5">
+                <h2 class="font-headline text-headline-sm text-on-surface">Complete the relational database statement below:</h2>
+              </div>
+              <div class="p-5 rounded-md bg-surface-elevated border border-outline-subtle font-body text-body-md text-on-surface leading-relaxed">
+                A
+                <label for="blank-1" class="sr-only">First blank</label>
+                <input id="blank-1" type="text" placeholder="key type" class="mx-1.5 px-2.5 py-1 w-36 rounded-DEFAULT bg-surface-card border border-outline text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-label text-label-md">
+                establishes a link between two tables by referencing the
+                <label for="blank-2" class="sr-only">Second blank</label>
+                <input id="blank-2" type="text" placeholder="target key" class="mx-1.5 px-2.5 py-1 w-36 rounded-DEFAULT bg-surface-card border border-outline text-on-surface focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary font-label text-label-md">
+                of another table.
+              </div>
+            </div>
+
+            <!-- 5. Question Controls -->
+            <div class="pt-4 border-t border-outline-subtle flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="prev-q-btn" type="button" class="px-3.5 py-2 rounded-DEFAULT bg-surface-elevated border border-outline hover:border-primary text-on-surface font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_back</span>
+                  <span>Previous</span>
+                </button>
+                <button id="flag-q-btn" type="button" aria-pressed="false" class="px-3.5 py-2 rounded-DEFAULT bg-surface-elevated border border-outline hover:border-warning text-on-surface font-label text-label-md inline-flex items-center gap-1.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">flag</span>
+                  <span id="flag-btn-label">Mark for Review</span>
+                </button>
+                <button id="clear-q-btn" type="button" class="px-3 py-2 rounded-DEFAULT text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Clear Answer</button>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button id="next-q-btn" type="button" class="px-5 py-2 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight font-label text-label-lg inline-flex items-center gap-1.5 cursor-pointer transition-colors duration-state-change">
+                  <span id="next-q-label">Next Question</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </button>
+              </div>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- 7. Review Before Submission State -->
+        <section id="quiz-review-view" hidden class="rounded-lg bg-surface-card border border-outline p-6 sm:p-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <h2 class="font-headline text-headline-md text-on-surface">Review Your Assessment</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">Verify your responses before final submission.</p>
+          </div>
+
+          <!-- Summary Stats -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle">
+              <p class="font-label text-label-md text-on-surface-muted">Total Questions</p>
+              <p class="font-headline text-headline-sm text-on-surface tabular-nums">15</p>
+            </div>
+            <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle">
+              <p class="font-label text-label-md text-secondary">Answered</p>
+              <p class="font-headline text-headline-sm text-secondary tabular-nums">6</p>
+            </div>
+            <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle">
+              <p class="font-label text-label-md text-on-surface-muted">Unanswered</p>
+              <p class="font-headline text-headline-sm text-on-surface tabular-nums">9</p>
+            </div>
+            <div class="p-4 rounded-md bg-surface-elevated border border-warning/50">
+              <p class="font-label text-label-md text-warning">Flagged</p>
+              <p class="font-headline text-headline-sm text-warning tabular-nums">1</p>
+            </div>
+          </div>
+
+          <!-- Unanswered Warning -->
+          <div class="rounded-md bg-surface-elevated border border-warning/60 p-4 flex items-start gap-3">
+            <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">warning</span>
+            <div>
+              <p class="font-label text-label-lg text-on-surface">You have 9 unanswered questions</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Submitting now will record unanswered items as blank. You can return to complete them before submitting.</p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-subtle">
+            <button type="button" data-quiz-state="in-progress" class="quiz-state-pill px-4 py-2.5 rounded-md bg-surface-elevated border border-outline hover:border-primary text-on-surface font-label text-label-lg cursor-pointer">Return to Assessment</button>
+            <button id="final-submit-btn" type="button" class="px-5 py-2.5 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight font-label text-label-lg cursor-pointer">Submit Assessment</button>
+          </div>
+        </section>
+
+        <!-- 8. Submission Confirmation State -->
+        <section id="quiz-submitted-view" hidden class="rounded-lg bg-surface-card border border-success/60 p-8 text-center flex flex-col items-center gap-5">
+          <div class="w-14 h-14 rounded-full bg-success text-on-success flex items-center justify-center">
+            <span class="material-symbols-outlined text-[30px]" aria-hidden="true">check_circle</span>
+          </div>
+          <div class="flex flex-col gap-2 max-w-md">
+            <h2 class="font-headline text-headline-md text-on-surface">Assessment Submitted Successfully</h2>
+            <p class="font-body text-body-sm text-on-surface-muted text-pretty">Your responses have been submitted. You can view your assessment status below.</p>
+          </div>
+
+          <div class="w-full max-w-md rounded-md bg-surface-elevated border border-outline-subtle p-4 grid grid-cols-2 gap-3 text-left">
+            <div>
+              <p class="font-label text-label-md text-on-surface-muted">Assessment</p>
+              <p class="font-label text-label-lg text-on-surface">Quiz 01</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-muted">Status</p>
+              <p class="font-label text-label-lg text-secondary">Submitted</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-muted">Submitted At</p>
+              <p class="font-body text-body-sm text-on-surface tabular-nums">Dec 6, 2026 • 01:49</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-muted">Results</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Pending release</p>
+            </div>
+          </div>
+
+          <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg">Return to Course</a>
+        </section>
+
+      </main>
+
+      <!-- C. Right-Side Question Navigator Panel -->
+      <aside id="question-navigator" aria-label="Question navigator" class="fixed inset-y-0 right-0 z-50 lg:static w-80 min-h-[1024px] bg-surface border-l border-outline flex flex-col justify-between p-5 shrink-0 transition-transform duration-surface-enter translate-x-full lg:translate-x-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+            <div>
+              <h2 class="font-headline text-headline-sm text-on-surface">Question Navigator</h2>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">15 Questions • 30 Marks</p>
+            </div>
+            <button id="close-nav-drawer" type="button" aria-label="Close navigator" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- Numbered Question Grid -->
+          <div class="grid grid-cols-5 gap-2" id="nav-grid">
+            <button type="button" data-q="1" class="nav-q-btn h-10 rounded-DEFAULT bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-md tabular-nums cursor-pointer">01</button>
+            <button type="button" data-q="2" class="nav-q-btn h-10 rounded-DEFAULT bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-md tabular-nums cursor-pointer">02</button>
+            <button type="button" data-q="3" class="nav-q-btn h-10 rounded-DEFAULT bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-md tabular-nums cursor-pointer">03</button>
+            <button type="button" data-q="4" aria-current="step" class="nav-q-btn h-10 rounded-DEFAULT bg-primary text-on-primary ring-2 ring-highlight font-label text-label-md tabular-nums cursor-pointer">04</button>
+            <button type="button" data-q="5" class="nav-q-btn h-10 rounded-DEFAULT bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-md tabular-nums cursor-pointer">05</button>
+            <button type="button" data-q="6" class="nav-q-btn h-10 rounded-DEFAULT bg-secondary-container border border-secondary text-on-secondary-container font-label text-label-md tabular-nums cursor-pointer">06</button>
+            <button type="button" data-q="7" class="nav-q-btn h-10 rounded-DEFAULT bg-surface-elevated border border-warning text-warning font-label text-label-md tabular-nums cursor-pointer">07*</button>
+            <button type="button" data-q="8" class="nav-q-btn h-10 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:border-primary font-label text-label-md tabular-nums cursor-pointer">08</button>
+            <button type="button" data-q="9" class="nav-q-btn h-10 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:border-primary font-label text-label-md tabular-nums cursor-pointer">09</button>
+            <button type="button" data-q="10" class="nav-q-btn h-10 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:border-primary font-label text-label-md tabular-nums cursor-pointer">10</button>
+            <button type="button" data-q="11" class="nav-q-btn h-10 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:border-primary font-label text-label-md tabular-nums cursor-pointer">11</button>
+            <button type="button" data-q="12" class="nav-q-btn h-10 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:border-primary font-label text-label-md tabular-nums cursor-pointer">12</button>
+            <button type="button" data-q="13" class="nav-q-btn h-10 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:border-primary font-label text-label-md tabular-nums cursor-pointer">13</button>
+            <button type="button" data-q="14" class="nav-q-btn h-10 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:border-primary font-label text-label-md tabular-nums cursor-pointer">14</button>
+            <button type="button" data-q="15" class="nav-q-btn h-10 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:border-primary font-label text-label-md tabular-nums cursor-pointer">15</button>
+          </div>
+
+          <!-- Legend -->
+          <div class="p-4 rounded-md bg-surface-card border border-outline-subtle flex flex-col gap-2.5">
+            <p class="font-label text-label-md text-on-surface">Legend</p>
+            <div class="grid grid-cols-2 gap-2 font-body text-body-sm text-on-surface-muted">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-sm bg-primary ring-1 ring-highlight shrink-0" aria-hidden="true"></span>
+                <span>Current</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-sm bg-secondary-container border border-secondary shrink-0" aria-hidden="true"></span>
+                <span>Answered</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-sm bg-surface-elevated border border-warning shrink-0" aria-hidden="true"></span>
+                <span>Flagged (*)</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-sm bg-surface-elevated border border-outline shrink-0" aria-hidden="true"></span>
+                <span>Unanswered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" data-quiz-state="review" class="quiz-state-pill w-full px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight font-label text-label-lg cursor-pointer transition-colors duration-state-change">Review &amp; Submit</button>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var announcer = document.getElementById('quiz-announcer');
+
+      // Mobile Navigator Drawer
+      var navPanel = document.getElementById('question-navigator');
+      var navBackdrop = document.getElementById('nav-backdrop');
+      var openNavBtn = document.getElementById('open-nav-drawer');
+      var closeNavBtn = document.getElementById('close-nav-drawer');
+
+      function setDrawer(open) {
+        navPanel.classList.toggle('translate-x-full', !open);
+        navBackdrop.hidden = !open;
+        if (openNavBtn) openNavBtn.setAttribute('aria-expanded', String(open));
+      }
+      if (openNavBtn) openNavBtn.addEventListener('click', function () { setDrawer(true); });
+      if (closeNavBtn) closeNavBtn.addEventListener('click', function () { setDrawer(false); });
+      if (navBackdrop) navBackdrop.addEventListener('click', function () { setDrawer(false); });
+
+      // State Switching
+      var statePills = document.querySelectorAll('.quiz-state-pill');
+      var views = {
+        'in-progress': document.getElementById('quiz-in-progress-view'),
+        'instructions': document.getElementById('quiz-instructions-view'),
+        'review': document.getElementById('quiz-review-view'),
+        'submitted': document.getElementById('quiz-submitted-view'),
+        'unavailable': document.getElementById('quiz-unavailable-view')
+      };
+      var netBanner = document.getElementById('quiz-network-banner');
+
+      function applyQuizState(state) {
+        statePills.forEach(function (pill) {
+          var active = pill.getAttribute('data-quiz-state') === state;
+          pill.setAttribute('aria-pressed', String(active));
+          if (pill.classList.contains('bg-primary') || pill.classList.contains('bg-surface-card')) {
+            pill.classList.toggle('bg-primary', active);
+            pill.classList.toggle('text-on-primary', active);
+            pill.classList.toggle('bg-surface-card', !active);
+            pill.classList.toggle('text-on-surface-muted', !active);
+          }
+        });
+        Object.keys(views).forEach(function (k) {
+          views[k].hidden = true;
+        });
+        netBanner.hidden = state !== 'network-error';
+        if (state === 'network-error') {
+          views['in-progress'].hidden = false;
+        } else if (views[state]) {
+          views[state].hidden = false;
+        }
+        announcer.textContent = 'Assessment state: ' + state;
+      }
+
+      statePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          applyQuizState(pill.getAttribute('data-quiz-state'));
+        });
+      });
+
+      var finalSubmit = document.getElementById('final-submit-btn');
+      if (finalSubmit) {
+        finalSubmit.addEventListener('click', function () {
+          applyQuizState('submitted');
+        });
+      }
+
+      // Question Format Switcher
+      var qtypePills = document.querySelectorAll('.qtype-pill');
+      var qtypePanels = document.querySelectorAll('.qtype-panel');
+      var qTypeBadge = document.getElementById('q-type-badge');
+      var typeLabels = { mcq: 'Multiple Choice', multi: 'Multiple Select', tf: 'True / False', short: 'Short Answer', fill: 'Fill in the Blanks' };
+
+      qtypePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          var t = pill.getAttribute('data-qtype');
+          qtypePills.forEach(function (p) {
+            var active = p.getAttribute('data-qtype') === t;
+            p.setAttribute('aria-pressed', String(active));
+            p.classList.toggle('bg-secondary-container', active);
+            p.classList.toggle('text-on-secondary-container', active);
+            p.classList.toggle('bg-surface-card', !active);
+            p.classList.toggle('border', !active);
+            p.classList.toggle('border-outline', !active);
+            p.classList.toggle('text-on-surface-muted', !active);
+          });
+          qtypePanels.forEach(function (panel) {
+            panel.hidden = panel.id !== 'qtype-' + t;
+          });
+          if (qTypeBadge) qTypeBadge.textContent = typeLabels[t] || 'Multiple Choice';
+        });
+      });
+
+      // Short answer char count
+      var shortInput = document.getElementById('short-answer-input');
+      var shortCount = document.getElementById('short-char-count');
+      if (shortInput && shortCount) {
+        shortInput.addEventListener('input', function () {
+          shortCount.textContent = shortInput.value.length + ' / 300 characters';
+        });
+      }
+
+      // Flag for Review toggle
+      var flagBtn = document.getElementById('flag-q-btn');
+      var flagLabel = document.getElementById('flag-btn-label');
+      var flagBadge = document.getElementById('q-flagged-badge');
+      if (flagBtn) {
+        flagBtn.addEventListener('click', function () {
+          var flagged = flagBtn.getAttribute('aria-pressed') === 'true';
+          flagBtn.setAttribute('aria-pressed', String(!flagged));
+          flagBadge.hidden = flagged;
+          flagLabel.textContent = !flagged ? 'Flagged for Review' : 'Mark for Review';
+          announcer.textContent = !flagged ? 'Question marked for review.' : 'Review flag removed.';
+        });
+      }
+
+      // Clear Answer
+      var clearBtn = document.getElementById('clear-q-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', function () {
+          document.querySelectorAll('input[name="q4"]').forEach(function (r) { r.checked = false; });
+          announcer.textContent = 'Selected answer cleared.';
+        });
+      }
+
+      // Question Navigator & Prev/Next
+      var currentQ = 4;
+      var qBadge = document.getElementById('q-number-badge');
+      var headerProg = document.getElementById('header-q-progress');
+      var nextLabel = document.getElementById('next-q-label');
+
+      function goToQ(n) {
+        if (n < 1 || n > 15) return;
+        currentQ = n;
+        var pad = n < 10 ? '0' + n : String(n);
+        if (qBadge) qBadge.textContent = 'Question ' + pad;
+        if (headerProg) headerProg.textContent = 'Question ' + pad + ' of 15';
+        if (nextLabel) nextLabel.textContent = n === 15 ? 'Review & Submit' : 'Next Question';
+        announcer.textContent = 'Navigated to Question ' + pad;
+      }
+
+      document.querySelectorAll('.nav-q-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          goToQ(parseInt(btn.getAttribute('data-q'), 10));
+          setDrawer(false);
+        });
+      });
+      document.getElementById('prev-q-btn').addEventListener('click', function () { goToQ(currentQ - 1); });
+      document.getElementById('next-q-btn').addEventListener('click', function () {
+        if (currentQ === 15) applyQuizState('review');
+        else goToQ(currentQ + 1);
+      });
+    })();
+  </script>
+
+
+</body></html>
