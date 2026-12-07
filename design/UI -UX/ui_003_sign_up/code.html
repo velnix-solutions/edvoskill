@@ -1,0 +1,715 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Your Account — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ambient-violet {
+      background: radial-gradient(circle at 25% 25%, rgba(112, 71, 255, 0.22) 0%, rgba(8, 13, 27, 0) 65%);
+    }
+    .ambient-cyan {
+      background: radial-gradient(circle at 80% 80%, rgba(25, 198, 210, 0.16) 0%, rgba(8, 13, 27, 0) 60%);
+    }
+    .grid-blueprint {
+      background-image:
+        linear-gradient(to right, rgba(41, 54, 83, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41, 54, 83, 0.22) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:grid lg:grid-cols-12 overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Panel: 45% Brand Showcase (5 of 12 cols on lg+, ordered second on mobile so form is first) -->
+    <aside class="order-2 lg:order-1 lg:col-span-5 relative bg-background border-t lg:border-t-0 lg:border-r border-outline p-6 sm:p-10 lg:p-12 flex flex-col justify-between gap-10 overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 grid-blueprint opacity-60" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 ambient-violet" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-24 w-96 h-96 ambient-cyan" aria-hidden="true"></div>
+
+      <!-- Brand Header & Headline -->
+      <div class="relative z-10 flex flex-col gap-6">
+        <a href="../edvoskill-landing/EdvoSkillLanding.html" class="inline-flex items-center gap-3 self-start focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+            <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+            <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+            <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+            <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span class="font-headline text-headline-sm text-on-background leading-none">EdvoSkill</span>
+            <span class="font-label text-label-md text-on-surface-muted mt-0.5">by Velnix Solutions</span>
+          </div>
+        </a>
+
+        <div class="flex flex-col gap-3">
+          <h2 class="font-headline text-display-lg-mobile lg:text-display-lg text-on-background text-balance">
+            Start Building Your Future.
+          </h2>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty max-w-md">
+            Join an intelligent learning ecosystem where adaptive AI tutoring, live instructor cohorts, and real-time skill telemetry work together.
+          </p>
+        </div>
+      </div>
+
+      <!-- Realistic Product Component Showcase -->
+      <div class="relative z-10 flex flex-col gap-4">
+        <!-- Floating Course Progress Widget -->
+        <div class="rounded-lg bg-surface-card border border-outline p-4 shadow-xl flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-md bg-primary/20 border border-primary/40 flex items-center justify-center text-highlight">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">school</span>
+              </span>
+              <div>
+                <p class="font-label text-label-lg text-on-surface-card">Applied Machine Learning</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Module 6 • Neural Optimization</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md tabular-nums">78%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-background overflow-hidden">
+            <div class="h-full bg-primary rounded-full" style="width: 78%"></div>
+          </div>
+        </div>
+
+        <!-- Mini Student Dashboard & AI Assistant Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Mini Activity Chart -->
+          <div class="rounded-lg bg-surface border border-outline p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface-muted">Weekly Velocity</span>
+              <span class="font-label text-label-md text-secondary tabular-nums">14.5 hrs</span>
+            </div>
+            <div class="flex items-end justify-between gap-1.5 h-16 pt-1">
+              <div class="flex-1 rounded-sm bg-primary/50" style="height: 45%"></div>
+              <div class="flex-1 rounded-sm bg-primary/70" style="height: 68%"></div>
+              <div class="flex-1 rounded-sm bg-secondary" style="height: 92%"></div>
+              <div class="flex-1 rounded-sm bg-primary" style="height: 75%"></div>
+              <div class="flex-1 rounded-sm bg-primary/80" style="height: 60%"></div>
+              <div class="flex-1 rounded-sm bg-secondary/85" style="height: 84%"></div>
+            </div>
+            <span class="font-body text-body-sm text-on-surface-muted tabular-nums">14-day study streak</span>
+          </div>
+
+          <!-- Mini AI Assistant Preview -->
+          <div class="rounded-lg bg-surface-card border border-primary/40 p-4 flex flex-col justify-between gap-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-6 h-6 rounded-sm bg-primary text-on-primary flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+                </span>
+                <span class="font-label text-label-md text-on-surface">EdvoAI</span>
+              </div>
+              <span class="font-label text-label-md text-secondary">Active</span>
+            </div>
+            <p class="font-body text-body-sm text-on-surface-muted">
+              “Want a 3-question diagnostic on <span class="text-on-surface">Backpropagation</span>?”
+            </p>
+            <span class="self-start px-2 py-0.5 rounded-sm bg-secondary-container text-on-secondary-container font-label text-label-md">Ref: Lecture 06</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Footer -->
+      <div class="relative z-10 pt-4 border-t border-outline-subtle flex flex-wrap items-center justify-between gap-3 font-body text-body-sm text-on-surface-muted">
+        <span>Trusted by 120,000+ learners &amp; 450+ cohorts</span>
+        <span class="font-label text-label-md text-secondary">SOC2 • GDPR</span>
+      </div>
+    </aside>
+
+    <!-- Right Panel: 55% Registration Workspace (7 of 12 cols on lg+, ordered first on mobile) -->
+    <main class="order-1 lg:order-2 lg:col-span-7 bg-surface p-6 sm:p-10 lg:p-14 flex items-center justify-center">
+      <div class="w-full max-w-xl flex flex-col gap-8">
+
+        <!-- Mobile Brand Bar -->
+        <div class="flex lg:hidden items-center justify-between pb-4 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="inline-flex items-center gap-2.5">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <span class="font-headline text-headline-sm text-on-surface">EdvoSkill</span>
+          </a>
+          <a href="#login" class="font-label text-label-lg text-highlight hover:underline">Log In</a>
+        </div>
+
+        <!-- Form Header -->
+        <header class="flex flex-col gap-2">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Create Your Account</h1>
+          <p class="font-body text-body-md text-on-surface-muted">
+            Join EdvoSkill and discover a smarter way to learn, teach, and grow.
+          </p>
+        </header>
+
+        <!-- API / Status Alert Banner (Hidden by default) -->
+        <div id="form-status-banner" role="alert" hidden class="rounded-md p-4 border flex items-start gap-3">
+          <span id="form-status-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex flex-col gap-1">
+            <p id="form-status-title" class="font-label text-label-lg"></p>
+            <p id="form-status-desc" class="font-body text-body-sm"></p>
+          </div>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="signup-form" novalidate class="flex flex-col gap-6">
+
+          <!-- 1. Account Type Selection -->
+          <fieldset class="flex flex-col gap-3">
+            <legend class="font-label text-label-lg text-on-surface mb-1">Select Account Type</legend>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" role="radiogroup" aria-label="Account type">
+
+              <!-- Student -->
+              <label for="role-student" data-role-card="student" class="role-card relative rounded-lg bg-primary/15 border-2 border-primary p-4 flex flex-col gap-2 cursor-pointer transition-colors duration-state-change focus-within:ring-2 focus-within:ring-highlight">
+                <input type="radio" id="role-student" name="accountType" value="student" checked class="sr-only">
+                <div class="flex items-center justify-between">
+                  <span class="w-9 h-9 rounded-md bg-primary/25 text-highlight flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+                  </span>
+                  <span class="role-check material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">check_circle</span>
+                </div>
+                <span class="font-label text-label-lg text-on-surface">Student</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Discover courses, develop skills, and track your learning progress.</span>
+              </label>
+
+              <!-- Instructor -->
+              <label for="role-instructor" data-role-card="instructor" class="role-card relative rounded-lg bg-surface-card border-2 border-outline hover:border-highlight/60 p-4 flex flex-col gap-2 cursor-pointer transition-colors duration-state-change focus-within:ring-2 focus-within:ring-highlight">
+                <input type="radio" id="role-instructor" name="accountType" value="instructor" class="sr-only">
+                <div class="flex items-center justify-between">
+                  <span class="w-9 h-9 rounded-md bg-surface-elevated text-secondary flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">co_present</span>
+                  </span>
+                  <span class="role-check hidden material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">check_circle</span>
+                </div>
+                <span class="font-label text-label-lg text-on-surface">Instructor</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Create courses, manage students, and evaluate learning outcomes.</span>
+              </label>
+
+              <!-- Institution -->
+              <label for="role-institution" data-role-card="institution" class="role-card relative rounded-lg bg-surface-card border-2 border-outline hover:border-highlight/60 p-4 flex flex-col gap-2 cursor-pointer transition-colors duration-state-change focus-within:ring-2 focus-within:ring-highlight">
+                <input type="radio" id="role-institution" name="accountType" value="institution" class="sr-only">
+                <div class="flex items-center justify-between">
+                  <span class="w-9 h-9 rounded-md bg-surface-elevated text-highlight flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">apartment</span>
+                  </span>
+                  <span class="role-check hidden material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">check_circle</span>
+                </div>
+                <span class="font-label text-label-lg text-on-surface">Institution</span>
+                <span class="font-body text-body-sm text-on-surface-muted">Manage educational programs, users, and institutional learning activities.</span>
+              </label>
+            </div>
+            <p id="error-accountType" role="alert" hidden class="font-body text-body-sm text-error"></p>
+          </fieldset>
+
+          <!-- 2. Form Fields -->
+          <div class="flex flex-col gap-4">
+            <!-- Full Name -->
+            <div class="flex flex-col gap-1.5">
+              <label for="fullName" class="font-label text-label-lg text-on-surface">Full Name</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">person</span>
+                <input id="fullName" name="fullName" type="text" autocomplete="name" placeholder="Maya Chen" required class="w-full pl-10 pr-4 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none font-body text-body-md transition-colors duration-state-change">
+              </div>
+              <p id="error-fullName" role="alert" hidden class="font-body text-body-sm text-error"></p>
+            </div>
+
+            <!-- Email Address -->
+            <div class="flex flex-col gap-1.5">
+              <label for="email" class="font-label text-label-lg text-on-surface">Email Address</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="maya.chen@university.edu" required class="w-full pl-10 pr-4 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none font-body text-body-md transition-colors duration-state-change">
+              </div>
+              <p id="error-email" role="alert" hidden class="font-body text-body-sm text-error"></p>
+            </div>
+
+            <!-- Conditional Institution Fields -->
+            <div id="institution-fields" hidden class="flex flex-col gap-4 p-4 rounded-lg bg-surface-card/70 border border-outline">
+              <div class="flex flex-col gap-1.5">
+                <label for="institutionName" class="font-label text-label-lg text-on-surface">Institution Name</label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">apartment</span>
+                  <input id="institutionName" name="institutionName" type="text" placeholder="Pacific Institute of Technology" class="w-full pl-10 pr-4 py-2.5 rounded-md bg-surface-elevated border border-outline text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none font-body text-body-md transition-colors duration-state-change">
+                </div>
+                <p id="error-institutionName" role="alert" hidden class="font-body text-body-sm text-error"></p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <label for="orgEmail" class="font-label text-label-lg text-on-surface">
+                  Organization Email <span class="font-body text-body-sm text-on-surface-muted">(Optional)</span>
+                </label>
+                <div class="relative">
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">domain</span>
+                  <input id="orgEmail" name="orgEmail" type="email" placeholder="admin@institution.edu" class="w-full pl-10 pr-4 py-2.5 rounded-md bg-surface-elevated border border-outline text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none font-body text-body-md transition-colors duration-state-change">
+                </div>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-2">
+              <label for="password" class="font-label text-label-lg text-on-surface">Password</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a strong password" required class="w-full pl-10 pr-11 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none font-body text-body-md transition-colors duration-state-change">
+                <button type="button" id="toggle-password" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm p-0.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+
+              <!-- Strength Bar & Requirements -->
+              <div class="flex flex-col gap-2 pt-0.5">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="flex-1 grid grid-cols-4 gap-1.5">
+                    <div id="str-1" class="h-1.5 rounded-full bg-outline"></div>
+                    <div id="str-2" class="h-1.5 rounded-full bg-outline"></div>
+                    <div id="str-3" class="h-1.5 rounded-full bg-outline"></div>
+                    <div id="str-4" class="h-1.5 rounded-full bg-outline"></div>
+                  </div>
+                  <span id="strength-label" class="font-label text-label-md text-on-surface-muted">Password strength</span>
+                </div>
+                <div class="grid grid-cols-2 gap-x-4 gap-y-1 font-body text-body-sm text-on-surface-muted">
+                  <span id="req-len" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span> 8+ characters</span>
+                  <span id="req-upper" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span> Uppercase letter</span>
+                  <span id="req-num" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span> Number</span>
+                  <span id="req-sym" class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span> Special character</span>
+                </div>
+              </div>
+              <p id="error-password" role="alert" hidden class="font-body text-body-sm text-error"></p>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="flex flex-col gap-1.5">
+              <label for="confirmPassword" class="font-label text-label-lg text-on-surface">Confirm Password</label>
+              <div class="relative">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" placeholder="Re-enter your password" required class="w-full pl-10 pr-11 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/60 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none font-body text-body-md transition-colors duration-state-change">
+                <button type="button" id="toggle-confirm" aria-label="Show confirm password" class="absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-muted hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm p-0.5 cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+                </button>
+              </div>
+              <p id="error-confirmPassword" role="alert" hidden class="font-body text-body-sm text-error"></p>
+            </div>
+          </div>
+
+          <!-- 3. Account Agreement -->
+          <div class="flex flex-col gap-3">
+            <div class="flex flex-col gap-1">
+              <label for="termsAccepted" class="inline-flex items-start gap-3 cursor-pointer">
+                <input id="termsAccepted" name="termsAccepted" type="checkbox" required class="mt-0.5 w-4 h-4 rounded-sm bg-surface-card border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+                <span class="font-body text-body-sm text-on-surface-muted">
+                  I agree to the
+                  <a href="#terms" class="text-highlight underline hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">Terms of Service</a>
+                  and
+                  <a href="#privacy" class="text-highlight underline hover:text-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">Privacy Policy</a>.
+                </span>
+              </label>
+              <p id="error-termsAccepted" role="alert" hidden class="font-body text-body-sm text-error pl-7"></p>
+            </div>
+
+            <label for="marketingOptIn" class="inline-flex items-start gap-3 cursor-pointer">
+              <input id="marketingOptIn" name="marketingOptIn" type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm bg-surface-card border-outline text-primary focus:ring-primary focus:ring-offset-surface">
+              <span class="font-body text-body-sm text-on-surface-muted">
+                Send me product updates and learning resources.
+              </span>
+            </label>
+          </div>
+
+          <!-- 4. Primary Actions -->
+          <div class="flex flex-col gap-4 pt-1">
+            <button id="submit-btn" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight transition-colors duration-state-change shadow-lg shadow-primary/25 cursor-pointer">
+              <span id="submit-spinner" hidden class="w-4 h-4 border-2 border-on-primary/30 border-t-on-primary rounded-full animate-spin" aria-hidden="true"></span>
+              <span id="submit-label" data-design-text-token="label-lg" class="font-label text-label-lg">Create Account</span>
+            </button>
+
+            <p class="text-center font-body text-body-sm text-on-surface-muted">
+              Already have an account?
+              <a href="#login" class="font-label text-label-lg text-highlight hover:text-secondary underline ml-1">Log In</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById('signup-form');
+      var roleInputs = document.querySelectorAll('input[name="accountType"]');
+      var roleCards = document.querySelectorAll('.role-card');
+      var instFields = document.getElementById('institution-fields');
+      var instInput = document.getElementById('institutionName');
+
+      var passwordInput = document.getElementById('password');
+      var confirmInput = document.getElementById('confirmPassword');
+      var togglePwBtn = document.getElementById('toggle-password');
+      var toggleCfBtn = document.getElementById('toggle-confirm');
+
+      var submitBtn = document.getElementById('submit-btn');
+      var submitSpinner = document.getElementById('submit-spinner');
+      var submitLabel = document.getElementById('submit-label');
+      var statusBanner = document.getElementById('form-status-banner');
+      var statusIcon = document.getElementById('form-status-icon');
+      var statusTitle = document.getElementById('form-status-title');
+      var statusDesc = document.getElementById('form-status-desc');
+
+      var isSubmitting = false;
+
+      // Account type selection
+      function updateRoleCards() {
+        var selected = document.querySelector('input[name="accountType"]:checked');
+        var val = selected ? selected.value : 'student';
+
+        roleCards.forEach(function (card) {
+          var cardRole = card.getAttribute('data-role-card');
+          var checkIcon = card.querySelector('.role-check');
+          if (cardRole === val) {
+            card.classList.remove('bg-surface-card', 'border-outline');
+            card.classList.add('bg-primary/15', 'border-primary');
+            if (checkIcon) checkIcon.classList.remove('hidden');
+          } else {
+            card.classList.remove('bg-primary/15', 'border-primary');
+            card.classList.add('bg-surface-card', 'border-outline');
+            if (checkIcon) checkIcon.classList.add('hidden');
+          }
+        });
+
+        if (val === 'institution') {
+          instFields.removeAttribute('hidden');
+          instInput.setAttribute('required', 'required');
+        } else {
+          instFields.setAttribute('hidden', '');
+          instInput.removeAttribute('required');
+          clearError('institutionName');
+        }
+      }
+
+      roleInputs.forEach(function (input) {
+        input.addEventListener('change', updateRoleCards);
+      });
+
+      // Password visibility toggles
+      function setupToggle(btn, input) {
+        btn.addEventListener('click', function () {
+          var isPw = input.getAttribute('type') === 'password';
+          input.setAttribute('type', isPw ? 'text' : 'password');
+          var icon = btn.querySelector('.material-symbols-outlined');
+          if (icon) icon.textContent = isPw ? 'visibility_off' : 'visibility';
+          btn.setAttribute('aria-label', isPw ? 'Hide password' : 'Show password');
+        });
+      }
+      setupToggle(togglePwBtn, passwordInput);
+      setupToggle(toggleCfBtn, confirmInput);
+
+      // Password strength indicator
+      function evaluatePassword(pw) {
+        var checks = {
+          len: pw.length >= 8,
+          upper: /[A-Z]/.test(pw),
+          num: /[0-9]/.test(pw),
+          sym: /[^A-Za-z0-9]/.test(pw)
+        };
+        var score = (checks.len ? 1 : 0) + (checks.upper ? 1 : 0) + (checks.num ? 1 : 0) + (checks.sym ? 1 : 0);
+
+        updateReq('req-len', checks.len);
+        updateReq('req-upper', checks.upper);
+        updateReq('req-num', checks.num);
+        updateReq('req-sym', checks.sym);
+
+        var bars = [document.getElementById('str-1'), document.getElementById('str-2'), document.getElementById('str-3'), document.getElementById('str-4')];
+        var label = document.getElementById('strength-label');
+        var colors = ['bg-error', 'bg-warning', 'bg-secondary', 'bg-success'];
+        var labels = ['Weak', 'Fair', 'Good', 'Strong'];
+
+        bars.forEach(function (bar, idx) {
+          bar.className = 'h-1.5 rounded-full ' + (pw.length > 0 && idx < score ? colors[score - 1] : 'bg-outline');
+        });
+
+        if (pw.length === 0) {
+          label.textContent = 'Password strength';
+          label.className = 'font-label text-label-md text-on-surface-muted';
+        } else {
+          label.textContent = labels[Math.max(0, score - 1)];
+          label.className = 'font-label text-label-md ' + (score >= 3 ? 'text-secondary' : 'text-warning');
+        }
+        return score === 4;
+      }
+
+      function updateReq(id, met) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var icon = el.querySelector('.material-symbols-outlined');
+        if (met) {
+          el.classList.remove('text-on-surface-muted');
+          el.classList.add('text-secondary');
+          if (icon) icon.textContent = 'check_circle';
+        } else {
+          el.classList.remove('text-secondary');
+          el.classList.add('text-on-surface-muted');
+          if (icon) icon.textContent = 'radio_button_unchecked';
+        }
+      }
+
+      passwordInput.addEventListener('input', function () {
+        evaluatePassword(passwordInput.value);
+        if (confirmInput.value.length > 0) {
+          if (confirmInput.value !== passwordInput.value) {
+            showError('confirmPassword', 'Passwords do not match.');
+          } else {
+            clearError('confirmPassword');
+          }
+        }
+      });
+
+      confirmInput.addEventListener('input', function () {
+        if (confirmInput.value !== passwordInput.value) {
+          showError('confirmPassword', 'Passwords do not match.');
+        } else {
+          clearError('confirmPassword');
+        }
+      });
+
+      function showError(fieldId, msg) {
+        var err = document.getElementById('error-' + fieldId);
+        if (err) {
+          err.textContent = msg;
+          err.removeAttribute('hidden');
+        }
+      }
+
+      function clearError(fieldId) {
+        var err = document.getElementById('error-' + fieldId);
+        if (err) {
+          err.textContent = '';
+          err.setAttribute('hidden', '');
+        }
+      }
+
+      function setBanner(type, title, desc) {
+        statusBanner.removeAttribute('hidden');
+        if (type === 'error') {
+          statusBanner.className = 'rounded-md p-4 border border-error/50 bg-error/10 text-on-surface flex items-start gap-3';
+          statusIcon.textContent = 'error';
+          statusIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-error';
+        } else {
+          statusBanner.className = 'rounded-md p-4 border border-secondary/50 bg-secondary-container text-on-secondary-container flex items-start gap-3';
+          statusIcon.textContent = 'check_circle';
+          statusIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-secondary';
+        }
+        statusTitle.textContent = title;
+        statusDesc.textContent = desc;
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (isSubmitting) return;
+
+        statusBanner.setAttribute('hidden', '');
+        var valid = true;
+
+        var fullName = document.getElementById('fullName').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var pw = passwordInput.value;
+        var cpw = confirmInput.value;
+        var roleEl = document.querySelector('input[name="accountType"]:checked');
+        var role = roleEl ? roleEl.value : '';
+        var terms = document.getElementById('termsAccepted').checked;
+
+        if (!role) {
+          showError('accountType', 'Please select an account type.');
+          valid = false;
+        } else {
+          clearError('accountType');
+        }
+
+        if (fullName.length < 2) {
+          showError('fullName', 'Full name is required.');
+          valid = false;
+        } else {
+          clearError('fullName');
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError('email', 'Please enter a valid email address.');
+          valid = false;
+        } else {
+          clearError('email');
+        }
+
+        if (role === 'institution' && instInput.value.trim().length < 2) {
+          showError('institutionName', 'Institution name is required for institution accounts.');
+          valid = false;
+        } else {
+          clearError('institutionName');
+        }
+
+        if (!evaluatePassword(pw)) {
+          showError('password', 'Password must be at least 8 characters and include uppercase, number, and special character.');
+          valid = false;
+        } else {
+          clearError('password');
+        }
+
+        if (cpw !== pw || cpw.length === 0) {
+          showError('confirmPassword', 'Passwords do not match.');
+          valid = false;
+        } else {
+          clearError('confirmPassword');
+        }
+
+        if (!terms) {
+          showError('termsAccepted', 'You must agree to the Terms of Service and Privacy Policy.');
+          valid = false;
+        } else {
+          clearError('termsAccepted');
+        }
+
+        if (!valid) return;
+
+        // Loading state & real API call
+        isSubmitting = true;
+        submitBtn.setAttribute('disabled', 'disabled');
+        submitSpinner.removeAttribute('hidden');
+        submitLabel.textContent = 'Creating Account...';
+
+        fetch('/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            accountType: role,
+            fullName: fullName,
+            email: email,
+            institutionName: role === 'institution' ? instInput.value.trim() : undefined,
+            marketingOptIn: document.getElementById('marketingOptIn').checked
+          })
+        }).then(function (res) {
+          if (!res.ok) throw new Error('Registration service unavailable');
+          setBanner('success', 'Account Created', 'Redirecting to Email Verification...');
+          window.location.href = '/verify-email';
+        }).catch(function () {
+          setBanner('error', 'Unable to complete registration', 'The registration API is currently unavailable. Please try again in a moment.');
+        }).finally(function () {
+          isSubmitting = false;
+          submitBtn.removeAttribute('disabled');
+          submitSpinner.setAttribute('hidden', '');
+          submitLabel.textContent = 'Create Account';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
