@@ -1,0 +1,1179 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Management — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Administration Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Administration portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-secondary mt-0.5">Administration</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Administration main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-admin-dashboard/EdvoSkillAdminDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <span class="sidebar-text">Admin Dashboard</span>
+          </a>
+          <a href="../edvoskill-user-management/EdvoSkillUserManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">manage_accounts</span>
+            <span class="sidebar-text">User Management</span>
+          </a>
+          <a href="../edvoskill-institution-management/EdvoSkillInstitutionManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">apartment</span>
+            <span class="sidebar-text">Institution Management</span>
+          </a>
+          <a href="#program-management" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">school</span>
+            <span class="sidebar-text">Program Management</span>
+          </a>
+          <a href="#platform-analytics" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Platform Analytics</span>
+          </a>
+          <a href="#payment-management" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">payments</span>
+            <span class="sidebar-text">Payment Management</span>
+          </a>
+          <a href="#support-management" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">support_agent</span>
+            <span class="sidebar-text">Support Management</span>
+          </a>
+          <a href="#system-settings" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">tune</span>
+            <span class="sidebar-text">System Settings</span>
+          </a>
+          <a href="#audit-logs" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span class="sidebar-text">Audit Logs</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#help-docs" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">Help &amp; Documentation</span>
+          </a>
+          <a href="#admin-profile" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">person</span>
+            <span class="sidebar-text">Administrator Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <span class="w-9 h-9 rounded-full bg-primary/20 border border-primary/50 text-highlight font-label text-label-md inline-flex items-center justify-center shrink-0">MV</span>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Marcus Vance</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Platform Admin</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-admin-dashboard/EdvoSkillAdminDashboard.html" class="hover:text-on-surface">Administration Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Program Management</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Program Management</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search programs by name, ID, or institution..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Administrator profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary/20 text-highlight font-label text-label-sm inline-flex items-center justify-center">MV</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">M. Vance</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="program-management" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- Workspace State Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-label text-label-md text-on-surface-muted">Workspace View:</span>
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-surface-elevated text-highlight border border-outline">Prototype Sample Data</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Program management workspace states">
+            <button type="button" data-pm-state="default" aria-pressed="true" class="pm-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Directory</button>
+            <button type="button" data-pm-state="create" aria-pressed="false" class="pm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Create Program</button>
+            <button type="button" data-pm-state="details" aria-pressed="false" class="pm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Program Details</button>
+            <button type="button" data-pm-state="empty" aria-pressed="false" class="pm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Empty</button>
+            <button type="button" data-pm-state="loading" aria-pressed="false" class="pm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-pm-state="error" aria-pressed="false" class="pm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Error</button>
+            <button type="button" data-pm-state="denied" aria-pressed="false" class="pm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Restricted</button>
+          </div>
+        </div>
+
+        <!-- Toast Feedback Banner -->
+        <div id="pm-toast" hidden role="status" class="rounded-md bg-surface-elevated border border-secondary/40 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">check_circle</span>
+            <p id="pm-toast-text" class="font-body text-body-sm text-on-surface">Action recorded.</p>
+          </div>
+          <button type="button" id="pm-toast-close" aria-label="Dismiss message" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="pm-loading-view" hidden aria-label="Loading academic programs" class="flex flex-col gap-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+          </div>
+          <div class="h-96 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+        </section>
+
+        <!-- Error State -->
+        <section id="pm-error-view" hidden aria-label="Program directory error" class="rounded-lg bg-surface-card border border-error/40 p-8 flex flex-col items-center text-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-error/15 text-error inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_off</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Programs</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md">A network or backend error prevented retrieving academic program records. Your session remains intact.</p>
+          <button type="button" data-pm-state="default" class="pm-state-pill px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry Request</button>
+        </section>
+
+        <!-- Permission Denied State -->
+        <section id="pm-denied-view" hidden aria-label="Restricted program access" class="rounded-lg bg-surface-card border border-warning/40 p-8 flex flex-col items-center text-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-warning/15 text-warning inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Program Access Restricted</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md">Your current administrator role does not permit modifying academic program configurations across institutions. Contact a Super Administrator for access.</p>
+          <button type="button" data-pm-state="default" class="pm-state-pill px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg cursor-pointer">Return to Directory</button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: PROGRAM DIRECTORY WORKSPACE                       -->
+        <!-- ========================================================= -->
+        <div id="pm-main-view" class="flex flex-col gap-6">
+
+          <!-- Page Header -->
+          <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background">Program Management</h1>
+              <p class="font-body text-body-md text-on-surface-muted max-w-2xl">Create, organize, and manage academic programs and their associated courses across EdvoSkill institutions.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" id="pm-inst-shortcut" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">apartment</span>
+                <span>Institution Filter</span>
+              </button>
+              <button type="button" id="pm-refresh-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                <span>Refresh</span>
+              </button>
+              <button type="button" id="pm-export-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Export Programs</span>
+              </button>
+              <button type="button" data-pm-state="create" class="pm-state-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary hover:bg-primary/90 text-on-primary font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Create Program</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Six Program Overview Metric Cards -->
+          <section aria-label="Program overview metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-stretch">
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Total Programs</span>
+                <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">school</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">124</p>
+              <p class="font-body text-body-sm text-secondary tabular-nums">12 academic categories</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Active Programs</span>
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">verified</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">89</p>
+              <p class="font-body text-body-sm text-success tabular-nums">71.8% live catalog</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Draft Programs</span>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted" aria-hidden="true">edit_note</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">14</p>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Saved in authoring</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Pending Review</span>
+                <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">hourglass_top</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">9</p>
+              <p class="font-body text-body-sm text-warning tabular-nums">Awaiting approval</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Associated Institutions</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">apartment</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">32</p>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Offering active tracks</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Total Enrollments</span>
+                <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">groups</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">28,450</p>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Enrollment records</p>
+            </article>
+          </section>
+
+          <!-- Program Directory Card -->
+          <section class="rounded-lg bg-surface-card border border-outline overflow-hidden flex flex-col">
+            <!-- Status Tabs -->
+            <div class="border-b border-outline px-4 sm:px-5 pt-3 flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Program status filters">
+              <button type="button" role="tab" aria-selected="true" data-p-tab="all" class="pm-tab px-3.5 py-2.5 border-b-2 border-primary text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">All Programs <span class="text-on-surface-muted tabular-nums ml-1">(124)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-p-tab="Active" class="pm-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Active <span class="tabular-nums ml-1">(89)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-p-tab="Draft" class="pm-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Drafts <span class="tabular-nums ml-1">(14)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-p-tab="Pending Review" class="pm-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Pending Review <span class="tabular-nums ml-1">(9)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-p-tab="Archived" class="pm-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Archived <span class="tabular-nums ml-1">(12)</span></button>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="p-4 sm:p-5 border-b border-outline flex flex-col gap-3">
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="relative flex-1 min-w-[220px]">
+                  <label for="pm-search" class="sr-only">Search programs</label>
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="pm-search" type="search" placeholder="Search by program name, ID, institution, or category..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                </div>
+                <select id="pm-inst-filter" aria-label="Filter by institution" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="all">All Institutions</option>
+                  <option value="Northbridge Academy">Northbridge Academy</option>
+                  <option value="Pacific Institute of Tech">Pacific Institute of Tech</option>
+                  <option value="Apex Global Training">Apex Global Training</option>
+                  <option value="Meridian Business School">Meridian Business School</option>
+                </select>
+                <select id="pm-level-filter" aria-label="Filter by academic level" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="all">All Levels</option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Graduate">Graduate</option>
+                  <option value="Professional Certificate">Professional Certificate</option>
+                  <option value="Bootcamp">Bootcamp</option>
+                </select>
+                <button type="button" id="pm-adv-toggle" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">tune</span>
+                  <span>More Filters</span>
+                </button>
+                <button type="button" id="pm-clear-btn" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Clear Filters</button>
+              </div>
+
+              <!-- Collapsible Advanced Filters Row -->
+              <div id="pm-adv-panel" hidden class="pt-3 border-t border-outline-subtle grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <select id="pm-cat-filter" aria-label="Filter by category" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="all">All Categories</option>
+                  <option value="Computer Science &amp; AI">Computer Science &amp; AI</option>
+                  <option value="Data Engineering">Data Engineering</option>
+                  <option value="Product &amp; Leadership">Product &amp; Leadership</option>
+                  <option value="Cybersecurity">Cybersecurity</option>
+                </select>
+                <select id="pm-mode-filter" aria-label="Filter by delivery mode" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="all">All Delivery Modes</option>
+                  <option value="Hybrid Cohort">Hybrid Cohort</option>
+                  <option value="Self-Paced Online">Self-Paced Online</option>
+                  <option value="Live Virtual">Live Virtual</option>
+                </select>
+                <select id="pm-sort" aria-label="Sort programs" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value="updated">Sort: Recently Updated</option>
+                  <option value="alpha">Sort: Alphabetical</option>
+                  <option value="enrolled">Sort: Most Enrolled</option>
+                </select>
+                <button type="button" id="pm-apply-adv" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Apply Filters</button>
+              </div>
+            </div>
+
+            <!-- Bulk Selection Bar -->
+            <div id="pm-bulk-bar" hidden class="bg-primary/15 border-b border-primary/40 px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              <span id="pm-bulk-count" class="font-label text-label-lg text-on-surface tabular-nums">0 program(s) selected</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-pm-bulk="Export Selected Programs" class="pm-bulk-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">Export Selected</button>
+                <button type="button" data-pm-bulk="Publish Selected Programs" class="pm-bulk-btn px-3 py-1.5 rounded-DEFAULT bg-success/15 border border-success/40 text-success font-label text-label-md cursor-pointer">Publish</button>
+                <button type="button" data-pm-bulk="Suspend Selected Programs" class="pm-bulk-btn px-3 py-1.5 rounded-DEFAULT bg-warning/15 border border-warning/40 text-warning font-label text-label-md cursor-pointer">Suspend</button>
+                <button type="button" data-pm-bulk="Archive Selected Programs" class="pm-bulk-btn px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Archive</button>
+              </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="pm-empty-state" hidden class="p-10 flex flex-col items-center text-center gap-3">
+              <span class="w-12 h-12 rounded-full bg-surface-elevated text-on-surface-muted inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">school</span>
+              </span>
+              <h2 class="font-headline text-headline-sm text-on-surface">No Programs Match Your Criteria</h2>
+              <p class="font-body text-body-sm text-on-surface-muted max-w-md">Clear active search or filter criteria, or create a new academic program.</p>
+              <button type="button" data-pm-state="create" class="pm-state-pill px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Create Program</button>
+            </div>
+
+            <!-- Program Directory Table -->
+            <div id="pm-table-wrap" class="hidden lg:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface/40">
+                    <th scope="col" class="py-3 px-4 w-10"><input id="select-all-prog" type="checkbox" aria-label="Select all programs" class="rounded text-primary"></th>
+                    <th scope="col" class="py-3 px-4 min-w-[290px] font-label text-label-md text-on-surface-muted">Program</th>
+                    <th scope="col" class="py-3 px-4 min-w-[170px] font-label text-label-md text-on-surface-muted">Institution</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Category</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Level</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Courses</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Enrollments</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Duration</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Status</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Updated</th>
+                    <th scope="col" class="py-3 px-5 min-w-[130px] text-right font-label text-label-md text-on-surface-muted">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="pm-tbody" class="divide-y divide-outline-subtle"></tbody>
+              </table>
+            </div>
+
+            <div id="pm-mobile-cards" class="lg:hidden p-4 flex flex-col gap-3"></div>
+
+            <!-- Pagination Footer -->
+            <div class="px-4 sm:px-5 py-3 border-t border-outline flex flex-wrap items-center justify-between gap-3 bg-surface/30">
+              <div class="flex items-center gap-2">
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Showing 1–6 of 124 programs</span>
+                <select aria-label="Rows per page" class="px-2 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option>10 / page</option>
+                  <option>25 / page</option>
+                  <option>50 / page</option>
+                </select>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" disabled class="px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted font-label text-label-sm cursor-not-allowed">Previous</button>
+                <button type="button" class="px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-sm tabular-nums cursor-pointer">1</button>
+                <button type="button" class="px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface font-label text-label-sm tabular-nums cursor-pointer">2</button>
+                <button type="button" class="px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface font-label text-label-sm tabular-nums cursor-pointer">3</button>
+                <button type="button" class="px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface font-label text-label-sm cursor-pointer">Next</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Compact Program Analytics & Insights -->
+          <section aria-label="Program analytics and insights" class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+            <article class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Program Enrollment Trends</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">Monthly enrollment records across active programs (sample data)</p>
+                </div>
+                <select aria-label="Enrollment timeframe" class="px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option>Last 6 Months</option>
+                  <option>Last 12 Months</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-6 gap-3 items-end h-36 pt-2">
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">3.4k</span>
+                  <div class="w-full rounded-t-sm bg-primary/60 h-[52%]"></div>
+                  <span class="font-label text-label-sm text-on-surface-muted">Jul</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">4.1k</span>
+                  <div class="w-full rounded-t-sm bg-primary/70 h-[64%]"></div>
+                  <span class="font-label text-label-sm text-on-surface-muted">Aug</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">5.2k</span>
+                  <div class="w-full rounded-t-sm bg-primary h-[82%]"></div>
+                  <span class="font-label text-label-sm text-on-surface-muted">Sep</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">4.8k</span>
+                  <div class="w-full rounded-t-sm bg-primary/80 h-[75%]"></div>
+                  <span class="font-label text-label-sm text-on-surface-muted">Oct</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">5.6k</span>
+                  <div class="w-full rounded-t-sm bg-secondary h-[90%]"></div>
+                  <span class="font-label text-label-sm text-on-surface-muted">Nov</span>
+                </div>
+                <div class="flex flex-col items-center gap-1.5 h-full justify-end">
+                  <span class="font-label text-label-sm text-on-surface-muted tabular-nums">5.3k</span>
+                  <div class="w-full rounded-t-sm bg-secondary/80 h-[85%]"></div>
+                  <span class="font-label text-label-sm text-on-surface-muted">Dec</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Distribution by Category</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">Active programs and average completion rate (sample data)</p>
+                </div>
+                <span class="font-label text-label-sm px-2.5 py-1 rounded-full bg-secondary/15 text-secondary tabular-nums">78.4% Avg Completion</span>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm"><span class="text-on-surface">Computer Science &amp; AI</span><span class="text-on-surface-muted tabular-nums">42 programs · 81%</span></div>
+                  <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-primary rounded-full w-[72%]"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm"><span class="text-on-surface">Data Engineering</span><span class="text-on-surface-muted tabular-nums">31 programs · 79%</span></div>
+                  <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-secondary rounded-full w-[56%]"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm"><span class="text-on-surface">Product &amp; Leadership</span><span class="text-on-surface-muted tabular-nums">28 programs · 84%</span></div>
+                  <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-highlight rounded-full w-[48%]"></div></div>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <div class="flex justify-between font-body text-body-sm"><span class="text-on-surface">Cybersecurity</span><span class="text-on-surface-muted tabular-nums">23 programs · 74%</span></div>
+                  <div class="h-2 rounded-full bg-surface overflow-hidden"><div class="h-full bg-primary/70 rounded-full w-[38%]"></div></div>
+                </div>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: CREATE PROGRAM WORKFLOW                           -->
+        <!-- ========================================================= -->
+        <section id="pm-create-view" hidden aria-label="Create academic program workflow" class="flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" data-pm-state="default" class="pm-state-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>Directory</span>
+              </button>
+              <div>
+                <h1 class="font-headline text-headline-md text-on-background">Create Academic Program</h1>
+                <p class="font-body text-body-sm text-on-surface-muted">Configure metadata, institution association, curriculum structure, and enrollment rules.</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 font-label text-label-sm text-on-surface-muted">
+              <span class="px-2.5 py-1 rounded-full bg-primary/20 text-highlight border border-primary/40">6 Stages</span>
+            </div>
+          </div>
+
+          <form id="pm-create-form" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
+            <div class="lg:col-span-2 flex flex-col gap-5">
+              <!-- Section A: Basic Information -->
+              <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">Section A — Basic Information</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5 sm:col-span-2">
+                    <label for="f-prog-name" class="font-label text-label-md text-on-surface">Program Name <span class="text-error">*</span></label>
+                    <input id="f-prog-name" type="text" required placeholder="e.g., Applied AI &amp; Distributed Systems" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="f-prog-code" class="font-label text-label-md text-on-surface">Program Code / ID <span class="text-error">*</span></label>
+                    <input id="f-prog-code" type="text" required placeholder="PRG-2026-412" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="f-prog-cat" class="font-label text-label-md text-on-surface">Program Category</label>
+                    <select id="f-prog-cat" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                      <option>Computer Science &amp; AI</option>
+                      <option>Data Engineering</option>
+                      <option>Product &amp; Leadership</option>
+                      <option>Cybersecurity</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="f-prog-level" class="font-label text-label-md text-on-surface">Academic Level</label>
+                    <select id="f-prog-level" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                      <option>Graduate</option>
+                      <option>Undergraduate</option>
+                      <option>Professional Certificate</option>
+                      <option>Bootcamp</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="f-prog-audience" class="font-label text-label-md text-on-surface">Target Audience</label>
+                    <input id="f-prog-audience" type="text" placeholder="Software engineers, systems architects" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5 sm:col-span-2">
+                    <label for="f-prog-desc" class="font-label text-label-md text-on-surface">Program Description &amp; Objectives</label>
+                    <textarea id="f-prog-desc" rows="3" placeholder="Summarize curriculum scope, learning outcomes, and graduation milestones..." class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm"></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section B & C: Institution Association & Academic Config -->
+              <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">Section B &amp; C — Institution &amp; Academic Configuration</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="f-prog-inst" class="font-label text-label-md text-on-surface">Primary Institution <span class="text-error">*</span></label>
+                    <select id="f-prog-inst" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                      <option>Northbridge Academy (INS-1042)</option>
+                      <option>Pacific Institute of Tech (INS-1039)</option>
+                      <option>Meridian Business School (INS-1028)</option>
+                      <option>Apex Global Training (INS-1031)</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="f-prog-duration" class="font-label text-label-md text-on-surface">Program Duration</label>
+                    <input id="f-prog-duration" type="text" value="24 Weeks (2 Terms)" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="f-prog-mode" class="font-label text-label-md text-on-surface">Delivery Mode</label>
+                    <select id="f-prog-mode" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                      <option>Hybrid Cohort</option>
+                      <option>Self-Paced Online</option>
+                      <option>Live Virtual</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="f-prog-lang" class="font-label text-label-md text-on-surface">Language</label>
+                    <input id="f-prog-lang" type="text" value="English" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Section D: Curriculum Configuration -->
+              <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Section D — Curriculum Configuration</h2>
+                  <span class="font-label text-label-sm px-2.5 py-1 rounded-full bg-surface-elevated text-highlight tabular-nums">3 Courses Selected</span>
+                </div>
+                <div class="flex flex-col gap-2.5">
+                  <div class="rounded-md bg-surface border border-outline p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Term 1 · CRS-301: Distributed Systems Architecture</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Computer Science &amp; AI · 8 Weeks · Active</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary/20 text-highlight font-label text-label-sm">Required</span>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Term 1 · CRS-308: Production LLM Engineering</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Computer Science &amp; AI · 8 Weeks · Active</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-primary/20 text-highlight font-label text-label-sm">Required</span>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline p-3.5 flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Term 2 · CRS-319: AI Safety &amp; Evaluation</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Computer Science &amp; AI · 8 Weeks · Active</p>
+                    </div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary font-label text-label-sm">Elective</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section E & F: Enrollment & Review -->
+            <aside class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+              <div>
+                <span class="font-label text-label-sm text-highlight uppercase tracking-wider">Section E &amp; F</span>
+                <h2 class="font-headline text-headline-sm text-on-surface mt-0.5">Review &amp; Publish</h2>
+              </div>
+              <div class="flex flex-col gap-3">
+                <div class="flex flex-col gap-1.5">
+                  <label for="f-prog-cap" class="font-label text-label-md text-on-surface">Max Enrollment Capacity</label>
+                  <input id="f-prog-cap" type="number" value="250" class="px-3.5 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm tabular-nums">
+                </div>
+                <label class="flex items-center gap-2.5 font-body text-body-sm text-on-surface cursor-pointer">
+                  <input type="checkbox" checked class="rounded text-primary">
+                  <span>Require institution approval before enrollment</span>
+                </label>
+                <label class="flex items-center gap-2.5 font-body text-body-sm text-on-surface cursor-pointer">
+                  <input type="checkbox" checked class="rounded text-primary">
+                  <span>Visible in institutional program catalog</span>
+                </label>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-subtle p-3.5 flex flex-col gap-1.5 font-body text-body-sm text-on-surface-muted">
+                <p>Target status: <strong class="text-on-surface">Active / Published</strong></p>
+                <p>Curriculum readiness: <strong class="text-success">3 eligible courses linked</strong></p>
+                <p>Audit trail: <strong class="text-on-surface">Logged on confirmation</strong></p>
+              </div>
+              <div class="flex flex-col gap-2 pt-2">
+                <button type="submit" class="w-full px-4 py-2.5 rounded-md bg-primary hover:bg-primary/90 text-on-primary font-label text-label-lg cursor-pointer">Publish Program</button>
+                <button type="button" id="pm-save-draft" class="w-full px-4 py-2.5 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg cursor-pointer">Save Draft</button>
+                <button type="button" data-pm-state="default" class="pm-state-pill w-full px-4 py-2 rounded-md bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+              </div>
+            </aside>
+          </form>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: PROGRAM DETAILS WORKSPACE                         -->
+        <!-- ========================================================= -->
+        <section id="pm-details-view" hidden aria-label="Program profile and details" class="flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" data-pm-state="default" class="pm-state-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>Directory</span>
+              </button>
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h1 id="det-prog-name" class="font-headline text-headline-sm sm:text-headline-md text-on-background">Applied AI &amp; Distributed Systems</h1>
+                  <span id="det-prog-badge" class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">Active</span>
+                </div>
+                <p id="det-prog-meta" class="font-body text-body-sm text-on-surface-muted">PRG-2026-104 · Northbridge Academy · Graduate · Updated Dec 4, 2026</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-pm-state="create" class="pm-state-pill px-3.5 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">Edit Program</button>
+              <button type="button" class="pm-bulk-btn px-3.5 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer" data-pm-bulk="Preview Program Catalog Entry">Preview</button>
+              <button type="button" class="pm-bulk-btn px-3.5 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer" data-pm-bulk="Change Program Lifecycle Status">Change Status</button>
+            </div>
+          </div>
+
+          <!-- Detail Tabs -->
+          <div class="rounded-lg bg-surface-card border border-outline overflow-hidden flex flex-col">
+            <div class="border-b border-outline px-4 sm:px-5 pt-3 flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Program detail sections">
+              <button type="button" role="tab" aria-selected="true" data-det-tab="overview" class="det-tab px-3.5 py-2.5 border-b-2 border-primary text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Overview</button>
+              <button type="button" role="tab" aria-selected="false" data-det-tab="curriculum" class="det-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Curriculum Structure</button>
+              <button type="button" role="tab" aria-selected="false" data-det-tab="courses" class="det-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Associated Courses</button>
+              <button type="button" role="tab" aria-selected="false" data-det-tab="enrollments" class="det-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Enrollments</button>
+              <button type="button" role="tab" aria-selected="false" data-det-tab="instructors" class="det-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Instructors</button>
+              <button type="button" role="tab" aria-selected="false" data-det-tab="activity" class="det-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Activity History</button>
+            </div>
+
+            <!-- Tab A: Overview -->
+            <div id="det-panel-overview" class="p-5 grid grid-cols-1 lg:grid-cols-3 gap-6">
+              <div class="lg:col-span-2 flex flex-col gap-4">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface mb-1">Program Description</h2>
+                  <p class="font-body text-body-md text-on-surface-muted">Comprehensive graduate track covering distributed computing primitives, production LLM orchestration, and fault-tolerant AI deployment pipelines.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                  <div class="rounded-md bg-surface border border-outline-subtle p-4">
+                    <h3 class="font-label text-label-md text-highlight mb-1">Program Objectives</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted">Design scalable inference services, evaluate model reliability, and architect multi-region data pipelines.</p>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline-subtle p-4">
+                    <h3 class="font-label text-label-md text-highlight mb-1">Target Learners</h3>
+                    <p class="font-body text-body-sm text-on-surface-muted">Senior engineers, ML practitioners, and technical leads transitioning into AI systems architecture.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-subtle p-4 flex flex-col gap-2.5 font-body text-body-sm">
+                <h3 class="font-headline text-headline-sm text-on-surface">Configuration</h3>
+                <div class="flex justify-between"><span class="text-on-surface-muted">Category</span><span class="text-on-surface">Computer Science &amp; AI</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-muted">Academic Level</span><span class="text-on-surface">Graduate</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-muted">Duration</span><span class="text-on-surface tabular-nums">24 Weeks</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-muted">Delivery Mode</span><span class="text-on-surface">Hybrid Cohort</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-muted">Language</span><span class="text-on-surface">English</span></div>
+                <div class="flex justify-between"><span class="text-on-surface-muted">Associated Courses</span><span class="text-secondary tabular-nums">6 Courses</span></div>
+              </div>
+            </div>
+
+            <!-- Tab B: Curriculum Structure -->
+            <div id="det-panel-curriculum" hidden class="p-5 flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-sm text-on-surface">Program → Academic Terms → Courses</h2>
+                <span class="font-body text-body-sm text-on-surface-muted">2 Academic Terms · 6 Courses</span>
+              </div>
+              <div class="rounded-md bg-surface border border-outline p-4 flex flex-col gap-3">
+                <h3 class="font-label text-label-lg text-highlight">Term 1 — Foundations &amp; Distributed Core</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-t border-outline-subtle">
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface">CRS-301 · Distributed Systems Architecture</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Instructor: Dr. Elena Ross · Active · Required</p>
+                  </div>
+                  <button type="button" class="px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm cursor-pointer">View Course</button>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 py-2 border-t border-outline-subtle">
+                  <div>
+                    <p class="font-label text-label-lg text-on-surface">CRS-308 · Production LLM Engineering</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Instructor: Prof. Liam Chen · Active · Required</p>
+                  </div>
+                  <button type="button" class="px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm cursor-pointer">View Course</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab C: Associated Courses -->
+            <div id="det-panel-courses" hidden class="p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between gap-2">
+                <h2 class="font-headline text-headline-sm text-on-surface">Linked Courses</h2>
+                <button type="button" class="pm-bulk-btn px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer" data-pm-bulk="Add Existing Course to Program">+ Add Existing Course</button>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">All courses linked to this program meet institution eligibility rules.</p>
+            </div>
+
+            <!-- Tab D: Enrollments -->
+            <div id="det-panel-enrollments" hidden class="p-5 flex flex-col gap-4">
+              <h2 class="font-headline text-headline-sm text-on-surface">Program Enrollments</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="rounded-md bg-surface border border-outline-subtle p-3.5"><span class="font-label text-label-md text-on-surface-muted">Total Records</span><p class="font-headline text-headline-sm text-on-surface tabular-nums mt-1">1,420</p></div>
+                <div class="rounded-md bg-surface border border-outline-subtle p-3.5"><span class="font-label text-label-md text-on-surface-muted">Active Learners</span><p class="font-headline text-headline-sm text-secondary tabular-nums mt-1">964</p></div>
+                <div class="rounded-md bg-surface border border-outline-subtle p-3.5"><span class="font-label text-label-md text-on-surface-muted">Completed</span><p class="font-headline text-headline-sm text-success tabular-nums mt-1">456</p></div>
+              </div>
+            </div>
+
+            <!-- Tab E: Instructors -->
+            <div id="det-panel-instructors" hidden class="p-5 flex flex-col gap-3">
+              <h2 class="font-headline text-headline-sm text-on-surface">Assigned Instructors</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Dr. Elena Ross (Northbridge Academy · 2 courses) · Prof. Liam Chen (Northbridge Academy · 2 courses)</p>
+            </div>
+
+            <!-- Tab F: Activity History -->
+            <div id="det-panel-activity" hidden class="p-5 flex flex-col gap-3">
+              <h2 class="font-headline text-headline-sm text-on-surface">Audit Activity History</h2>
+              <div class="rounded-md bg-surface border border-outline-subtle p-3.5 flex flex-wrap justify-between gap-2 font-body text-body-sm">
+                <span class="text-on-surface">Program published to Northbridge Academy catalog</span>
+                <span class="text-on-surface-muted tabular-nums">Dec 4, 2026 · Marcus Vance</span>
+              </div>
+              <div class="rounded-md bg-surface border border-outline-subtle p-3.5 flex flex-wrap justify-between gap-2 font-body text-body-sm">
+                <span class="text-on-surface">Course CRS-308 linked to Term 1</span>
+                <span class="text-on-surface-muted tabular-nums">Dec 2, 2026 · Marcus Vance</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="pm-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="pm-confirm-title" class="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="pm-confirm-title" class="font-headline text-headline-sm text-on-surface">Confirm Program Action</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-1">This administrative action will be recorded in the EdvoSkill audit log. Associated courses and historical enrollment records are preserved.</p>
+        </div>
+        <button type="button" id="pm-confirm-close" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="pm-confirm-reason" class="font-label text-label-md text-on-surface">Audit Reason</label>
+        <input id="pm-confirm-reason" type="text" placeholder="Enter administrative reason for this change..." class="px-3.5 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="pm-confirm-cancel" class="px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button type="button" id="pm-confirm-apply" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Confirm Action</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const PROGRAMS = [
+        { id: 'PRG-2026-104', name: 'Applied AI & Distributed Systems', initials: 'AI', inst: 'Northbridge Academy', cat: 'Computer Science & AI', level: 'Graduate', mode: 'Hybrid Cohort', courses: 6, enrollments: '1,420', enrollNum: 1420, duration: '24 Weeks', status: 'Active', updated: 'Dec 4, 2026' },
+        { id: 'PRG-2026-109', name: 'Cloud Data Engineering Track', initials: 'CD', inst: 'Pacific Institute of Tech', cat: 'Data Engineering', level: 'Professional Certificate', mode: 'Self-Paced Online', courses: 5, enrollments: '2,180', enrollNum: 2180, duration: '16 Weeks', status: 'Active', updated: 'Dec 3, 2026' },
+        { id: 'PRG-2026-112', name: 'Enterprise Cybersecurity Ops', initials: 'EC', inst: 'Apex Global Training', cat: 'Cybersecurity', level: 'Bootcamp', mode: 'Live Virtual', courses: 4, enrollments: '890', enrollNum: 890, duration: '12 Weeks', status: 'Pending Review', updated: 'Dec 2, 2026' },
+        { id: 'PRG-2026-115', name: 'AI Product Leadership', initials: 'PL', inst: 'Meridian Business School', cat: 'Product & Leadership', level: 'Graduate', mode: 'Hybrid Cohort', courses: 5, enrollments: '0', enrollNum: 0, duration: '18 Weeks', status: 'Draft', updated: 'Dec 1, 2026' },
+        { id: 'PRG-2025-088', name: 'Full-Stack TypeScript Foundations', initials: 'FS', inst: 'Northbridge Academy', cat: 'Computer Science & AI', level: 'Undergraduate', mode: 'Self-Paced Online', courses: 8, enrollments: '4,610', enrollNum: 4610, duration: '32 Weeks', status: 'Active', updated: 'Nov 28, 2026' },
+        { id: 'PRG-2024-041', name: 'Legacy Infrastructure Security', initials: 'LI', inst: 'Apex Global Training', cat: 'Cybersecurity', level: 'Professional Certificate', mode: 'Self-Paced Online', courses: 4, enrollments: '1,105', enrollNum: 1105, duration: '14 Weeks', status: 'Archived', updated: 'Oct 19, 2026' }
+      ];
+
+      let activeTab = 'all';
+      const selectedIds = new Set();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-mobile-sidebar').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      document.getElementById('close-mobile-sidebar').addEventListener('click', closeMobileSidebar);
+      backdrop.addEventListener('click', closeMobileSidebar);
+      document.getElementById('collapse-sidebar-btn').addEventListener('click', () => {
+        sidebar.classList.toggle('w-64');
+        sidebar.classList.toggle('w-20');
+        sidebar.querySelectorAll('.sidebar-text').forEach((el) => el.classList.toggle('hidden'));
+        document.getElementById('collapse-icon').textContent = sidebar.classList.contains('w-20') ? 'chevron_right' : 'chevron_left';
+      });
+
+      function showToast(msg) {
+        document.getElementById('pm-toast-text').textContent = msg;
+        document.getElementById('pm-toast').hidden = false;
+      }
+      document.getElementById('pm-toast-close').addEventListener('click', () => {
+        document.getElementById('pm-toast').hidden = true;
+      });
+
+      function statusBadge(s) {
+        if (s === 'Active') return '<span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm whitespace-nowrap">Active</span>';
+        if (s === 'Pending Review') return '<span class="px-2.5 py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm whitespace-nowrap">Pending Review</span>';
+        if (s === 'Draft') return '<span class="px-2.5 py-0.5 rounded-full bg-surface-elevated text-highlight border border-outline font-label text-label-sm whitespace-nowrap">Draft</span>';
+        return '<span class="px-2.5 py-0.5 rounded-full bg-error/10 border border-error/25 text-error font-label text-label-sm whitespace-nowrap">' + s + '</span>';
+      }
+
+      function renderPrograms(isEmpty) {
+        const q = (document.getElementById('pm-search').value || document.getElementById('header-search').value || '').trim().toLowerCase();
+        const inst = document.getElementById('pm-inst-filter').value;
+        const level = document.getElementById('pm-level-filter').value;
+        const cat = document.getElementById('pm-cat-filter').value;
+        const mode = document.getElementById('pm-mode-filter').value;
+        const sort = document.getElementById('pm-sort').value;
+
+        let list = isEmpty ? [] : PROGRAMS.filter((p) => {
+          if (activeTab !== 'all' && p.status !== activeTab) return false;
+          if (inst !== 'all' && p.inst !== inst) return false;
+          if (level !== 'all' && p.level !== level) return false;
+          if (cat !== 'all' && p.cat !== cat) return false;
+          if (mode !== 'all' && p.mode !== mode) return false;
+          if (q && !p.name.toLowerCase().includes(q) && !p.id.toLowerCase().includes(q) && !p.inst.toLowerCase().includes(q) && !p.cat.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (sort === 'alpha') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+        if (sort === 'enrolled') list = [...list].sort((a, b) => b.enrollNum - a.enrollNum);
+
+        document.getElementById('pm-empty-state').hidden = list.length > 0;
+        const wrap = document.getElementById('pm-table-wrap');
+        if (list.length === 0) wrap.classList.add('lg:hidden');
+        else wrap.classList.remove('lg:hidden');
+
+        document.getElementById('pm-tbody').innerHTML = list.map((p) => `
+          <tr class="hover:bg-surface/60">
+            <td class="py-3.5 px-4"><input type="checkbox" data-prog-check="${p.id}" ${selectedIds.has(p.id) ? 'checked' : ''} aria-label="Select ${p.name}" class="prog-check rounded text-primary"></td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-DEFAULT bg-primary/20 border border-primary/40 text-highlight font-label text-label-sm inline-flex items-center justify-center shrink-0">${p.initials}</span>
+                <div>
+                  <button type="button" data-open-prog="${p.id}" class="font-label text-label-md text-on-surface hover:text-highlight text-left cursor-pointer">${p.name}</button>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">${p.id}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface">${p.inst}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted">${p.cat}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted">${p.level}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface tabular-nums">${p.courses}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface tabular-nums">${p.enrollments}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted tabular-nums">${p.duration}</td>
+            <td class="py-3.5 px-4">${statusBadge(p.status)}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted tabular-nums whitespace-nowrap">${p.updated}</td>
+            <td class="py-3.5 px-5 text-right"><button type="button" data-open-prog="${p.id}" class="whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm cursor-pointer">Manage</button></td>
+          </tr>
+        `).join('');
+
+        document.getElementById('pm-mobile-cards').innerHTML = list.map((p) => `
+          <article class="rounded-md bg-surface border border-outline p-4 flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div><p class="font-label text-label-lg text-on-surface">${p.name}</p><p class="font-body text-body-sm text-on-surface-muted">${p.inst} · ${p.level}</p></div>
+              ${statusBadge(p.status)}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-subtle">
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums">${p.courses} courses · ${p.enrollments} enrolled</span>
+              <button type="button" data-open-prog="${p.id}" class="whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm cursor-pointer">Manage</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function setState(state) {
+        document.querySelectorAll('.pm-state-pill[data-pm-state]').forEach((btn) => {
+          if (btn.closest('[role="group"]')) {
+            const active = btn.dataset.pmState === state;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.className = active
+              ? 'pm-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'pm-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          }
+        });
+        document.getElementById('pm-main-view').hidden = !(state === 'default' || state === 'empty');
+        document.getElementById('pm-create-view').hidden = state !== 'create';
+        document.getElementById('pm-details-view').hidden = state !== 'details';
+        document.getElementById('pm-loading-view').hidden = state !== 'loading';
+        document.getElementById('pm-error-view').hidden = state !== 'error';
+        document.getElementById('pm-denied-view').hidden = state !== 'denied';
+        if (state === 'default') renderPrograms(false);
+        if (state === 'empty') renderPrograms(true);
+      }
+
+      document.addEventListener('click', (e) => {
+        const pill = e.target.closest('.pm-state-pill[data-pm-state]');
+        if (pill) setState(pill.dataset.pmState);
+        const det = e.target.closest('[data-open-prog]');
+        if (det) {
+          const item = PROGRAMS.find((x) => x.id === det.dataset.openProg);
+          if (item) {
+            document.getElementById('det-prog-name').textContent = item.name;
+            document.getElementById('det-prog-meta').textContent = `${item.id} · ${item.inst} · ${item.level} · Updated ${item.updated}`;
+          }
+          setState('details');
+        }
+        const bulk = e.target.closest('.pm-bulk-btn');
+        if (bulk) {
+          document.getElementById('pm-confirm-title').textContent = bulk.dataset.pmBulk;
+          document.getElementById('pm-confirm-modal').hidden = false;
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.classList.contains('prog-check')) {
+          if (e.target.checked) selectedIds.add(e.target.dataset.progCheck);
+          else selectedIds.delete(e.target.dataset.progCheck);
+          document.getElementById('pm-bulk-bar').hidden = selectedIds.size === 0;
+          document.getElementById('pm-bulk-count').textContent = `${selectedIds.size} program(s) selected`;
+        }
+      });
+
+      document.querySelectorAll('.pm-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeTab = tab.dataset.pTab;
+          document.querySelectorAll('.pm-tab').forEach((t) => {
+            const sel = t === tab;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.classList.toggle('border-primary', sel);
+            t.classList.toggle('text-on-surface', sel);
+            t.classList.toggle('border-transparent', !sel);
+            t.classList.toggle('text-on-surface-muted', !sel);
+          });
+          renderPrograms(false);
+        });
+      });
+
+      document.querySelectorAll('.det-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const target = tab.dataset.detTab;
+          document.querySelectorAll('.det-tab').forEach((t) => {
+            const sel = t === tab;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.classList.toggle('border-primary', sel);
+            t.classList.toggle('text-on-surface', sel);
+            t.classList.toggle('border-transparent', !sel);
+            t.classList.toggle('text-on-surface-muted', !sel);
+          });
+          ['overview', 'curriculum', 'courses', 'enrollments', 'instructors', 'activity'].forEach((panel) => {
+            document.getElementById(`det-panel-${panel}`).hidden = panel !== target;
+          });
+        });
+      });
+
+      document.getElementById('pm-adv-toggle').addEventListener('click', () => {
+        const p = document.getElementById('pm-adv-panel');
+        p.hidden = !p.hidden;
+      });
+      document.getElementById('pm-inst-shortcut').addEventListener('click', () => {
+        document.getElementById('pm-inst-filter').focus();
+      });
+
+      ['pm-search', 'header-search'].forEach((id) => document.getElementById(id).addEventListener('input', () => renderPrograms(false)));
+      ['pm-inst-filter', 'pm-level-filter', 'pm-cat-filter', 'pm-mode-filter', 'pm-sort'].forEach((id) => document.getElementById(id).addEventListener('change', () => renderPrograms(false)));
+      document.getElementById('pm-apply-adv').addEventListener('click', () => renderPrograms(false));
+
+      document.getElementById('pm-clear-btn').addEventListener('click', () => {
+        activeTab = 'all';
+        document.getElementById('pm-search').value = '';
+        document.getElementById('pm-inst-filter').value = 'all';
+        document.getElementById('pm-level-filter').value = 'all';
+        document.getElementById('pm-cat-filter').value = 'all';
+        document.getElementById('pm-mode-filter').value = 'all';
+        renderPrograms(false);
+      });
+
+      document.getElementById('pm-refresh-btn').addEventListener('click', () => showToast('Program directory synchronized with backend records.'));
+      document.getElementById('pm-export-btn').addEventListener('click', () => showToast('Program catalog export queued for authorized download.'));
+      document.getElementById('pm-save-draft').addEventListener('click', () => {
+        setState('default');
+        showToast('Program saved as Draft.');
+      });
+
+      document.getElementById('pm-create-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        setState('default');
+        showToast('Program published and logged to the administrative audit trail.');
+      });
+
+      ['pm-confirm-close', 'pm-confirm-cancel'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => {
+          document.getElementById('pm-confirm-modal').hidden = true;
+        });
+      });
+      document.getElementById('pm-confirm-apply').addEventListener('click', () => {
+        document.getElementById('pm-confirm-modal').hidden = true;
+        showToast('Program status action confirmed and recorded in audit logs.');
+      });
+
+      renderPrograms(false);
+    })();
+  </script>
+
+
+</body></html>
