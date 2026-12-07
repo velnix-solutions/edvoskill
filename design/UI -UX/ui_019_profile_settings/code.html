@@ -1,0 +1,966 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile &amp; Settings — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Student Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Student portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-on-surface-muted mt-0.5">Learning Platform</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+          <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">My Courses</span>
+          </a>
+          <a href="../edvoskill-course-discovery/EdvoSkillCourseDiscovery.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">explore</span>
+            <span class="sidebar-text">Discover Courses</span>
+          </a>
+          <a href="../edvoskill-assignment-submission/EdvoSkillAssignmentSubmission.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+          <a href="../edvoskill-quiz-interface/EdvoSkillQuizInterface.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">fact_check</span>
+            <span class="sidebar-text">Quizzes &amp; Assessments</span>
+          </a>
+          <a href="../edvoskill-learning-progress/EdvoSkillLearningProgress.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Learning Progress</span>
+          </a>
+          <a href="../edvoskill-live-classroom/EdvoSkillLiveClassroom.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">videocam</span>
+            <span class="sidebar-text">Live Classes</span>
+          </a>
+          <a href="../edvoskill-certificates/EdvoSkillCertificates.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">workspace_premium</span>
+            <span class="sidebar-text">Certificates</span>
+          </a>
+          <a href="../edvoskill-ai-assistant/EdvoSkillAIAssistant.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-highlight hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-text">AI Learning Assistant</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="../edvoskill-notifications/EdvoSkillNotifications.html" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+            <span class="sidebar-text">Notifications</span>
+          </a>
+          <a href="#help" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+            <span class="sidebar-text">Help &amp; Support</span>
+          </a>
+          <a href="#settings-workspace" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-text">Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/50 text-on-primary-container font-label text-label-lg flex items-center justify-center shrink-0">AJ</div>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Alex Johnson</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Student</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="hover:text-on-surface">Student Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Settings</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Profile &amp; Settings</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search settings, courses, or help..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <a href="../edvoskill-ai-assistant/EdvoSkillAIAssistant.html" aria-label="AI Learning Assistant" class="inline-flex items-center gap-1.5 px-3 h-10 rounded-md bg-surface-card border border-outline text-highlight hover:bg-surface-elevated font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+            <span class="hidden sm:inline">Ask AI</span>
+          </a>
+          <a href="../edvoskill-notifications/EdvoSkillNotifications.html" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </a>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Student profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center">AJ</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted hidden sm:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="settings-workspace" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-7 max-w-[1440px] w-full mx-auto">
+
+        <div id="settings-announcer" aria-live="polite" class="sr-only"></div>
+
+        <!-- View State Preview Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-surface-muted">Settings View State:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview settings states">
+            <button type="button" data-view-state="default" aria-pressed="true" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Default</button>
+            <button type="button" data-view-state="loading" aria-pressed="false" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-view-state="error" aria-pressed="false" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Network Error</button>
+          </div>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="settings-loading-view" hidden class="flex flex-col gap-6 animate-pulse" aria-label="Loading settings">
+          <div class="h-28 rounded-lg bg-surface-card border border-outline"></div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-3 h-72 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="lg:col-span-9 h-96 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+        </section>
+
+        <!-- Network Error State -->
+        <section id="settings-error-view" hidden class="rounded-lg bg-surface-card border border-error/60 p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-error" aria-hidden="true">cloud_off</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Account Settings</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">We could not retrieve your profile and preferences from the server. Please retry.</p>
+          <button type="button" data-view-state="default" class="view-state-pill px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry</button>
+        </section>
+
+        <!-- Default Settings Content -->
+        <div id="settings-main-content" class="flex flex-col gap-7">
+
+          <!-- 4. Page Header & Compact Profile Overview -->
+          <section class="flex flex-col gap-5">
+            <div>
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background">Profile &amp; Settings</h1>
+              <p class="font-body text-body-md text-on-surface-muted mt-1">Manage your personal information, account preferences, and learning experience.</p>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-wrap items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <div class="w-14 h-14 rounded-full bg-primary-container border border-primary/50 text-on-primary-container font-headline text-headline-sm flex items-center justify-center shrink-0">AJ</div>
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 id="overview-name" class="font-headline text-headline-sm text-on-surface">Alex Johnson</h2>
+                    <span class="px-2.5 py-0.5 rounded-full bg-success/15 border border-success/40 text-success font-label text-label-sm">Active</span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-surface border border-outline text-on-surface-muted font-label text-label-sm">Student</span>
+                  </div>
+                  <p id="overview-email" class="font-body text-body-sm text-on-surface-muted truncate">alex.johnson@edvoskill.example • ID: STU-2026-0418</p>
+                </div>
+              </div>
+              <button id="edit-profile-shortcut" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                <span>Edit Profile</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Unsaved Changes Warning Banner -->
+          <div id="unsaved-banner" hidden class="rounded-lg bg-surface-card border border-warning/60 p-4 flex flex-wrap items-center justify-between gap-3" role="alert">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-warning shrink-0" aria-hidden="true">warning</span>
+              <p class="font-body text-body-sm text-on-surface">You have unsaved changes in this section. Save or discard them before switching.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="discard-unsaved-btn" type="button" class="px-3 py-1.5 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Discard</button>
+              <button id="save-unsaved-btn" type="button" class="px-3 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Save Changes</button>
+            </div>
+          </div>
+
+          <!-- Save Confirmation Banner -->
+          <div id="save-feedback-banner" hidden class="rounded-lg bg-surface-card border border-success/50 p-4 flex items-center justify-between gap-3" role="status">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-[20px] text-success shrink-0" aria-hidden="true">check_circle</span>
+              <p id="save-feedback-text" class="font-body text-body-sm text-on-surface">Changes saved successfully.</p>
+            </div>
+            <button id="close-feedback-banner" type="button" aria-label="Dismiss confirmation" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+
+          <!-- 5. Two-Column Settings Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Left Secondary Settings Navigation -->
+            <nav aria-label="Settings categories" class="lg:col-span-3 flex lg:flex-col gap-1.5 overflow-x-auto pb-2 lg:pb-0 rounded-lg bg-surface-card border border-outline p-3">
+              <button type="button" data-panel="personal" aria-current="page" class="settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">person</span>
+                <span>Personal Information</span>
+              </button>
+              <button type="button" data-panel="academic" class="settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">school</span>
+                <span>Academic Information</span>
+              </button>
+              <button type="button" data-panel="account" class="settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">tune</span>
+                <span>Account Preferences</span>
+              </button>
+              <button type="button" data-panel="learning" class="settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">psychology</span>
+                <span>Learning Preferences</span>
+              </button>
+              <button type="button" data-panel="notifications" class="settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+                <span>Notifications</span>
+              </button>
+              <button type="button" data-panel="privacy" class="settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">shield</span>
+                <span>Privacy &amp; Data</span>
+              </button>
+              <button type="button" data-panel="security" class="settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">lock</span>
+                <span>Security</span>
+              </button>
+              <button type="button" data-panel="connected" class="settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">link</span>
+                <span>Connected Accounts</span>
+              </button>
+            </nav>
+
+            <!-- Right Settings Workspace -->
+            <div class="lg:col-span-9 flex flex-col gap-6">
+
+              <!-- 6. Personal Information -->
+              <section id="panel-personal" class="settings-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-6">
+                <div class="pb-4 border-b border-outline-subtle">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Personal Information</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Update your photo and personal details. Email updates require verification.</p>
+                </div>
+
+                <!-- Profile Picture -->
+                <div class="flex flex-wrap items-center gap-4">
+                  <div class="w-16 h-16 rounded-full bg-primary-container border border-primary/50 text-on-primary-container font-headline text-headline-sm flex items-center justify-center shrink-0">AJ</div>
+                  <div class="flex flex-col gap-2">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <button type="button" class="action-toast-btn px-3.5 py-2 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer" data-msg="Profile picture upload dialog ready (JPG/PNG up to 2 MB).">Upload Picture</button>
+                      <button type="button" class="action-toast-btn px-3.5 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer" data-msg="Profile picture removed.">Remove</button>
+                    </div>
+                    <p class="font-body text-body-sm text-on-surface-muted">Supported formats: JPG or PNG, maximum size 2 MB.</p>
+                  </div>
+                </div>
+
+                <form id="personal-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="pf-name" class="font-label text-label-md text-on-surface">Full Name</label>
+                    <input id="pf-name" type="text" required value="Alex Johnson" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="pf-email" class="font-label text-label-md text-on-surface">Email Address</label>
+                    <input id="pf-email" type="email" required value="alex.johnson@edvoskill.example" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="pf-phone" class="font-label text-label-md text-on-surface">Phone Number</label>
+                    <input id="pf-phone" type="tel" value="+1 (555) 234-8910" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="pf-country" class="font-label text-label-md text-on-surface">Country</label>
+                    <input id="pf-country" type="text" value="United States" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5 sm:col-span-2">
+                    <label for="pf-city" class="font-label text-label-md text-on-surface">City</label>
+                    <input id="pf-city" type="text" value="Seattle, WA" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5 sm:col-span-2">
+                    <label for="pf-bio" class="font-label text-label-md text-on-surface">Bio / About Me</label>
+                    <textarea id="pf-bio" rows="3" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">Computer science student focused on full-stack TypeScript systems and applied machine learning.</textarea>
+                  </div>
+                  <p id="personal-form-error" hidden class="sm:col-span-2 font-label text-label-md text-error">Please enter a valid full name and email address.</p>
+                  <div class="sm:col-span-2 flex flex-wrap items-center justify-end gap-3 pt-3 border-t border-outline-subtle">
+                    <button type="reset" class="px-4 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+                    <button type="submit" class="px-5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">Save Changes</button>
+                  </div>
+                </form>
+              </section>
+
+              <!-- 7. Academic Information -->
+              <section id="panel-academic" hidden class="settings-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-6">
+                <div class="pb-4 border-b border-outline-subtle">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Academic Information</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Enrollment details managed by your institution.</p>
+                </div>
+
+                <div class="rounded-md bg-surface border border-outline-subtle p-4 flex items-start gap-3">
+                  <span class="material-symbols-outlined text-[20px] text-secondary shrink-0 mt-0.5" aria-hidden="true">info</span>
+                  <p class="font-body text-body-sm text-on-surface-muted text-pretty">These academic records are institution-managed and read-only. Contact your academic registrar if a correction is needed.</p>
+                </div>
+
+                <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="rounded-md bg-surface border border-outline-subtle p-4">
+                    <dt class="font-label text-label-sm text-on-surface-muted uppercase">Institution</dt>
+                    <dd class="font-label text-label-lg text-on-surface mt-1">Velnix Partner Institute</dd>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline-subtle p-4">
+                    <dt class="font-label text-label-sm text-on-surface-muted uppercase">Student ID</dt>
+                    <dd class="font-label text-label-lg text-on-surface mt-1 tabular-nums">STU-2026-0418</dd>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline-subtle p-4">
+                    <dt class="font-label text-label-sm text-on-surface-muted uppercase">Department</dt>
+                    <dd class="font-label text-label-lg text-on-surface mt-1">Computer Science</dd>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline-subtle p-4">
+                    <dt class="font-label text-label-sm text-on-surface-muted uppercase">Program</dt>
+                    <dd class="font-label text-label-lg text-on-surface mt-1">B.Sc. Software Engineering</dd>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline-subtle p-4">
+                    <dt class="font-label text-label-sm text-on-surface-muted uppercase">Current Academic Level</dt>
+                    <dd class="font-label text-label-lg text-on-surface mt-1">Undergraduate — Year 3</dd>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline-subtle p-4">
+                    <dt class="font-label text-label-sm text-on-surface-muted uppercase">Enrollment Date</dt>
+                    <dd class="font-label text-label-lg text-on-surface mt-1 tabular-nums">Sep 01, 2024</dd>
+                  </div>
+                </dl>
+              </section>
+
+              <!-- 8. Account Preferences -->
+              <section id="panel-account" hidden class="settings-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-6">
+                <div class="pb-4 border-b border-outline-subtle">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Account Preferences</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Configure language, regional formatting, and display theme.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="acc-lang" class="font-label text-label-md text-on-surface">Interface Language</label>
+                    <select id="acc-lang" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option>English (US)</option>
+                      <option>English (UK)</option>
+                      <option>Spanish</option>
+                      <option>French</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="acc-tz" class="font-label text-label-md text-on-surface">Time Zone</label>
+                    <select id="acc-tz" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option>America/Los_Angeles (PST)</option>
+                      <option>America/New_York (EST)</option>
+                      <option>Europe/London (GMT)</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="acc-datefmt" class="font-label text-label-md text-on-surface">Date Format</label>
+                    <select id="acc-datefmt" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option>MMM DD, YYYY (Dec 06, 2026)</option>
+                      <option>DD/MM/YYYY (06/12/2026)</option>
+                      <option>YYYY-MM-DD (2026-12-06)</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="acc-timefmt" class="font-label text-label-md text-on-surface">Time Format</label>
+                    <select id="acc-timefmt" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option>12-hour (2:30 PM)</option>
+                      <option>24-hour (14:30)</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5 sm:col-span-2">
+                    <label for="acc-theme" class="font-label text-label-md text-on-surface">Theme Preference</label>
+                    <select id="acc-theme" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option>Dark (Default EdvoSkill Experience)</option>
+                      <option>Light</option>
+                      <option>System Default</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-3 border-t border-outline-subtle">
+                  <button type="button" class="section-save-btn px-5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer" data-msg="Account preferences saved.">Save Changes</button>
+                </div>
+              </section>
+
+              <!-- 9. Learning Preferences -->
+              <section id="panel-learning" hidden class="settings-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-6">
+                <div class="pb-4 border-b border-outline-subtle">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Learning Preferences</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Personalize your study goals and content recommendations without restricting course access.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="lrn-hours" class="font-label text-label-md text-on-surface">Weekly Learning Hours</label>
+                    <input id="lrn-hours" type="number" min="1" max="60" value="8" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="lrn-courses" class="font-label text-label-md text-on-surface">Courses to Complete</label>
+                    <input id="lrn-courses" type="number" min="1" max="20" value="4" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm tabular-nums">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="lrn-freq" class="font-label text-label-md text-on-surface">Study Frequency</label>
+                    <select id="lrn-freq" class="dirty-watch px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm">
+                      <option>5 days / week</option>
+                      <option>3 days / week</option>
+                      <option>Daily</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="rounded-lg bg-surface border border-outline-subtle divide-y divide-outline-subtle">
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">Enable video captions by default</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Automatically display closed captions in the Learning Workspace</p>
+                    </div>
+                    <button type="button" role="switch" aria-checked="true" aria-label="Enable video captions by default" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer">
+                      <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+                    </button>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">Personalized learning recommendations</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Use enrolled course topics to suggest relevant practice materials</p>
+                    </div>
+                    <button type="button" role="switch" aria-checked="true" aria-label="Personalized learning recommendations" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer">
+                      <span class="w-5 h-5 rounded-full bg-on-primary"></span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-3 border-t border-outline-subtle">
+                  <button type="button" class="section-save-btn px-5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer" data-msg="Learning preferences saved.">Save Changes</button>
+                </div>
+              </section>
+
+              <!-- 10. Notification Preferences -->
+              <section id="panel-notifications" hidden class="settings-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-6">
+                <div class="pb-4 border-b border-outline-subtle">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Notification Preferences</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Consistent with your Notifications Center settings.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div class="rounded-md bg-surface border border-outline-subtle p-3.5 flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-on-surface">In-App</span>
+                    <button type="button" role="switch" aria-checked="true" aria-label="In-app notifications" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end cursor-pointer"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline-subtle p-3.5 flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-on-surface">Email</span>
+                    <button type="button" role="switch" aria-checked="true" aria-label="Email notifications" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end cursor-pointer"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline-subtle p-3.5 flex items-center justify-between gap-2">
+                    <span class="font-label text-label-md text-on-surface">Push</span>
+                    <button type="button" role="switch" aria-checked="false" aria-label="Push notifications" class="ui-switch w-11 h-6 rounded-full bg-surface-elevated border border-outline p-0.5 flex items-center justify-start cursor-pointer"><span class="w-5 h-5 rounded-full bg-on-surface-muted"></span></button>
+                  </div>
+                </div>
+
+                <div class="rounded-lg bg-surface border border-outline-subtle divide-y divide-outline-subtle">
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">Course Announcements</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Instructor updates and new course materials</p>
+                    </div>
+                    <button type="button" role="switch" aria-checked="true" aria-label="Course Announcements" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">Assignment Reminders</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Due dates and graded feedback alerts</p>
+                    </div>
+                    <button type="button" role="switch" aria-checked="true" aria-label="Assignment Reminders" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">Certificate Updates</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Issued certificates and eligibility milestones</p>
+                    </div>
+                    <button type="button" role="switch" aria-checked="true" aria-label="Certificate Updates" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap justify-end gap-3 pt-3 border-t border-outline-subtle">
+                  <button type="button" class="action-toast-btn px-4 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer" data-msg="Notification preferences reset to defaults.">Reset to Default</button>
+                  <button type="button" class="section-save-btn px-5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer" data-msg="Notification preferences saved.">Save Preferences</button>
+                </div>
+              </section>
+
+              <!-- 11. Privacy & Data -->
+              <section id="panel-privacy" hidden class="settings-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-6">
+                <div class="pb-4 border-b border-outline-subtle">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Privacy &amp; Data</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Control how your profile and learning activity are used.</p>
+                </div>
+
+                <div class="rounded-lg bg-surface border border-outline-subtle divide-y divide-outline-subtle">
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">Profile Visibility</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Allow classmates in enrolled courses to see your display name</p>
+                    </div>
+                    <button type="button" role="switch" aria-checked="true" aria-label="Profile Visibility" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-md text-on-surface">AI Personalization Preferences</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Allow AI Assistant to tailor explanations to your current module. Disabling this does not delete historical data.</p>
+                    </div>
+                    <button type="button" role="switch" aria-checked="true" aria-label="AI Personalization Preferences" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <button type="button" class="action-toast-btn inline-flex items-center gap-2 px-4 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer" data-msg="Data export request submitted. You will receive a secure link once prepared.">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                    <span>Download My Data</span>
+                  </button>
+                  <div class="flex items-center gap-4 font-label text-label-md text-on-surface-muted">
+                    <a href="#privacy-policy" class="hover:text-on-surface">Privacy Policy</a>
+                    <a href="#terms" class="hover:text-on-surface">Terms of Service</a>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 12. Security & Account Protection -->
+              <section id="panel-security" hidden class="settings-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-6">
+                <div class="pb-4 border-b border-outline-subtle">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Security &amp; Account Protection</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Manage your password, two-factor authentication, and active sessions.</p>
+                </div>
+
+                <!-- Change Password -->
+                <form id="password-form" class="grid grid-cols-1 sm:grid-cols-2 gap-4" novalidate>
+                  <div class="flex flex-col gap-1.5 sm:col-span-2">
+                    <label for="sec-current-pw" class="font-label text-label-md text-on-surface">Current Password</label>
+                    <input id="sec-current-pw" type="password" placeholder="Enter current password" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="sec-new-pw" class="font-label text-label-md text-on-surface">New Password</label>
+                    <input id="sec-new-pw" type="password" placeholder="At least 8 characters" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="sec-confirm-pw" class="font-label text-label-md text-on-surface">Confirm New Password</label>
+                    <input id="sec-confirm-pw" type="password" placeholder="Re-enter new password" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                  </div>
+                  <div class="sm:col-span-2 flex justify-end">
+                    <button type="submit" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">Update Password</button>
+                  </div>
+                </form>
+
+                <!-- 2FA & Active Sessions -->
+                <div class="rounded-lg bg-surface border border-outline-subtle p-4 flex items-center justify-between gap-4">
+                  <div>
+                    <p class="font-label text-label-md text-on-surface">Two-Factor Authentication (2FA)</p>
+                    <p class="font-body text-body-sm text-on-surface-muted">Require a verification code from your authenticator app at sign-in</p>
+                  </div>
+                  <button type="button" role="switch" aria-checked="true" aria-label="Two-Factor Authentication" class="ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer"><span class="w-5 h-5 rounded-full bg-on-primary"></span></button>
+                </div>
+
+                <div class="flex flex-col gap-3">
+                  <div class="flex items-center justify-between gap-2">
+                    <h3 class="font-label text-label-lg text-on-surface">Active Sessions</h3>
+                    <button type="button" class="action-toast-btn font-label text-label-md text-error hover:underline cursor-pointer" data-msg="Signed out of other active sessions.">Sign Out of Other Sessions</button>
+                  </div>
+                  <div class="rounded-lg bg-surface border border-outline-subtle divide-y divide-outline-subtle">
+                    <div class="p-4 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">laptop_mac</span>
+                        <div>
+                          <p class="font-label text-label-md text-on-surface">MacBook Pro • Chrome</p>
+                          <p class="font-body text-body-sm text-on-surface-muted">Seattle, US • Current Session</p>
+                        </div>
+                      </div>
+                      <span class="px-2.5 py-0.5 rounded-full bg-success/15 border border-success/40 text-success font-label text-label-sm">Current</span>
+                    </div>
+                    <div class="p-4 flex items-center justify-between gap-3">
+                      <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-[20px] text-on-surface-muted" aria-hidden="true">smartphone</span>
+                        <div>
+                          <p class="font-label text-label-md text-on-surface">iPhone • Safari</p>
+                          <p class="font-body text-body-sm text-on-surface-muted">Seattle, US • Active 2 hrs ago</p>
+                        </div>
+                      </div>
+                      <button type="button" class="action-toast-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-error font-label text-label-md cursor-pointer" data-msg="Mobile session revoked.">Revoke</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 13. Connected Accounts -->
+              <section id="panel-connected" hidden class="settings-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-5">
+                <div class="pb-4 border-b border-outline-subtle">
+                  <h2 class="font-headline text-headline-sm text-on-surface">Connected Accounts</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted mt-0.5">External sign-in providers supported by your institution.</p>
+                </div>
+
+                <div class="rounded-lg bg-surface border border-outline-subtle divide-y divide-outline-subtle">
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Google</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Not connected</p>
+                    </div>
+                    <button type="button" class="action-toast-btn px-4 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer" data-msg="Google sign-in connection requires OAuth confirmation.">Connect</button>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Microsoft</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Not connected</p>
+                    </div>
+                    <button type="button" class="action-toast-btn px-4 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer" data-msg="Microsoft sign-in connection requires OAuth confirmation.">Connect</button>
+                  </div>
+                  <div class="p-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p class="font-label text-label-lg text-on-surface">Institution Single Sign-On</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Velnix Partner Institute • Connected</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-success/15 border border-success/40 text-success font-label text-label-md">Connected</span>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openMobileBtn = document.getElementById('open-mobile-sidebar');
+      const closeMobileBtn = document.getElementById('close-mobile-sidebar');
+      const collapseBtn = document.getElementById('collapse-sidebar-btn');
+      const collapseIcon = document.getElementById('collapse-icon');
+      const announcer = document.getElementById('settings-announcer');
+
+      function announce(msg) {
+        if (announcer) announcer.textContent = msg;
+      }
+
+      if (openMobileBtn) {
+        openMobileBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeMobileSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !isCollapsed);
+          document.querySelectorAll('.sidebar-text').forEach((el) => {
+            el.classList.toggle('hidden', isCollapsed);
+          });
+          collapseIcon.textContent = isCollapsed ? 'chevron_right' : 'chevron_left';
+        });
+      }
+
+      let isDirty = false;
+      let pendingPanel = null;
+      const unsavedBanner = document.getElementById('unsaved-banner');
+      const feedbackBanner = document.getElementById('save-feedback-banner');
+      const feedbackText = document.getElementById('save-feedback-text');
+
+      function showFeedback(msg) {
+        feedbackText.textContent = msg;
+        feedbackBanner.hidden = false;
+        announce(msg);
+      }
+
+      document.getElementById('close-feedback-banner').addEventListener('click', () => {
+        feedbackBanner.hidden = true;
+      });
+
+      document.querySelectorAll('.dirty-watch').forEach((input) => {
+        input.addEventListener('input', () => { isDirty = true; });
+        input.addEventListener('change', () => { isDirty = true; });
+      });
+
+      function switchPanel(panelKey) {
+        document.querySelectorAll('.settings-panel').forEach((p) => {
+          p.hidden = p.id !== 'panel-' + panelKey;
+        });
+        document.querySelectorAll('.settings-nav-btn').forEach((b) => {
+          const active = b.dataset.panel === panelKey;
+          if (active) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+          b.className = active
+            ? 'settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-md text-left cursor-pointer'
+            : 'settings-nav-btn shrink-0 flex items-center gap-2.5 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer';
+        });
+      }
+
+      document.querySelectorAll('.settings-nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isDirty) {
+            pendingPanel = btn.dataset.panel;
+            unsavedBanner.hidden = false;
+            return;
+          }
+          switchPanel(btn.dataset.panel);
+        });
+      });
+
+      document.getElementById('edit-profile-shortcut').addEventListener('click', () => {
+        switchPanel('personal');
+        document.getElementById('pf-name').focus();
+      });
+
+      document.getElementById('discard-unsaved-btn').addEventListener('click', () => {
+        isDirty = false;
+        unsavedBanner.hidden = true;
+        if (pendingPanel) {
+          switchPanel(pendingPanel);
+          pendingPanel = null;
+        }
+      });
+
+      document.getElementById('save-unsaved-btn').addEventListener('click', () => {
+        isDirty = false;
+        unsavedBanner.hidden = true;
+        showFeedback('Changes saved.');
+        if (pendingPanel) {
+          switchPanel(pendingPanel);
+          pendingPanel = null;
+        }
+      });
+
+      document.getElementById('personal-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('pf-name').value.trim();
+        const email = document.getElementById('pf-email').value.trim();
+        const errEl = document.getElementById('personal-form-error');
+        if (!name || !email.includes('@')) {
+          errEl.hidden = false;
+          return;
+        }
+        errEl.hidden = true;
+        isDirty = false;
+        unsavedBanner.hidden = true;
+        document.getElementById('overview-name').textContent = name;
+        showFeedback('Personal information saved.');
+      });
+
+      document.getElementById('password-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const np = document.getElementById('sec-new-pw').value;
+        const cp = document.getElementById('sec-confirm-pw').value;
+        if (np.length < 8 || np !== cp) {
+          showFeedback('Please ensure your new password is at least 8 characters and matches confirmation.');
+          return;
+        }
+        showFeedback('Password updated.');
+      });
+
+      document.querySelectorAll('.section-save-btn, .action-toast-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          isDirty = false;
+          unsavedBanner.hidden = true;
+          showFeedback(btn.dataset.msg || 'Settings updated.');
+        });
+      });
+
+      document.querySelectorAll('.ui-switch').forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const next = sw.getAttribute('aria-checked') !== 'true';
+          sw.setAttribute('aria-checked', String(next));
+          sw.className = next
+            ? 'ui-switch w-11 h-6 rounded-full bg-primary p-0.5 flex items-center justify-end shrink-0 cursor-pointer'
+            : 'ui-switch w-11 h-6 rounded-full bg-surface-elevated border border-outline p-0.5 flex items-center justify-start shrink-0 cursor-pointer';
+          const dot = sw.querySelector('span');
+          dot.className = next ? 'w-5 h-5 rounded-full bg-on-primary' : 'w-5 h-5 rounded-full bg-on-surface-muted';
+        });
+      });
+
+      // State Switcher
+      const loadingView = document.getElementById('settings-loading-view');
+      const errorView = document.getElementById('settings-error-view');
+      const mainContent = document.getElementById('settings-main-content');
+
+      document.querySelectorAll('.view-state-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const state = pill.dataset.viewState;
+          document.querySelectorAll('.view-state-pill').forEach((p) => {
+            const active = p.dataset.viewState === state;
+            p.setAttribute('aria-pressed', String(active));
+            p.className = active
+              ? 'view-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+          loadingView.hidden = state !== 'loading';
+          errorView.hidden = state !== 'error';
+          mainContent.hidden = state !== 'default';
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
