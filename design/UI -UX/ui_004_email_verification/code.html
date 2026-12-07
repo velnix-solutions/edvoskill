@@ -1,0 +1,548 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Your Email — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ambient-violet {
+      background: radial-gradient(circle at 50% 30%, rgba(112, 71, 255, 0.22) 0%, rgba(8, 13, 27, 0) 65%);
+    }
+    .ambient-cyan {
+      background: radial-gradient(circle at 75% 75%, rgba(25, 198, 210, 0.14) 0%, rgba(8, 13, 27, 0) 60%);
+    }
+    .grid-blueprint {
+      background-image:
+        linear-gradient(to right, rgba(41, 54, 83, 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41, 54, 83, 0.22) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] relative flex flex-col items-center justify-center p-4 sm:p-8 overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Background Ambient Lighting & Grid -->
+    <div class="pointer-events-none absolute inset-0 grid-blueprint opacity-60" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-2xl h-96 ambient-violet" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute bottom-0 right-0 w-96 h-96 ambient-cyan" aria-hidden="true"></div>
+
+    <!-- Main Verification Container -->
+    <main class="relative z-10 w-full max-w-lg rounded-xl bg-surface border border-outline shadow-2xl p-6 sm:p-10 flex flex-col gap-7">
+
+      <!-- Top Brand & VerificationProgress -->
+      <header class="flex flex-col items-center gap-6">
+        <a href="../edvoskill-landing/EdvoSkillLanding.html" class="inline-flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+            <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+            <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+            <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+            <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+          </svg>
+          <span class="font-headline text-headline-sm text-on-surface">EdvoSkill</span>
+        </a>
+
+        <!-- Progress Indicator: Account Created -> Email Verification -> Access Platform -->
+        <nav aria-label="Account setup progress" class="w-full">
+          <ol class="grid grid-cols-3 gap-2 items-center">
+            <li class="flex flex-col items-center gap-1.5 text-center">
+              <span class="w-7 h-7 rounded-full bg-secondary-container border border-secondary/50 text-secondary flex items-center justify-center">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check</span>
+              </span>
+              <span class="font-label text-label-md text-on-surface-muted">Account Created</span>
+            </li>
+            <li id="step-verify-item" class="flex flex-col items-center gap-1.5 text-center">
+              <span id="step-verify-dot" class="w-7 h-7 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center ring-4 ring-primary/20 tabular-nums">2</span>
+              <span id="step-verify-label" class="font-label text-label-md text-on-surface">Email Verification</span>
+            </li>
+            <li id="step-access-item" class="flex flex-col items-center gap-1.5 text-center">
+              <span id="step-access-dot" class="w-7 h-7 rounded-full bg-surface-card border border-outline text-on-surface-muted font-label text-label-md flex items-center justify-center tabular-nums">3</span>
+              <span id="step-access-label" class="font-label text-label-md text-on-surface-muted">Access Platform</span>
+            </li>
+          </ol>
+        </nav>
+      </header>
+
+      <!-- Active Verification View (States 01–05 & 07) -->
+      <section id="verification-view" class="flex flex-col items-center text-center gap-6">
+        <!-- Custom Email Verification Illustration -->
+        <div class="relative flex items-center justify-center py-2">
+          <svg class="w-28 h-24" viewBox="0 0 120 96" fill="none" aria-hidden="true">
+            <!-- Ambient Halo -->
+            <circle cx="60" cy="48" r="40" fill="#7047FF" fill-opacity="0.14"></circle>
+            <!-- Floating Geometric Particles -->
+            <circle cx="20" cy="24" r="3" fill="#19C6D2"></circle>
+            <circle cx="102" cy="28" r="2.5" fill="#A78BFA"></circle>
+            <rect x="94" y="68" width="6" height="6" rx="1.5" transform="rotate(20 94 68)" fill="#19C6D2" fill-opacity="0.8"></rect>
+            <rect x="16" y="64" width="5" height="5" rx="1.5" transform="rotate(-15 16 64)" fill="#7047FF"></rect>
+            <!-- Envelope Base -->
+            <rect x="24" y="30" width="72" height="48" rx="10" fill="#151D35" stroke="#293653" stroke-width="2"></rect>
+            <!-- Envelope Flap Lines -->
+            <path d="M26 34L60 56L94 34" stroke="#7047FF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M26 74L48 54" stroke="#293653" stroke-width="1.8" stroke-linecap="round"></path>
+            <path d="M94 74L72 54" stroke="#293653" stroke-width="1.8" stroke-linecap="round"></path>
+            <!-- Verification Seal Badge -->
+            <circle cx="88" cy="30" r="14" fill="#080D1B" stroke="#19C6D2" stroke-width="2"></circle>
+            <path d="M82.5 30L86.2 33.7L93.5 26.3" stroke="#19C6D2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </div>
+
+        <!-- Headline & Description -->
+        <div class="flex flex-col gap-2.5">
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Verify Your Email Address</h1>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            You&#39;re almost there! We&#39;ve sent a verification code to your registered email address. Enter the code below to verify your account.
+          </p>
+        </div>
+
+        <!-- Highlighted Masked Email Panel -->
+        <div class="w-full flex flex-col items-center gap-2">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-md bg-surface-card border border-outline">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">mail</span>
+            <span id="masked-email" class="font-label text-label-lg text-on-surface tabular-nums">m*****@university.edu</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted">
+            Please check your inbox, including your spam or junk folder.
+          </p>
+        </div>
+
+        <!-- VerificationStatus Alert (Hidden in State 01) -->
+        <div id="verification-status" role="alert" hidden class="w-full rounded-md p-3.5 border text-left flex items-start gap-3">
+          <span id="status-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+          <div class="flex-1 flex flex-col gap-1">
+            <p id="status-message" class="font-body text-body-sm"></p>
+            <button id="retry-btn" type="button" hidden class="self-start font-label text-label-md text-secondary underline hover:text-on-surface cursor-pointer">
+              Retry Verification
+            </button>
+          </div>
+        </div>
+
+        <!-- Six-Digit OTP Form -->
+        <form id="otp-form" novalidate class="w-full flex flex-col gap-6">
+          <div class="flex flex-col gap-2">
+            <label for="otp-0" class="sr-only">Six-digit verification code</label>
+            <div id="otp-group" class="grid grid-cols-6 gap-2 sm:gap-3 justify-items-center" role="group" aria-label="6-digit verification code">
+              <input id="otp-0" type="text" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1 of 6" class="otp-input w-full h-12 sm:h-14 rounded-md bg-surface-card border-2 border-outline text-center font-headline text-headline-md text-on-surface tabular-nums focus:border-primary focus:bg-surface-elevated focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors duration-state-change">
+              <input id="otp-1" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2 of 6" class="otp-input w-full h-12 sm:h-14 rounded-md bg-surface-card border-2 border-outline text-center font-headline text-headline-md text-on-surface tabular-nums focus:border-primary focus:bg-surface-elevated focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors duration-state-change">
+              <input id="otp-2" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3 of 6" class="otp-input w-full h-12 sm:h-14 rounded-md bg-surface-card border-2 border-outline text-center font-headline text-headline-md text-on-surface tabular-nums focus:border-primary focus:bg-surface-elevated focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors duration-state-change">
+              <input id="otp-3" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4 of 6" class="otp-input w-full h-12 sm:h-14 rounded-md bg-surface-card border-2 border-outline text-center font-headline text-headline-md text-on-surface tabular-nums focus:border-primary focus:bg-surface-elevated focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors duration-state-change">
+              <input id="otp-4" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5 of 6" class="otp-input w-full h-12 sm:h-14 rounded-md bg-surface-card border-2 border-outline text-center font-headline text-headline-md text-on-surface tabular-nums focus:border-primary focus:bg-surface-elevated focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors duration-state-change">
+              <input id="otp-5" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6 of 6" class="otp-input w-full h-12 sm:h-14 rounded-md bg-surface-card border-2 border-outline text-center font-headline text-headline-md text-on-surface tabular-nums focus:border-primary focus:bg-surface-elevated focus:ring-2 focus:ring-primary/30 focus:outline-none transition-colors duration-state-change">
+            </div>
+          </div>
+
+          <!-- Primary Verify Button -->
+          <button id="verify-btn" type="submit" disabled data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight disabled:bg-surface-elevated disabled:text-on-surface-muted disabled:border disabled:border-outline disabled:shadow-none disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight transition-colors duration-state-change shadow-lg shadow-primary/25 cursor-pointer">
+            <span id="verify-spinner" hidden class="w-4 h-4 border-2 border-on-primary/30 border-t-on-primary rounded-full animate-spin" aria-hidden="true"></span>
+            <span id="verify-label" data-design-text-token="label-lg" class="font-label text-label-lg">Verify Email</span>
+          </button>
+        </form>
+
+        <!-- Secondary Actions: Resend Code & Change Email -->
+        <div class="w-full pt-2 border-t border-outline-subtle flex flex-col sm:flex-row items-center justify-between gap-3">
+          <button id="resend-btn" type="button" disabled class="inline-flex items-center gap-2 font-label text-label-lg text-secondary disabled:text-on-surface-muted disabled:cursor-not-allowed hover:text-highlight transition-colors duration-state-change cursor-pointer">
+            <span id="resend-spinner" hidden class="w-3.5 h-3.5 border-2 border-secondary/30 border-t-secondary rounded-full animate-spin" aria-hidden="true"></span>
+            <span id="resend-label" class="tabular-nums">Resend Code (45s)</span>
+          </button>
+
+          <a href="../edvoskill-signup/EdvoSkillSignUp.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">Change Email Address</a>
+        </div>
+      </section>
+
+      <!-- State 06: Successful Verification View -->
+      <section id="success-view" hidden class="flex flex-col items-center text-center gap-6 py-4">
+        <div class="w-20 h-20 rounded-full bg-secondary-container border-2 border-secondary flex items-center justify-center text-secondary shadow-lg shadow-secondary/20">
+          <span class="material-symbols-outlined text-[40px]" aria-hidden="true">verified</span>
+        </div>
+
+        <div class="flex flex-col gap-2.5">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface">Email Verified Successfully!</h2>
+          <p class="font-body text-body-md text-on-surface-muted text-pretty">
+            Your email address has been verified. You&#39;re ready to continue setting up your EdvoSkill account.
+          </p>
+        </div>
+
+        <a href="../edvoskill-landing/EdvoSkillLanding.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-highlight transition-colors duration-state-change shadow-lg shadow-primary/30 cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue to EdvoSkill</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+    </main>
+
+    <!-- Interactive State Preview Bar (Allows inspecting all 7 required states on canvas) -->
+    <aside aria-label="Verification state preview controls" class="relative z-10 mt-6 w-full max-w-2xl rounded-lg bg-surface-card/80 border border-outline p-3 flex flex-wrap items-center justify-center gap-2">
+      <span class="font-label text-label-md text-on-surface-muted mr-1">Preview States:</span>
+      <button type="button" data-preview-state="waiting" class="state-pill px-2.5 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md cursor-pointer">01 Waiting</button>
+      <button type="button" data-preview-state="invalid" class="state-pill px-2.5 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">02 Invalid</button>
+      <button type="button" data-preview-state="expired" class="state-pill px-2.5 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">03 Expired</button>
+      <button type="button" data-preview-state="resending" class="state-pill px-2.5 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">04 Resending</button>
+      <button type="button" data-preview-state="verifying" class="state-pill px-2.5 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">05 Verifying</button>
+      <button type="button" data-preview-state="success" class="state-pill px-2.5 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">06 Success</button>
+      <button type="button" data-preview-state="network" class="state-pill px-2.5 py-1 rounded-sm bg-surface-elevated text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">07 Network Error</button>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      var otpInputs = Array.prototype.slice.call(document.querySelectorAll('.otp-input'));
+      var otpForm = document.getElementById('otp-form');
+      var verifyBtn = document.getElementById('verify-btn');
+      var verifySpinner = document.getElementById('verify-spinner');
+      var verifyLabel = document.getElementById('verify-label');
+
+      var resendBtn = document.getElementById('resend-btn');
+      var resendSpinner = document.getElementById('resend-spinner');
+      var resendLabel = document.getElementById('resend-label');
+
+      var statusBox = document.getElementById('verification-status');
+      var statusIcon = document.getElementById('status-icon');
+      var statusMsg = document.getElementById('status-message');
+      var retryBtn = document.getElementById('retry-btn');
+
+      var verificationView = document.getElementById('verification-view');
+      var successView = document.getElementById('success-view');
+
+      var cooldownSeconds = 45;
+      var cooldownTimer = null;
+      var isSubmitting = false;
+
+      function getCode() {
+        return otpInputs.map(function (i) { return i.value; }).join('');
+      }
+
+      function syncVerifyButton() {
+        var complete = getCode().length === 6;
+        if (complete && !isSubmitting) {
+          verifyBtn.removeAttribute('disabled');
+        } else {
+          verifyBtn.setAttribute('disabled', 'disabled');
+        }
+      }
+
+      function setOtpErrorBorder(hasError) {
+        otpInputs.forEach(function (input) {
+          if (hasError) {
+            input.classList.remove('border-outline');
+            input.classList.add('border-error');
+          } else {
+            input.classList.remove('border-error');
+            input.classList.add('border-outline');
+          }
+        });
+      }
+
+      function showStatus(kind, message, showRetry) {
+        statusBox.removeAttribute('hidden');
+        if (kind === 'error') {
+          statusBox.className = 'w-full rounded-md p-3.5 border border-error/50 bg-error/10 text-on-surface text-left flex items-start gap-3';
+          statusIcon.textContent = 'error';
+          statusIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-error';
+        } else {
+          statusBox.className = 'w-full rounded-md p-3.5 border border-warning/50 bg-warning/10 text-on-surface text-left flex items-start gap-3';
+          statusIcon.textContent = 'schedule';
+          statusIcon.className = 'material-symbols-outlined text-[20px] shrink-0 mt-0.5 text-warning';
+        }
+        statusMsg.textContent = message;
+        if (showRetry) {
+          retryBtn.removeAttribute('hidden');
+        } else {
+          retryBtn.setAttribute('hidden', '');
+        }
+      }
+
+      function clearStatus() {
+        statusBox.setAttribute('hidden', '');
+        retryBtn.setAttribute('hidden', '');
+        setOtpErrorBorder(false);
+      }
+
+      function startCooldown(seconds) {
+        clearInterval(cooldownTimer);
+        cooldownSeconds = seconds;
+        resendBtn.setAttribute('disabled', 'disabled');
+        resendSpinner.setAttribute('hidden', '');
+        resendLabel.textContent = 'Resend Code (' + cooldownSeconds + 's)';
+        cooldownTimer = setInterval(function () {
+          cooldownSeconds -= 1;
+          if (cooldownSeconds <= 0) {
+            clearInterval(cooldownTimer);
+            resendBtn.removeAttribute('disabled');
+            resendLabel.textContent = 'Resend Code';
+          } else {
+            resendLabel.textContent = 'Resend Code (' + cooldownSeconds + 's)';
+          }
+        }, 1000);
+      }
+
+      // OTP Input Behavior
+      otpInputs.forEach(function (input, idx) {
+        input.addEventListener('input', function (e) {
+          clearStatus();
+          var val = e.target.value.replace(/\D/g, '');
+          e.target.value = val ? val[0] : '';
+          if (val && idx < otpInputs.length - 1) {
+            otpInputs[idx + 1].focus();
+          }
+          syncVerifyButton();
+        });
+
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Backspace' && !e.target.value && idx > 0) {
+            otpInputs[idx - 1].focus();
+          } else if (e.key === 'ArrowLeft' && idx > 0) {
+            e.preventDefault();
+            otpInputs[idx - 1].focus();
+          } else if (e.key === 'ArrowRight' && idx < otpInputs.length - 1) {
+            e.preventDefault();
+            otpInputs[idx + 1].focus();
+          }
+        });
+
+        input.addEventListener('paste', function (e) {
+          e.preventDefault();
+          clearStatus();
+          var pasted = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g, '').slice(0, 6);
+          if (!pasted) return;
+          for (var i = 0; i < otpInputs.length; i++) {
+            otpInputs[i].value = pasted[i] || '';
+          }
+          var focusIdx = Math.min(pasted.length, otpInputs.length - 1);
+          otpInputs[focusIdx].focus();
+          syncVerifyButton();
+        });
+      });
+
+      function submitVerification() {
+        var code = getCode();
+        if (code.length !== 6 || isSubmitting) return;
+
+        isSubmitting = true;
+        clearStatus();
+        verifyBtn.setAttribute('disabled', 'disabled');
+        verifySpinner.removeAttribute('hidden');
+        verifyLabel.textContent = 'Verifying...';
+
+        fetch('/api/auth/verify-email', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code: code })
+        }).then(function (res) {
+          if (res.status === 400) {
+            setOtpErrorBorder(true);
+            showStatus('error', 'The verification code is incorrect. Please check it and try again.', false);
+            return;
+          }
+          if (res.status === 410) {
+            showStatus('warning', 'This verification code has expired. Request a new code to continue.', false);
+            return;
+          }
+          if (!res.ok) throw new Error('Network error');
+          applyState('success');
+        }).catch(function () {
+          showStatus('error', "We couldn't verify your email right now. Check your connection and try again.", true);
+        }).finally(function () {
+          isSubmitting = false;
+          verifySpinner.setAttribute('hidden', '');
+          verifyLabel.textContent = 'Verify Email';
+          syncVerifyButton();
+        });
+      }
+
+      otpForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        submitVerification();
+      });
+
+      retryBtn.addEventListener('click', submitVerification);
+
+      resendBtn.addEventListener('click', function () {
+        if (resendBtn.hasAttribute('disabled')) return;
+        resendBtn.setAttribute('disabled', 'disabled');
+        resendSpinner.removeAttribute('hidden');
+        resendLabel.textContent = 'Sending...';
+
+        fetch('/api/auth/resend-verification', { method: 'POST' })
+          .then(function (res) {
+            if (!res.ok) throw new Error('Resend unavailable');
+            startCooldown(60);
+          })
+          .catch(function () {
+            resendSpinner.setAttribute('hidden', '');
+            resendLabel.textContent = 'Resend Code';
+            resendBtn.removeAttribute('disabled');
+            showStatus('error', "We couldn't resend the code right now. Check your connection and try again.", false);
+          });
+      });
+
+      // State Preview Helper (01 - 07)
+      function applyState(state) {
+        verificationView.removeAttribute('hidden');
+        successView.setAttribute('hidden', '');
+        clearStatus();
+        verifySpinner.setAttribute('hidden', '');
+        verifyLabel.textContent = 'Verify Email';
+        resendSpinner.setAttribute('hidden', '');
+
+        if (state === 'waiting') {
+          otpInputs.forEach(function (i) { i.value = ''; });
+          startCooldown(45);
+          syncVerifyButton();
+        } else if (state === 'invalid') {
+          '482910'.split('').forEach(function (d, i) { otpInputs[i].value = d; });
+          setOtpErrorBorder(true);
+          showStatus('error', 'The verification code is incorrect. Please check it and try again.', false);
+          syncVerifyButton();
+        } else if (state === 'expired') {
+          '482910'.split('').forEach(function (d, i) { otpInputs[i].value = d; });
+          clearInterval(cooldownTimer);
+          resendBtn.removeAttribute('disabled');
+          resendLabel.textContent = 'Resend Code';
+          showStatus('warning', 'This verification code has expired. Request a new code to continue.', false);
+          syncVerifyButton();
+        } else if (state === 'resending') {
+          clearInterval(cooldownTimer);
+          resendBtn.setAttribute('disabled', 'disabled');
+          resendSpinner.removeAttribute('hidden');
+          resendLabel.textContent = 'Sending new code...';
+        } else if (state === 'verifying') {
+          '704192'.split('').forEach(function (d, i) { otpInputs[i].value = d; });
+          verifyBtn.setAttribute('disabled', 'disabled');
+          verifySpinner.removeAttribute('hidden');
+          verifyLabel.textContent = 'Verifying...';
+        } else if (state === 'success') {
+          verificationView.setAttribute('hidden', '');
+          successView.removeAttribute('hidden');
+        } else if (state === 'network') {
+          '704192'.split('').forEach(function (d, i) { otpInputs[i].value = d; });
+          showStatus('error', "We couldn't verify your email right now. Check your connection and try again.", true);
+          syncVerifyButton();
+        }
+      }
+
+      document.querySelectorAll('.state-pill').forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          document.querySelectorAll('.state-pill').forEach(function (p) {
+            p.classList.remove('bg-primary', 'text-on-primary');
+            p.classList.add('bg-surface-elevated', 'text-on-surface-muted');
+          });
+          pill.classList.add('bg-primary', 'text-on-primary');
+          pill.classList.remove('bg-surface-elevated', 'text-on-surface-muted');
+          applyState(pill.getAttribute('data-preview-state'));
+        });
+      });
+
+      startCooldown(45);
+    })();
+  </script>
+
+
+</body></html>
