@@ -1,0 +1,1208 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Certificates — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Student Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Student portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-on-surface-muted mt-0.5">Learning Platform</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+          <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">My Courses</span>
+          </a>
+          <a href="../edvoskill-course-discovery/EdvoSkillCourseDiscovery.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">explore</span>
+            <span class="sidebar-text">Discover Courses</span>
+          </a>
+          <a href="../edvoskill-assignment-submission/EdvoSkillAssignmentSubmission.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+          <a href="../edvoskill-quiz-interface/EdvoSkillQuizInterface.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">fact_check</span>
+            <span class="sidebar-text">Quizzes &amp; Assessments</span>
+          </a>
+          <a href="../edvoskill-learning-progress/EdvoSkillLearningProgress.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Learning Progress</span>
+          </a>
+          <a href="../edvoskill-live-classroom/EdvoSkillLiveClassroom.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">videocam</span>
+            <span class="sidebar-text">Live Classes</span>
+          </a>
+          <a href="#certificates-workspace" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">workspace_premium</span>
+            <span class="sidebar-text">Certificates</span>
+          </a>
+          <a href="../edvoskill-ai-assistant/EdvoSkillAIAssistant.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-highlight hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-text">AI Learning Assistant</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#notifications" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+            <span class="sidebar-text">Notifications</span>
+          </a>
+          <a href="#help" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+            <span class="sidebar-text">Help &amp; Support</span>
+          </a>
+          <a href="#settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-text">Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/50 text-on-primary-container font-label text-label-lg flex items-center justify-center shrink-0">AJ</div>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Alex Johnson</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Student</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="hover:text-on-surface">Student Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Certificates</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">My Certificates</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search courses, certificates, or IDs..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Student profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center">AJ</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted hidden sm:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="certificates-workspace" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-8 max-w-[1440px] w-full mx-auto">
+
+        <div id="cert-announcer" aria-live="polite" class="sr-only"></div>
+
+        <!-- View State Preview Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-surface-muted">Certificate Workspace State:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview certificate workspace states">
+            <button type="button" data-view-state="default" aria-pressed="true" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Default Gallery</button>
+            <button type="button" data-view-state="loading" aria-pressed="false" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-view-state="empty-earned" aria-pressed="false" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">No Certificates</button>
+            <button type="button" data-view-state="empty-pending" aria-pressed="false" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">No Pending</button>
+            <button type="button" data-view-state="error" aria-pressed="false" class="view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Service Error</button>
+          </div>
+        </div>
+
+        <!-- Download Progress / Status Toast Banner -->
+        <div id="download-status-banner" hidden class="rounded-lg bg-surface-card border border-outline p-4 flex flex-wrap items-center justify-between gap-4" role="status">
+          <div class="flex items-center gap-3">
+            <span id="download-status-icon" class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">downloading</span>
+            <div>
+              <p id="download-status-title" class="font-label text-label-lg text-on-surface">Preparing Authorized Certificate PDF</p>
+              <p id="download-status-desc" class="font-body text-body-sm text-on-surface-muted">Retrieving signed document from EdvoSkill Certificate Service...</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="download-progress-wrap" class="w-36 h-2 rounded-full bg-surface-elevated overflow-hidden">
+              <div id="download-progress-bar" class="h-full bg-secondary rounded-full w-1/2 transition-all duration-surface-enter"></div>
+            </div>
+            <button id="simulate-download-error-btn" type="button" class="px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Simulate Error</button>
+            <button id="dismiss-download-banner" type="button" aria-label="Dismiss notification" class="inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="cert-loading-view" hidden class="flex flex-col gap-6 animate-pulse" aria-label="Loading certificates">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="h-28 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+          <div class="h-14 rounded-lg bg-surface-card border border-outline"></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+            <div class="h-80 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-80 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-80 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+        </section>
+
+        <!-- Certificate Service Error State -->
+        <section id="cert-error-view" hidden class="rounded-lg bg-surface-card border border-error/60 p-10 text-center flex flex-col items-center gap-4">
+          <span class="material-symbols-outlined text-[40px] text-error" aria-hidden="true">cloud_off</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Certificate Service Unavailable</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">We could not verify or retrieve your certificate records from the issuing service right now. Please try again shortly.</p>
+          <button type="button" data-view-state="default" class="view-state-pill px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry Connection</button>
+        </section>
+
+        <!-- Default / Active Certificates Content -->
+        <div id="cert-main-content" class="flex flex-col gap-8">
+
+          <!-- 4. Certificates Overview -->
+          <section class="flex flex-col gap-6">
+            <div class="flex flex-wrap items-end justify-between gap-4">
+              <div class="flex flex-col gap-1.5">
+                <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background text-balance">Your Achievements, Recognized.</h1>
+                <p class="font-body text-body-md text-on-surface-muted max-w-2xl text-pretty">Explore your earned certificates and celebrate the skills and knowledge you&#39;ve developed.</p>
+              </div>
+              <span class="px-3 py-1.5 rounded-full bg-surface-card border border-outline text-on-surface-muted font-label text-label-md">Sample Student Records</span>
+            </div>
+
+            <!-- 3 Overview Metric Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+              <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-3 h-full">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-on-surface-muted">Certificates Earned</span>
+                  <span class="material-symbols-outlined text-[20px] text-highlight" aria-hidden="true">workspace_premium</span>
+                </div>
+                <p id="metric-earned-count" class="font-headline text-headline-lg text-on-surface tabular-nums">4</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Issued records (2 Verified, 1 Pending, 1 Revoked)</p>
+              </div>
+
+              <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-3 h-full">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-on-surface-muted">Courses Completed</span>
+                  <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">task_alt</span>
+                </div>
+                <p class="font-headline text-headline-lg text-on-surface tabular-nums">5</p>
+                <p class="font-body text-body-sm text-on-surface-muted">4 certificate-eligible courses completed</p>
+              </div>
+
+              <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-3 h-full">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-on-surface-muted">Pending Certificates</span>
+                  <span class="material-symbols-outlined text-[20px] text-warning" aria-hidden="true">pending_actions</span>
+                </div>
+                <p id="metric-pending-count" class="font-headline text-headline-lg text-on-surface tabular-nums">2</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Courses awaiting final eligibility requirements</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- No Certificates Earned Empty State -->
+          <section id="cert-empty-earned-view" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-4">
+            <div class="w-14 h-14 rounded-full bg-primary-container border border-primary/40 flex items-center justify-center text-on-primary-container">
+              <span class="material-symbols-outlined text-[28px]" aria-hidden="true">workspace_premium</span>
+            </div>
+            <h2 class="font-headline text-headline-sm text-on-surface text-balance">Your First Certificate Starts Here</h2>
+            <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">Complete an eligible course to earn your first EdvoSkill certificate.</p>
+            <a href="../edvoskill-course-discovery/EdvoSkillCourseDiscovery.html" class="px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">Explore Courses</a>
+          </section>
+
+          <!-- 5 & 6. Certificate Gallery + Search & Filtering -->
+          <section id="cert-gallery-section" class="flex flex-col gap-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <h2 class="font-headline text-headline-md text-on-background">My Certificates</h2>
+                <span id="gallery-result-count" class="px-2.5 py-0.5 rounded-full bg-surface-card border border-outline font-label text-label-md text-on-surface-muted tabular-nums">4 shown</span>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Illustrative sample records for preview</p>
+            </div>
+
+            <!-- Search & Filtering Toolbar -->
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-12 gap-3 items-center">
+                <div class="relative xl:col-span-4">
+                  <label for="cert-search-input" class="sr-only">Search certificates by name, course, or ID</label>
+                  <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                  <input id="cert-search-input" type="search" placeholder="Search by title, course, or certificate ID..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus:outline-none font-body text-body-sm">
+                </div>
+
+                <div class="xl:col-span-3">
+                  <label for="filter-category" class="sr-only">Filter by course category</label>
+                  <select id="filter-category" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                    <option value="all">All Categories</option>
+                    <option value="Programming">Programming</option>
+                    <option value="AI &amp; Machine Learning">AI &amp; Machine Learning</option>
+                    <option value="Data &amp; Databases">Data &amp; Databases</option>
+                    <option value="Software Engineering">Software Engineering</option>
+                  </select>
+                </div>
+
+                <div class="xl:col-span-2">
+                  <label for="filter-status" class="sr-only">Filter by verification status</label>
+                  <select id="filter-status" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                    <option value="all">All Statuses</option>
+                    <option value="verified">Verified</option>
+                    <option value="pending">Verification Pending</option>
+                    <option value="revoked">Revoked</option>
+                  </select>
+                </div>
+
+                <div class="xl:col-span-2">
+                  <label for="sort-certs" class="sr-only">Sort certificates</label>
+                  <select id="sort-certs" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/30 font-body text-body-sm">
+                    <option value="newest">Newest First</option>
+                    <option value="oldest">Oldest First</option>
+                    <option value="alpha">Alphabetical</option>
+                  </select>
+                </div>
+
+                <div class="xl:col-span-1 flex justify-end">
+                  <button id="reset-filters-btn" type="button" class="w-full xl:w-auto px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Reset</button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-outline-subtle" role="group" aria-label="Quick certificate filters">
+                <button type="button" data-quick-filter="all" aria-pressed="true" class="quick-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer">All Certificates</button>
+                <button type="button" data-quick-filter="recent" aria-pressed="false" class="quick-filter-btn px-3 py-1 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Recently Issued</button>
+                <button type="button" data-quick-filter="edvoskill" aria-pressed="false" class="quick-filter-btn px-3 py-1 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">EdvoSkill Academy</button>
+              </div>
+            </div>
+
+            <!-- Certificate Cards Grid -->
+            <div id="cert-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch"></div>
+
+            <!-- No Search Results Empty State -->
+            <div id="cert-no-results" hidden class="rounded-lg bg-surface-card border border-outline p-10 text-center flex flex-col items-center gap-4">
+              <span class="material-symbols-outlined text-[36px] text-on-surface-muted" aria-hidden="true">search_off</span>
+              <h3 class="font-headline text-headline-sm text-on-surface">No Matching Certificates</h3>
+              <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">No issued certificates match your current search or filter criteria.</p>
+              <button id="empty-reset-btn" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Reset Filters</button>
+            </div>
+          </section>
+
+          <!-- 11. Pending Certificates ("Certificates in Progress") -->
+          <section id="pending-certs-section" class="flex flex-col gap-5 pt-2 border-t border-outline-subtle">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-background">Certificates in Progress</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Complete all required lessons and assessments to unlock certificate eligibility.</p>
+              </div>
+            </div>
+
+            <div id="pending-cards-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+              <!-- Pending Card 1 -->
+              <article class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 h-full">
+                <div class="flex flex-col gap-3">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <span class="font-label text-label-sm text-highlight uppercase">AI &amp; Machine Learning</span>
+                      <h3 class="font-headline text-headline-sm text-on-surface mt-0.5">Machine Learning Fundamentals</h3>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-warning/15 border border-warning/40 text-warning font-label text-label-md">Requirements Incomplete</span>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between font-label text-label-md">
+                      <span class="text-on-surface-muted">Course Progress</span>
+                      <span class="text-on-surface tabular-nums">85%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100" aria-label="Machine Learning Fundamentals progress">
+                      <div class="h-full bg-primary rounded-full w-[85%]"></div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-md bg-surface border border-outline-subtle p-3.5 flex flex-col gap-2">
+                    <p class="font-label text-label-md text-on-surface">Remaining Requirements</p>
+                    <ul class="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-muted">
+                      <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-warning shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                        <span>Complete final assessment</span>
+                      </li>
+                      <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-warning shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                        <span>Finish remaining course lessons (2 left)</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline-subtle">
+                  <span class="font-body text-body-sm text-on-surface-muted">Issued after verification</span>
+                  <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                    <span>Continue Learning</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+
+              <!-- Pending Card 2 -->
+              <article class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4 h-full">
+                <div class="flex flex-col gap-3">
+                  <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <span class="font-label text-label-sm text-secondary uppercase">Web Engineering</span>
+                      <h3 class="font-headline text-headline-sm text-on-surface mt-0.5">Full-Stack TypeScript Architecture</h3>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-warning/15 border border-warning/40 text-warning font-label text-label-md">Requirements Incomplete</span>
+                  </div>
+
+                  <div class="flex flex-col gap-1.5">
+                    <div class="flex items-center justify-between font-label text-label-md">
+                      <span class="text-on-surface-muted">Course Progress</span>
+                      <span class="text-on-surface tabular-nums">62%</span>
+                    </div>
+                    <div class="w-full h-2 rounded-full bg-surface-elevated overflow-hidden" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="Full-Stack TypeScript Architecture progress">
+                      <div class="h-full bg-secondary rounded-full w-[62%]"></div>
+                    </div>
+                  </div>
+
+                  <div class="rounded-md bg-surface border border-outline-subtle p-3.5 flex flex-col gap-2">
+                    <p class="font-label text-label-md text-on-surface">Remaining Requirements</p>
+                    <ul class="flex flex-col gap-1.5 font-body text-body-sm text-on-surface-muted">
+                      <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-warning shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                        <span>Submit capstone architecture assignment</span>
+                      </li>
+                      <li class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[16px] text-warning shrink-0" aria-hidden="true">radio_button_unchecked</span>
+                        <span>Pass Module 4 Quiz (70% minimum)</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 pt-2 border-t border-outline-subtle">
+                  <span class="font-body text-body-sm text-on-surface-muted">Issued after verification</span>
+                  <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md hover:opacity-90 transition-opacity duration-state-change">
+                    <span>Continue Learning</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">arrow_forward</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+
+            <!-- No Pending Certificates Empty State -->
+            <div id="pending-empty-view" hidden class="rounded-lg bg-surface-card border border-outline p-6 flex items-center gap-3">
+              <span class="material-symbols-outlined text-[24px] text-on-surface-muted shrink-0" aria-hidden="true">check_circle</span>
+              <p class="font-body text-body-sm text-on-surface-muted">There are currently no courses with pending certificate eligibility awaiting issuance.</p>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- 7 & 10. Certificate Detail & Verification Modal -->
+  <div id="detail-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-5xl rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden my-auto flex flex-col">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="material-symbols-outlined text-[22px] text-highlight shrink-0" aria-hidden="true">workspace_premium</span>
+          <div class="min-w-0">
+            <h2 id="detail-modal-title" class="font-headline text-headline-sm text-on-surface truncate">Certificate Details</h2>
+            <p id="detail-modal-subtitle" class="font-label text-label-md text-on-surface-muted tabular-nums">ID: EDV-PYF-2026-8412</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="hidden sm:flex items-center gap-1 rounded-DEFAULT bg-surface border border-outline p-1" role="group" aria-label="Certificate preview zoom">
+            <button type="button" data-zoom="0.9" class="zoom-btn px-2 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">90%</button>
+            <button type="button" data-zoom="1" aria-pressed="true" class="zoom-btn px-2 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md cursor-pointer">100%</button>
+            <button type="button" data-zoom="1.08" class="zoom-btn px-2 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">108%</button>
+          </div>
+          <button id="close-detail-modal" type="button" aria-label="Close certificate details" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 overflow-y-auto max-h-[839px]" data-stitch-vh="max-h-[839px]===max-h-[82vh]">
+        <!-- Large Formal Certificate Preview (7 columns) -->
+        <div class="lg:col-span-7 flex flex-col gap-4">
+          <div class="rounded-lg bg-background border border-outline p-4 sm:p-6 flex items-center justify-center overflow-hidden">
+            <div id="detail-preview-sheet" class="w-full max-w-xl sm:aspect-[1.414/1] rounded-md bg-on-background text-background p-5 sm:p-8 border-2 border-primary/40 flex flex-col justify-between transition-transform duration-state-change">
+              <div class="border border-background/15 rounded-sm p-4 sm:p-5 h-full flex flex-col justify-between gap-3">
+                <div class="flex items-start justify-between gap-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-7 h-7 rounded-DEFAULT bg-primary text-on-primary flex items-center justify-center font-headline text-label-lg">E</span>
+                    <div>
+                      <p class="font-headline text-label-lg text-background leading-none">EdvoSkill</p>
+                      <p class="font-label text-label-sm text-background/60 uppercase">Velnix Solutions</p>
+                    </div>
+                  </div>
+                  <span id="sheet-status-badge" class="px-2 py-0.5 rounded-full bg-success/15 text-on-success font-label text-label-sm">Verified</span>
+                </div>
+
+                <div class="flex flex-col gap-1.5 my-auto">
+                  <p class="font-label text-label-sm text-primary uppercase">Certificate of Completion</p>
+                  <p class="font-body text-body-sm text-background/70">This certifies that</p>
+                  <p id="sheet-recipient" class="font-headline text-headline-md text-background">Alex Johnson</p>
+                  <p class="font-body text-body-sm text-background/70">has successfully completed all required coursework and assessments for</p>
+                  <p id="sheet-course-title" class="font-headline text-headline-sm text-primary text-balance">Python Programming Fundamentals</p>
+                </div>
+
+                <div class="pt-3 border-t border-background/15 flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <p class="font-label text-label-sm text-background/60 uppercase">Authorized Instructor</p>
+                    <p id="sheet-instructor" class="font-label text-label-md text-background">Dr. Elena Ross</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-background/60 uppercase">Issue Date</p>
+                    <p id="sheet-date" class="font-label text-label-md text-background tabular-nums">Nov 18, 2026</p>
+                  </div>
+                  <div>
+                    <p class="font-label text-label-sm text-background/60 uppercase">Certificate ID</p>
+                    <p id="sheet-id" class="font-label text-label-sm text-background tabular-nums">EDV-PYF-2026-8412</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action Buttons Row -->
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="detail-download-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:opacity-90 cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              <span>Download PDF</span>
+            </button>
+            <button id="detail-share-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+              <span>Share Certificate</span>
+            </button>
+            <button id="detail-copy-link-btn" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+              <span>Copy Verification Link</span>
+            </button>
+            <button id="detail-print-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">print</span>
+              <span>Print</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Certificate Information & Verification (5 columns) -->
+        <div class="lg:col-span-5 flex flex-col gap-5">
+          <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-3.5">
+            <h3 class="font-headline text-headline-sm text-on-surface">Certificate Information</h3>
+            <dl class="flex flex-col gap-2.5 font-body text-body-sm">
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-subtle">
+                <dt class="text-on-surface-muted">Recipient</dt>
+                <dd id="info-recipient" class="text-on-surface font-label text-label-md">Alex Johnson</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-subtle">
+                <dt class="text-on-surface-muted">Course</dt>
+                <dd id="info-course" class="text-on-surface font-label text-label-md text-right">Python Programming Fundamentals</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-subtle">
+                <dt class="text-on-surface-muted">Issuer</dt>
+                <dd id="info-issuer" class="text-on-surface font-label text-label-md">EdvoSkill Academy</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2 pb-2 border-b border-outline-subtle">
+                <dt class="text-on-surface-muted">Issue Date</dt>
+                <dd id="info-date" class="text-on-surface font-label text-label-md tabular-nums">Nov 18, 2026</dd>
+              </div>
+              <div class="flex items-center justify-between gap-2">
+                <dt class="text-on-surface-muted">Completion Hours</dt>
+                <dd id="info-hours" class="text-on-surface font-label text-label-md tabular-nums">18.5 hrs</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Authoritative Verification Section -->
+          <div class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-headline text-headline-sm text-on-surface">Verification</h3>
+              <span id="verify-status-pill" class="px-2.5 py-1 rounded-full bg-success/15 border border-success/40 text-success font-label text-label-md">Verified</span>
+            </div>
+            <p id="verify-status-note" class="font-body text-body-sm text-on-surface-muted text-pretty">Document availability is separate from official status. Confirmed as officially issued by EdvoSkill Certificate Service.</p>
+            <div class="rounded-md bg-surface border border-outline-subtle p-3 flex flex-col gap-1">
+              <span class="font-label text-label-sm text-on-surface-muted uppercase">Verification URL</span>
+              <span id="verify-url-text" class="font-label text-label-md text-secondary break-all">https://verify.edvoskill.example/cert/EDV-PYF-2026-8412</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="run-verify-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface hover:border-primary font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+                <span>Verify Certificate</span>
+              </button>
+              <select id="preview-verify-state" aria-label="Preview verification status" class="px-2.5 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted font-label text-label-md">
+                <option value="verified">Status: Verified</option>
+                <option value="pending">Status: Verification Pending</option>
+                <option value="revoked">Status: Revoked</option>
+                <option value="unavailable">Status: Unavailable</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9. Share Certificate Dialog -->
+  <div id="share-modal" hidden role="dialog" aria-modal="true" aria-labelledby="share-modal-title" class="fixed inset-0 z-50 bg-background/85 flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-xl bg-surface border border-outline shadow-2xl overflow-hidden flex flex-col">
+      <div class="px-6 py-4 bg-surface-card border-b border-outline flex items-center justify-between gap-4">
+        <h2 id="share-modal-title" class="font-headline text-headline-sm text-on-surface">Share Certificate</h2>
+        <button id="close-share-modal" type="button" aria-label="Close share dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-5">
+        <div class="rounded-md bg-surface-card border border-outline p-4 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p id="share-cert-title" class="font-label text-label-lg text-on-surface truncate">Python Programming Fundamentals</p>
+            <p id="share-cert-meta" class="font-body text-body-sm text-on-surface-muted tabular-nums">Alex Johnson • EDV-PYF-2026-8412</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-success/15 text-success font-label text-label-md shrink-0">Publicly Verifiable</span>
+        </div>
+
+        <div class="rounded-md bg-surface-card border border-outline-subtle p-3.5 flex items-start gap-2.5">
+          <span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5" aria-hidden="true">shield</span>
+          <p class="font-body text-body-sm text-on-surface-muted text-pretty">Only approved public certificate fields (recipient name, course title, issue date, and verification ID) are visible via this link. Private student records remain protected.</p>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="share-url-input" class="font-label text-label-md text-on-surface">Shareable Verification URL</label>
+          <div class="flex items-center gap-2">
+            <input id="share-url-input" type="text" readonly value="https://verify.edvoskill.example/cert/EDV-PYF-2026-8412" class="flex-1 px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-label text-label-md focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+            <button id="share-copy-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer shrink-0">Copy Link</button>
+          </div>
+          <p id="share-copy-feedback" hidden class="font-label text-label-md text-success">Verification link copied to clipboard.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-outline-subtle">
+          <button type="button" data-share-dest="LinkedIn" class="share-dest-btn inline-flex items-center gap-2 px-4 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">badge</span>
+            <span>Add to LinkedIn</span>
+          </button>
+          <button type="button" data-share-dest="Email" class="share-dest-btn inline-flex items-center gap-2 px-4 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">mail</span>
+            <span>Share via Email</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const certificates = [
+        {
+          id: 'EDV-PYF-2026-8412',
+          title: 'Python Programming Fundamentals',
+          recipient: 'Alex Johnson',
+          issuer: 'EdvoSkill Academy',
+          instructor: 'Dr. Elena Ross',
+          date: 'Nov 18, 2026',
+          timestamp: 20261118,
+          category: 'Programming',
+          hours: '18.5 hrs',
+          status: 'verified',
+          recent: true
+        },
+        {
+          id: 'EDV-MLI-2026-5190',
+          title: 'Introduction to Machine Learning',
+          recipient: 'Alex Johnson',
+          issuer: 'EdvoSkill Academy',
+          instructor: 'Prof. Marcus Chen',
+          date: 'Oct 24, 2026',
+          timestamp: 20261024,
+          category: 'AI & Machine Learning',
+          hours: '24.0 hrs',
+          status: 'verified',
+          recent: true
+        },
+        {
+          id: 'EDV-DBM-2026-3044',
+          title: 'Database Management Systems',
+          recipient: 'Alex Johnson',
+          issuer: 'EdvoSkill Academy',
+          instructor: 'Sarah Jenkins',
+          date: 'Sep 09, 2026',
+          timestamp: 20260909,
+          category: 'Data & Databases',
+          hours: '16.0 hrs',
+          status: 'pending',
+          recent: false
+        },
+        {
+          id: 'EDV-SEE-2026-1920',
+          title: 'Software Engineering Essentials',
+          recipient: 'Alex Johnson',
+          issuer: 'EdvoSkill Academy',
+          instructor: 'David Okafor',
+          date: 'Aug 14, 2026',
+          timestamp: 20260814,
+          category: 'Software Engineering',
+          hours: '21.0 hrs',
+          status: 'revoked',
+          recent: false
+        }
+      ];
+
+      let activeCert = certificates[0];
+      let quickFilter = 'all';
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      const openMobileBtn = document.getElementById('open-mobile-sidebar');
+      const closeMobileBtn = document.getElementById('close-mobile-sidebar');
+      const collapseBtn = document.getElementById('collapse-sidebar-btn');
+      const collapseIcon = document.getElementById('collapse-icon');
+      const announcer = document.getElementById('cert-announcer');
+
+      function announce(msg) {
+        if (announcer) announcer.textContent = msg;
+      }
+
+      if (openMobileBtn) {
+        openMobileBtn.addEventListener('click', () => {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.hidden = false;
+        });
+      }
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      if (closeMobileBtn) closeMobileBtn.addEventListener('click', closeMobileSidebar);
+      if (backdrop) backdrop.addEventListener('click', closeMobileSidebar);
+
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', () => {
+          const isCollapsed = sidebar.classList.toggle('w-20');
+          sidebar.classList.toggle('w-64', !isCollapsed);
+          document.querySelectorAll('.sidebar-text').forEach((el) => {
+            el.classList.toggle('hidden', isCollapsed);
+          });
+          collapseIcon.textContent = isCollapsed ? 'chevron_right' : 'chevron_left';
+        });
+      }
+
+      const statusBadgeMap = {
+        verified: { label: 'Verified', classes: 'bg-success/15 border border-success/40 text-success' },
+        pending: { label: 'Verification Pending', classes: 'bg-warning/15 border border-warning/40 text-warning' },
+        revoked: { label: 'Revoked', classes: 'bg-surface border border-error/60 text-error' },
+        unavailable: { label: 'Verification Unavailable', classes: 'bg-surface-elevated border border-outline text-on-surface-muted' }
+      };
+
+      const cardsGrid = document.getElementById('cert-cards-grid');
+      const noResultsEl = document.getElementById('cert-no-results');
+      const resultCountEl = document.getElementById('gallery-result-count');
+      const searchInput = document.getElementById('cert-search-input');
+      const headerSearch = document.getElementById('header-search');
+      const categorySelect = document.getElementById('filter-category');
+      const statusSelect = document.getElementById('filter-status');
+      const sortSelect = document.getElementById('sort-certs');
+
+      function renderCards() {
+        const q = (searchInput.value || headerSearch.value || '').trim().toLowerCase();
+        const cat = categorySelect.value;
+        const st = statusSelect.value;
+        const sort = sortSelect.value;
+
+        let list = certificates.filter((c) => {
+          const matchesQ = !q || c.title.toLowerCase().includes(q) || c.id.toLowerCase().includes(q) || c.category.toLowerCase().includes(q);
+          const matchesCat = cat === 'all' || c.category === cat;
+          const matchesSt = st === 'all' || c.status === st;
+          const matchesQuick = quickFilter === 'all' || (quickFilter === 'recent' && c.recent) || (quickFilter === 'edvoskill' && c.issuer === 'EdvoSkill Academy');
+          return matchesQ && matchesCat && matchesSt && matchesQuick;
+        });
+
+        list.sort((a, b) => {
+          if (sort === 'newest') return b.timestamp - a.timestamp;
+          if (sort === 'oldest') return a.timestamp - b.timestamp;
+          return a.title.localeCompare(b.title);
+        });
+
+        resultCountEl.textContent = list.length + ' shown';
+        cardsGrid.innerHTML = '';
+
+        if (list.length === 0) {
+          cardsGrid.hidden = true;
+          noResultsEl.hidden = false;
+          return;
+        }
+        cardsGrid.hidden = false;
+        noResultsEl.hidden = true;
+
+        list.forEach((cert) => {
+          const badge = statusBadgeMap[cert.status];
+          const canShare = cert.status === 'verified';
+          const card = document.createElement('article');
+          card.className = 'rounded-lg bg-surface-card border border-outline hover:border-primary/70 transition-colors duration-state-change p-5 flex flex-col justify-between gap-4 h-full';
+          card.innerHTML = `
+            <div class="flex flex-col gap-4">
+              <!-- Miniature Certificate Preview -->
+              <div class="rounded-md bg-on-background text-background p-4 border border-primary/30 flex flex-col justify-between gap-3 aspect-[1.5/1]">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-sm text-primary uppercase">EdvoSkill Certificate</span>
+                  <span class="font-label text-label-sm text-background/60 tabular-nums">${cert.id}</span>
+                </div>
+                <div class="my-auto">
+                  <p class="font-body text-body-sm text-background/70">Awarded to ${cert.recipient}</p>
+                  <p class="font-headline text-title-md text-background leading-snug mt-0.5 text-balance">${cert.title}</p>
+                </div>
+                <div class="flex items-center justify-between gap-2 pt-2 border-t border-background/15 font-label text-label-sm text-background/70">
+                  <span>${cert.instructor}</span>
+                  <span class="tabular-nums">${cert.date}</span>
+                </div>
+              </div>
+
+              <!-- Metadata -->
+              <div class="flex flex-col gap-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-label text-label-lg text-on-surface">${cert.title}</h3>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded-full font-label text-label-md ${badge.classes}">${badge.label}</span>
+                  <span class="font-body text-body-sm text-on-surface-muted tabular-nums">${cert.date}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 font-body text-body-sm text-on-surface-muted">
+                  <span>${cert.issuer}</span>
+                  <span class="font-label text-label-sm tabular-nums">${cert.id}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-outline-subtle">
+              <button type="button" data-action="details" data-id="${cert.id}" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md hover:opacity-90 cursor-pointer">
+                <span>View Details</span>
+              </button>
+              <button type="button" data-action="download" data-id="${cert.id}" aria-label="Download ${cert.title} PDF" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+              </button>
+              ${canShare ? `<button type="button" data-action="share" data-id="${cert.id}" aria-label="Share ${cert.title}" class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span></button>` : ''}
+            </div>
+          `;
+          cardsGrid.appendChild(card);
+        });
+      }
+
+      cardsGrid.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        const cert = certificates.find((c) => c.id === btn.dataset.id);
+        if (!cert) return;
+        activeCert = cert;
+        if (btn.dataset.action === 'details') openDetailModal(cert);
+        if (btn.dataset.action === 'download') startDownload(cert);
+        if (btn.dataset.action === 'share') openShareModal(cert);
+      });
+
+      [searchInput, headerSearch, categorySelect, statusSelect, sortSelect].forEach((el) => {
+        el.addEventListener('input', renderCards);
+        el.addEventListener('change', renderCards);
+      });
+
+      document.querySelectorAll('.quick-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          quickFilter = btn.dataset.quickFilter;
+          document.querySelectorAll('.quick-filter-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'quick-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'quick-filter-btn px-3 py-1 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+          renderCards();
+        });
+      });
+
+      function resetAllFilters() {
+        searchInput.value = '';
+        headerSearch.value = '';
+        categorySelect.value = 'all';
+        statusSelect.value = 'all';
+        sortSelect.value = 'newest';
+        quickFilter = 'all';
+        document.querySelectorAll('.quick-filter-btn').forEach((b, idx) => {
+          b.setAttribute('aria-pressed', String(idx === 0));
+          b.className = idx === 0
+            ? 'quick-filter-btn px-3 py-1 rounded-full bg-primary text-on-primary font-label text-label-md cursor-pointer'
+            : 'quick-filter-btn px-3 py-1 rounded-full bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+        });
+        renderCards();
+        announce('Certificate filters reset.');
+      }
+
+      document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+      // View State Switcher
+      const loadingView = document.getElementById('cert-loading-view');
+      const errorView = document.getElementById('cert-error-view');
+      const mainContent = document.getElementById('cert-main-content');
+      const emptyEarnedView = document.getElementById('cert-empty-earned-view');
+      const gallerySection = document.getElementById('cert-gallery-section');
+      const pendingGrid = document.getElementById('pending-cards-grid');
+      const pendingEmpty = document.getElementById('pending-empty-view');
+
+      document.querySelectorAll('.view-state-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const state = pill.dataset.viewState;
+          document.querySelectorAll('.view-state-pill').forEach((p) => {
+            const active = p.dataset.viewState === state;
+            p.setAttribute('aria-pressed', String(active));
+            p.className = active
+              ? 'view-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'view-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+
+          loadingView.hidden = state !== 'loading';
+          errorView.hidden = state !== 'error';
+          mainContent.hidden = state === 'loading' || state === 'error';
+
+          if (state === 'empty-earned') {
+            emptyEarnedView.hidden = false;
+            gallerySection.hidden = true;
+            pendingGrid.hidden = false;
+            pendingEmpty.hidden = true;
+          } else if (state === 'empty-pending') {
+            emptyEarnedView.hidden = true;
+            gallerySection.hidden = false;
+            pendingGrid.hidden = true;
+            pendingEmpty.hidden = false;
+          } else {
+            emptyEarnedView.hidden = true;
+            gallerySection.hidden = false;
+            pendingGrid.hidden = false;
+            pendingEmpty.hidden = true;
+          }
+          announce('Workspace view updated to ' + state);
+        });
+      });
+
+      // Download Simulation
+      const dlBanner = document.getElementById('download-status-banner');
+      const dlIcon = document.getElementById('download-status-icon');
+      const dlTitle = document.getElementById('download-status-title');
+      const dlDesc = document.getElementById('download-status-desc');
+      const dlProgressWrap = document.getElementById('download-progress-wrap');
+      const dlProgressBar = document.getElementById('download-progress-bar');
+      let dlTimer = null;
+
+      function startDownload(cert) {
+        if (dlTimer) clearTimeout(dlTimer);
+        dlBanner.hidden = false;
+        dlBanner.className = 'rounded-lg bg-surface-card border border-outline p-4 flex flex-wrap items-center justify-between gap-4';
+        dlIcon.textContent = 'downloading';
+        dlIcon.className = 'material-symbols-outlined text-[22px] text-secondary';
+        dlTitle.textContent = 'Retrieving PDF: ' + cert.title;
+        dlDesc.textContent = 'Authorizing certificate ' + cert.id + ' via EdvoSkill Certificate Service...';
+        dlProgressWrap.hidden = false;
+        dlProgressBar.className = 'h-full bg-secondary rounded-full w-1/2 transition-all duration-surface-enter';
+
+        dlTimer = setTimeout(() => {
+          dlProgressBar.className = 'h-full bg-success rounded-full w-full transition-all duration-surface-enter';
+          dlIcon.textContent = 'check_circle';
+          dlIcon.className = 'material-symbols-outlined text-[22px] text-success';
+          dlTitle.textContent = 'Certificate PDF Ready';
+          dlDesc.textContent = cert.title + ' (' + cert.id + ') retrieved successfully.';
+          announce('Certificate PDF retrieved successfully.');
+        }, 700);
+      }
+
+      document.getElementById('simulate-download-error-btn').addEventListener('click', () => {
+        if (dlTimer) clearTimeout(dlTimer);
+        dlBanner.className = 'rounded-lg bg-surface-card border border-error/60 p-4 flex flex-wrap items-center justify-between gap-4';
+        dlProgressWrap.hidden = true;
+        dlIcon.textContent = 'error';
+        dlIcon.className = 'material-symbols-outlined text-[22px] text-error';
+        dlTitle.textContent = 'Certificate Download Failed';
+        dlDesc.textContent = 'The document could not be retrieved from the certificate service. Please retry.';
+        announce('Certificate download failed.');
+      });
+
+      document.getElementById('dismiss-download-banner').addEventListener('click', () => {
+        dlBanner.hidden = true;
+      });
+
+      // Detail Modal
+      const detailModal = document.getElementById('detail-modal');
+      const verifySelect = document.getElementById('preview-verify-state');
+      const verifyPill = document.getElementById('verify-status-pill');
+      const verifyNote = document.getElementById('verify-status-note');
+      const sheetStatusBadge = document.getElementById('sheet-status-badge');
+
+      function applyVerifyStatus(status) {
+        const badge = statusBadgeMap[status] || statusBadgeMap.unavailable;
+        verifyPill.textContent = badge.label;
+        verifyPill.className = 'px-2.5 py-1 rounded-full font-label text-label-md ' + badge.classes;
+        sheetStatusBadge.textContent = badge.label;
+        if (status === 'verified') {
+          verifyNote.textContent = 'Document availability is separate from official status. Confirmed as officially issued by EdvoSkill Certificate Service.';
+        } else if (status === 'pending') {
+          verifyNote.textContent = 'Authoritative verification is currently pending final registrar confirmation.';
+        } else if (status === 'revoked') {
+          verifyNote.textContent = 'This certificate has been revoked by the issuing authority and is no longer valid.';
+        } else {
+          verifyNote.textContent = 'Verification service is temporarily unavailable. Official status cannot be confirmed right now.';
+        }
+      }
+
+      function openDetailModal(cert) {
+        document.getElementById('detail-modal-title').textContent = cert.title;
+        document.getElementById('detail-modal-subtitle').textContent = 'ID: ' + cert.id;
+        document.getElementById('sheet-recipient').textContent = cert.recipient;
+        document.getElementById('sheet-course-title').textContent = cert.title;
+        document.getElementById('sheet-instructor').textContent = cert.instructor;
+        document.getElementById('sheet-date').textContent = cert.date;
+        document.getElementById('sheet-id').textContent = cert.id;
+        document.getElementById('info-recipient').textContent = cert.recipient;
+        document.getElementById('info-course').textContent = cert.title;
+        document.getElementById('info-issuer').textContent = cert.issuer;
+        document.getElementById('info-date').textContent = cert.date;
+        document.getElementById('info-hours').textContent = cert.hours;
+        document.getElementById('verify-url-text').textContent = 'https://verify.edvoskill.example/cert/' + cert.id;
+        verifySelect.value = cert.status;
+        applyVerifyStatus(cert.status);
+        detailModal.hidden = false;
+      }
+
+      verifySelect.addEventListener('change', () => applyVerifyStatus(verifySelect.value));
+      document.getElementById('run-verify-btn').addEventListener('click', () => {
+        applyVerifyStatus(verifySelect.value);
+        announce('Certificate verification status checked.');
+      });
+      document.getElementById('close-detail-modal').addEventListener('click', () => {
+        detailModal.hidden = true;
+      });
+      document.getElementById('detail-download-btn').addEventListener('click', () => {
+        detailModal.hidden = true;
+        startDownload(activeCert);
+      });
+      document.getElementById('detail-share-btn').addEventListener('click', () => {
+        detailModal.hidden = true;
+        openShareModal(activeCert);
+      });
+      document.getElementById('detail-copy-link-btn').addEventListener('click', () => {
+        const url = 'https://verify.edvoskill.example/cert/' + activeCert.id;
+        if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+        announce('Verification link copied.');
+      });
+      document.getElementById('detail-print-btn').addEventListener('click', () => {
+        announce('Print layout prepared for ' + activeCert.title);
+      });
+
+      document.querySelectorAll('.zoom-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.getElementById('detail-preview-sheet').style.transform = 'scale(' + btn.dataset.zoom + ')';
+          document.querySelectorAll('.zoom-btn').forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.className = active
+              ? 'zoom-btn px-2 py-1 rounded-sm bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'zoom-btn px-2 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          });
+        });
+      });
+
+      // Share Modal
+      const shareModal = document.getElementById('share-modal');
+      const shareCopyFeedback = document.getElementById('share-copy-feedback');
+
+      function openShareModal(cert) {
+        document.getElementById('share-cert-title').textContent = cert.title;
+        document.getElementById('share-cert-meta').textContent = cert.recipient + ' • ' + cert.id;
+        document.getElementById('share-url-input').value = 'https://verify.edvoskill.example/cert/' + cert.id;
+        shareCopyFeedback.hidden = true;
+        shareModal.hidden = false;
+      }
+
+      document.getElementById('close-share-modal').addEventListener('click', () => {
+        shareModal.hidden = true;
+      });
+      document.getElementById('share-copy-btn').addEventListener('click', () => {
+        const val = document.getElementById('share-url-input').value;
+        if (navigator.clipboard) navigator.clipboard.writeText(val).catch(() => {});
+        shareCopyFeedback.hidden = false;
+        announce('Shareable verification link copied.');
+      });
+      document.querySelectorAll('.share-dest-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          shareCopyFeedback.textContent = 'Prepared certificate share for ' + btn.dataset.shareDest + '.';
+          shareCopyFeedback.hidden = false;
+        });
+      });
+
+      renderCards();
+    })();
+  </script>
+
+
+</body></html>
