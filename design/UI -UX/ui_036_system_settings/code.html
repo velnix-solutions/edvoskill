@@ -1,0 +1,781 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Settings — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Administration Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Administration portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-secondary mt-0.5">Administration</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Administration main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-admin-dashboard/EdvoSkillAdminDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <span class="sidebar-text">Admin Dashboard</span>
+          </a>
+          <a href="../edvoskill-user-management/EdvoSkillUserManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">manage_accounts</span>
+            <span class="sidebar-text">User Management</span>
+          </a>
+          <a href="../edvoskill-institution-management/EdvoSkillInstitutionManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">apartment</span>
+            <span class="sidebar-text">Institution Management</span>
+          </a>
+          <a href="../edvoskill-program-management/EdvoSkillProgramManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">school</span>
+            <span class="sidebar-text">Program Management</span>
+          </a>
+          <a href="../edvoskill-platform-analytics/EdvoSkillPlatformAnalytics.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Platform Analytics</span>
+          </a>
+          <a href="../edvoskill-payment-management/EdvoSkillPaymentManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">payments</span>
+            <span class="sidebar-text">Payment Management</span>
+          </a>
+          <a href="../edvoskill-support-management/EdvoSkillSupportManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">support_agent</span>
+            <span class="sidebar-text">Support Management</span>
+          </a>
+          <a href="#system-settings" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">tune</span>
+            <span class="sidebar-text">System Settings</span>
+          </a>
+          <a href="#audit-logs" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span class="sidebar-text">Audit Logs</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#help-docs" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">Help &amp; Documentation</span>
+          </a>
+          <a href="#admin-profile" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">person</span>
+            <span class="sidebar-text">Administrator Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <span class="w-9 h-9 rounded-full bg-primary/20 border border-primary/50 text-highlight font-label text-label-md inline-flex items-center justify-center shrink-0">MV</span>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Marcus Vance</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Platform Admin</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-admin-dashboard/EdvoSkillAdminDashboard.html" class="hover:text-on-surface">Administration Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">System Settings</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">System Settings</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search settings, policies, or integrations..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Administrator profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary/20 text-highlight font-label text-label-sm inline-flex items-center justify-center">MV</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">M. Vance</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="system-settings" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- Workspace State Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-label text-label-md text-on-surface-muted">Workspace View:</span>
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-surface-elevated text-highlight border border-outline">Prototype Sample Config</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="System settings workspace states">
+            <button type="button" data-sys-state="default" aria-pressed="true" class="sys-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Settings Console</button>
+            <button type="button" data-sys-state="history" aria-pressed="false" class="sys-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Config History</button>
+            <button type="button" data-sys-state="loading" aria-pressed="false" class="sys-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-sys-state="error" aria-pressed="false" class="sys-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Error</button>
+            <button type="button" data-sys-state="denied" aria-pressed="false" class="sys-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Restricted</button>
+          </div>
+        </div>
+
+        <!-- Toast Banner -->
+        <div id="sys-toast" hidden role="status" class="rounded-md bg-surface-elevated border border-secondary/40 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">check_circle</span>
+            <p id="sys-toast-text" class="font-body text-body-sm text-on-surface">Configuration saved.</p>
+          </div>
+          <button type="button" id="sys-toast-close" aria-label="Dismiss message" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="sys-loading-view" hidden aria-label="Loading system settings" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-3 h-96 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+          <div class="lg:col-span-9 h-96 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+        </section>
+
+        <!-- Error State -->
+        <section id="sys-error-view" hidden aria-label="Configuration load error" class="rounded-lg bg-surface-card border border-error/40 p-8 flex flex-col items-center text-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-error/15 text-error inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_off</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Configuration</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md">A network or backend error prevented retrieving global platform settings.</p>
+          <button type="button" data-sys-state="default" class="sys-state-pill px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry Request</button>
+        </section>
+
+        <!-- Permission Denied State -->
+        <section id="sys-denied-view" hidden aria-label="Restricted configuration access" class="rounded-lg bg-surface-card border border-warning/40 p-8 flex flex-col items-center text-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-warning/15 text-warning inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-on-surface">System Settings Access Restricted</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md">Global platform settings require Super Administrator privileges. Contact your security administrator for access.</p>
+          <button type="button" data-sys-state="default" class="sys-state-pill px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg cursor-pointer">Return to Console</button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: SYSTEM SETTINGS CONSOLE                           -->
+        <!-- ========================================================= -->
+        <div id="sys-main-view" class="flex flex-col gap-6">
+
+          <!-- Page Header -->
+          <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background">System Settings</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-surface-elevated border border-outline text-secondary font-label text-label-sm">Environment: Production</span>
+                <span id="sys-unsaved-badge" hidden class="px-2.5 py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm">Unsaved Changes</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted max-w-2xl">Configure and manage EdvoSkill&#39;s global platform preferences, security policies, integrations, and operational settings.</p>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Last updated: Dec 5, 2026 by Marcus Vance</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" data-sys-state="history" class="sys-state-pill inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">history</span>
+                <span>Configuration History</span>
+              </button>
+              <button type="button" id="sys-reset-btn" class="px-3.5 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-lg cursor-pointer">Reset Unsaved</button>
+              <button type="button" id="sys-save-btn" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary hover:bg-primary/90 text-on-primary font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">save</span>
+                <span>Save Changes</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Two-Column Settings Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- Secondary Settings Navigation -->
+            <nav aria-label="Settings categories" class="lg:col-span-4 rounded-lg bg-surface-card border border-outline p-2.5 flex flex-col gap-1">
+              <button type="button" data-cat="general" aria-current="true" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary/20 border border-primary/40 text-on-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-highlight shrink-0" aria-hidden="true">settings</span>
+                <span>General Settings</span>
+              </button>
+              <button type="button" data-cat="preferences" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">sliders</span>
+                <span>Platform Preferences</span>
+              </button>
+              <button type="button" data-cat="security" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">shield_lock</span>
+                <span>Authentication &amp; Security</span>
+              </button>
+              <button type="button" data-cat="roles" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">admin_panel_settings</span>
+                <span>User &amp; Role Policies</span>
+              </button>
+              <button type="button" data-cat="notifications" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications_active</span>
+                <span>Notifications</span>
+              </button>
+              <button type="button" data-cat="email" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">mail</span>
+                <span>Email Configuration</span>
+              </button>
+              <button type="button" data-cat="integrations" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">extension</span>
+                <span>Integrations</span>
+              </button>
+              <button type="button" data-cat="branding" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">palette</span>
+                <span>Branding &amp; Appearance</span>
+              </button>
+              <button type="button" data-cat="localization" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">language</span>
+                <span>Localization &amp; Regional</span>
+              </button>
+              <button type="button" data-cat="ai" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">auto_awesome</span>
+                <span>AI Configuration</span>
+              </button>
+              <button type="button" data-cat="storage" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">cloud_upload</span>
+                <span>File &amp; Storage Settings</span>
+              </button>
+              <button type="button" data-cat="maintenance" class="sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">build</span>
+                <span>Maintenance &amp; Operations</span>
+              </button>
+            </nav>
+
+            <!-- Active Configuration Panels -->
+            <div class="lg:col-span-8 flex flex-col gap-5">
+
+              <!-- 1. General Settings -->
+              <section id="panel-general" class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-5">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">General Platform Configuration</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">Core platform identity, support contact details, and global availability.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="s-plat-name" class="font-label text-label-md text-on-surface">Platform Name</label>
+                    <input id="s-plat-name" type="text" value="EdvoSkill" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="s-plat-url" class="font-label text-label-md text-on-surface">Platform Website URL</label>
+                    <input id="s-plat-url" type="url" value="https://app.edvoskill.com" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="s-sup-email" class="font-label text-label-md text-on-surface">Official Support Email</label>
+                    <input id="s-sup-email" type="email" value="support@edvoskill.com" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="s-plat-status" class="font-label text-label-md text-on-surface">Default Platform Status</label>
+                    <select id="s-plat-status" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                      <option selected>Operational — Open Registration</option>
+                      <option>Operational — Invite Only</option>
+                      <option>Scheduled Maintenance</option>
+                    </select>
+                  </div>
+                  <div class="flex flex-col gap-1.5 sm:col-span-2">
+                    <label for="s-plat-desc" class="font-label text-label-md text-on-surface">Platform Description</label>
+                    <textarea id="s-plat-desc" rows="2" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">AI-powered Learning Management System developed by Velnix Solutions for universities, academies, and enterprise cohorts.</textarea>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 2. Platform Preferences -->
+              <section id="panel-preferences" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-5">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Platform Preferences</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">Global defaults for registration, courses, and learning workflows. Institution-level overrides remain preserved.</p>
+                </div>
+                <div class="flex flex-col gap-3">
+                  <label class="flex items-center justify-between gap-3 p-3.5 rounded-md bg-surface border border-outline cursor-pointer">
+                    <div><p class="font-label text-label-md text-on-surface">Allow New Registrations</p><p class="font-body text-body-sm text-on-surface-muted">Enable self-service student and instructor sign-ups</p></div>
+                    <input type="checkbox" checked class="sys-input rounded text-primary">
+                  </label>
+                  <label class="flex items-center justify-between gap-3 p-3.5 rounded-md bg-surface border border-outline cursor-pointer">
+                    <div><p class="font-label text-label-md text-on-surface">Require Institution Approval</p><p class="font-body text-body-sm text-on-surface-muted">Hold newly registered institutions in Pending Review</p></div>
+                    <input type="checkbox" checked class="sys-input rounded text-primary">
+                  </label>
+                  <label class="flex items-center justify-between gap-3 p-3.5 rounded-md bg-surface border border-outline cursor-pointer">
+                    <div><p class="font-label text-label-md text-on-surface">Require Course Publication Approval</p><p class="font-body text-body-sm text-on-surface-muted">Ensure administrator review before courses go live</p></div>
+                    <input type="checkbox" class="sys-input rounded text-primary">
+                  </label>
+                </div>
+              </section>
+
+              <!-- 3. Authentication & Security -->
+              <section id="panel-security" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-5">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">Authentication &amp; Security</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">Configure authentication policies, password requirements, session timeouts, and login protection.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5">
+                    <label for="s-min-pw" class="font-label text-label-md text-on-surface">Minimum Password Length</label>
+                    <input id="s-min-pw" type="number" value="10" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm tabular-nums">
+                  </div>
+                  <div class="flex flex-col gap-1.5">
+                    <label for="s-sess-timeout" class="font-label text-label-md text-on-surface">Idle Session Timeout (Minutes)</label>
+                    <input id="s-sess-timeout" type="number" value="60" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm tabular-nums">
+                  </div>
+                </div>
+                <div class="flex flex-col gap-3">
+                  <label class="flex items-center justify-between gap-3 p-3.5 rounded-md bg-surface border border-outline cursor-pointer">
+                    <div><p class="font-label text-label-md text-on-surface">Require Email Verification</p><p class="font-body text-body-sm text-on-surface-muted">Users must verify email before accessing portals</p></div>
+                    <input type="checkbox" checked class="sys-input rounded text-primary">
+                  </label>
+                  <label class="flex items-center justify-between gap-3 p-3.5 rounded-md bg-surface border border-outline cursor-pointer">
+                    <div><p class="font-label text-label-md text-on-surface">Enforce MFA for Administrators</p><p class="font-body text-body-sm text-on-surface-muted">Require multi-factor authentication for all admin roles</p></div>
+                    <input type="checkbox" checked class="sys-input rounded text-primary">
+                  </label>
+                  <label class="flex items-center justify-between gap-3 p-3.5 rounded-md bg-surface border border-outline cursor-pointer">
+                    <div><p class="font-label text-label-md text-on-surface">Login Rate Limiting &amp; Lockout</p><p class="font-body text-body-sm text-on-surface-muted">Temporarily lock accounts after 5 failed attempts</p></div>
+                    <input type="checkbox" checked class="sys-input rounded text-primary">
+                  </label>
+                </div>
+              </section>
+
+              <!-- 4. User & Role Policies -->
+              <section id="panel-roles" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <div>
+                  <h2 class="font-headline text-headline-sm text-on-surface">User Roles &amp; Permissions Matrix</h2>
+                  <p class="font-body text-body-sm text-on-surface-muted">Least-privilege role boundaries enforced across backend services.</p>
+                </div>
+                <div class="overflow-x-auto">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-outline bg-surface/40">
+                        <th scope="col" class="py-2.5 px-4 min-w-[200px] font-label text-label-md text-on-surface-muted">Permission</th>
+                        <th scope="col" class="py-2.5 px-4 font-label text-label-md text-on-surface-muted">Student</th>
+                        <th scope="col" class="py-2.5 px-4 font-label text-label-md text-on-surface-muted">Instructor</th>
+                        <th scope="col" class="py-2.5 px-4 font-label text-label-md text-on-surface-muted">Inst. Admin</th>
+                        <th scope="col" class="py-2.5 px-4 font-label text-label-md text-on-surface-muted">Platform Admin</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                      <tr><td class="py-2.5 px-4 text-on-surface">View &amp; Enroll in Courses</td><td class="py-2.5 px-4 text-success">Allowed</td><td class="py-2.5 px-4 text-success">Allowed</td><td class="py-2.5 px-4 text-success">Allowed</td><td class="py-2.5 px-4 text-success">Allowed</td></tr>
+                      <tr><td class="py-2.5 px-4 text-on-surface">Create &amp; Evaluate Courses</td><td class="py-2.5 px-4 text-on-surface-muted">Restricted</td><td class="py-2.5 px-4 text-success">Allowed</td><td class="py-2.5 px-4 text-success">Allowed</td><td class="py-2.5 px-4 text-success">Allowed</td></tr>
+                      <tr><td class="py-2.5 px-4 text-on-surface">Manage Institution Users</td><td class="py-2.5 px-4 text-on-surface-muted">Restricted</td><td class="py-2.5 px-4 text-on-surface-muted">Restricted</td><td class="py-2.5 px-4 text-secondary">Scoped</td><td class="py-2.5 px-4 text-success">Allowed</td></tr>
+                      <tr><td class="py-2.5 px-4 text-on-surface">Manage System Settings</td><td class="py-2.5 px-4 text-on-surface-muted">Restricted</td><td class="py-2.5 px-4 text-on-surface-muted">Restricted</td><td class="py-2.5 px-4 text-on-surface-muted">Restricted</td><td class="py-2.5 px-4 text-success">Allowed</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <!-- 5. Notifications -->
+              <section id="panel-notifications" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">Platform Notifications</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Configure default global notification channels without overriding user opt-outs.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <label class="flex items-center justify-between p-3.5 rounded-md bg-surface border border-outline cursor-pointer"><span class="font-label text-label-md text-on-surface">In-App Notifications</span><input type="checkbox" checked class="sys-input rounded text-primary"></label>
+                  <label class="flex items-center justify-between p-3.5 rounded-md bg-surface border border-outline cursor-pointer"><span class="font-label text-label-md text-on-surface">Transactional Email</span><input type="checkbox" checked class="sys-input rounded text-primary"></label>
+                </div>
+              </section>
+
+              <!-- 6. Email Configuration -->
+              <section id="panel-email" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h2 class="font-headline text-headline-sm text-on-surface">Email Delivery Configuration</h2>
+                    <p class="font-body text-body-sm text-on-surface-muted">Sender identity and template defaults. SMTP credentials are stored server-side only.</p>
+                  </div>
+                  <button type="button" id="sys-test-email" class="px-3.5 py-2 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Send Test Email</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5"><label for="s-sender-name" class="font-label text-label-md text-on-surface">Sender Name</label><input id="s-sender-name" type="text" value="EdvoSkill Platform" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm"></div>
+                  <div class="flex flex-col gap-1.5"><label for="s-sender-addr" class="font-label text-label-md text-on-surface">Sender Email</label><input id="s-sender-addr" type="email" value="noreply@edvoskill.com" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm"></div>
+                </div>
+              </section>
+
+              <!-- 7. Integrations -->
+              <section id="panel-integrations" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">Platform Integrations</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="rounded-md bg-surface border border-outline p-4 flex items-center justify-between gap-3">
+                    <div><p class="font-label text-label-lg text-on-surface">OAuth / SSO Provider</p><p class="font-body text-body-sm text-on-surface-muted">Authentication · Configured</p></div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">Connected</span>
+                  </div>
+                  <div class="rounded-md bg-surface border border-outline p-4 flex items-center justify-between gap-3">
+                    <div><p class="font-label text-label-lg text-on-surface">Payment Gateway</p><p class="font-body text-body-sm text-on-surface-muted">Billing · Webhook Verified</p></div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">Connected</span>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 8. Branding & Appearance -->
+              <section id="panel-branding" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">Platform Branding</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">EdvoSkill Midnight Intelligence dark theme is active across Student, Instructor, and Administration portals.</p>
+              </section>
+
+              <!-- 9. Localization & Regional -->
+              <section id="panel-localization" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">Localization &amp; Regional Configuration</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5"><label for="s-lang" class="font-label text-label-md text-on-surface">Default Language</label><select id="s-lang" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm"><option>English (US)</option><option>English (UK)</option><option>Spanish</option></select></div>
+                  <div class="flex flex-col gap-1.5"><label for="s-tz" class="font-label text-label-md text-on-surface">Default Time Zone</label><select id="s-tz" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm"><option>UTC (Coordinated Universal Time)</option><option>America/Los_Angeles (PST)</option><option>America/New_York (EST)</option></select></div>
+                </div>
+              </section>
+
+              <!-- 10. AI Configuration -->
+              <section id="panel-ai" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">AI Platform Configuration</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">AI-assisted evaluations remain strictly advisory and require instructor review before final grade release.</p>
+                <label class="flex items-center justify-between p-3.5 rounded-md bg-surface border border-outline cursor-pointer">
+                  <span class="font-label text-label-md text-on-surface">Enable AI Learning Assistant</span>
+                  <input type="checkbox" checked class="sys-input rounded text-primary">
+                </label>
+              </section>
+
+              <!-- 11. File & Storage Settings -->
+              <section id="panel-storage" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">File &amp; Storage Configuration</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5"><label for="s-max-up" class="font-label text-label-md text-on-surface">Max Upload Size (MB)</label><input id="s-max-up" type="number" value="250" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm tabular-nums"></div>
+                  <div class="flex flex-col gap-1.5"><label for="s-ret" class="font-label text-label-md text-on-surface">Submission Retention (Days)</label><input id="s-ret" type="number" value="1825" class="sys-input px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm tabular-nums"></div>
+                </div>
+              </section>
+
+              <!-- 12. Maintenance & Operations -->
+              <section id="panel-maintenance" hidden class="sys-panel rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 class="font-headline text-headline-sm text-on-surface">Maintenance &amp; System Operations</h2>
+                    <p class="font-body text-body-sm text-on-surface-muted">Enabling maintenance mode restricts student and instructor access until disabled.</p>
+                  </div>
+                  <button type="button" id="sys-maint-btn" class="px-4 py-2 rounded-md bg-warning/15 border border-warning/40 text-warning font-label text-label-md cursor-pointer">Schedule Maintenance</button>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: CONFIGURATION CHANGE HISTORY                      -->
+        <!-- ========================================================= -->
+        <section id="sys-history-view" hidden aria-label="Configuration change history" class="flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <button type="button" data-sys-state="default" class="sys-state-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>Settings</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-background">Configuration Change History</h1>
+              <p class="font-body text-body-sm text-on-surface-muted">Auditable log of global configuration changes. Secret values are never recorded.</p>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-surface-card border border-outline overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface/40">
+                  <th scope="col" class="py-3 px-4 min-w-[220px] font-label text-label-md text-on-surface-muted">Configuration Item</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Previous</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">New Value</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Updated By</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Timestamp</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Result</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                <tr>
+                  <td class="py-3.5 px-4 text-on-surface font-label">Idle Session Timeout</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">45 min</td>
+                  <td class="py-3.5 px-4 text-secondary tabular-nums">60 min</td>
+                  <td class="py-3.5 px-4 text-on-surface">Marcus Vance</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">Dec 5, 2026 · 14:22</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">Applied</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 text-on-surface font-label">Minimum Password Length</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">8 chars</td>
+                  <td class="py-3.5 px-4 text-secondary tabular-nums">10 chars</td>
+                  <td class="py-3.5 px-4 text-on-surface">Marcus Vance</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">Dec 1, 2026 · 09:10</td>
+                  <td class="py-3.5 px-4"><span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">Applied</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- High-Impact Change Confirmation Modal -->
+  <div id="sys-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sys-confirm-title" class="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="sys-confirm-title" class="font-headline text-headline-sm text-on-surface">Confirm High-Impact Configuration</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-1">Applying global configuration updates will be logged to the administrative audit trail.</p>
+        </div>
+        <button type="button" id="sys-confirm-close" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="sys-confirm-cancel" class="px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button type="button" id="sys-confirm-apply" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Confirm &amp; Apply</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-mobile-sidebar').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      document.getElementById('close-mobile-sidebar').addEventListener('click', closeMobileSidebar);
+      backdrop.addEventListener('click', closeMobileSidebar);
+      document.getElementById('collapse-sidebar-btn').addEventListener('click', () => {
+        sidebar.classList.toggle('w-64');
+        sidebar.classList.toggle('w-20');
+        sidebar.querySelectorAll('.sidebar-text').forEach((el) => el.classList.toggle('hidden'));
+        document.getElementById('collapse-icon').textContent = sidebar.classList.contains('w-20') ? 'chevron_right' : 'chevron_left';
+      });
+
+      function showToast(msg) {
+        document.getElementById('sys-toast-text').textContent = msg;
+        document.getElementById('sys-toast').hidden = false;
+      }
+      document.getElementById('sys-toast-close').addEventListener('click', () => {
+        document.getElementById('sys-toast').hidden = true;
+      });
+
+      function setState(state) {
+        document.querySelectorAll('.sys-state-pill[data-sys-state]').forEach((btn) => {
+          if (btn.closest('[role="group"]')) {
+            const active = btn.dataset.sysState === state;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.className = active
+              ? 'sys-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'sys-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          }
+        });
+        document.getElementById('sys-main-view').hidden = state !== 'default';
+        document.getElementById('sys-history-view').hidden = state !== 'history';
+        document.getElementById('sys-loading-view').hidden = state !== 'loading';
+        document.getElementById('sys-error-view').hidden = state !== 'error';
+        document.getElementById('sys-denied-view').hidden = state !== 'denied';
+      }
+
+      document.addEventListener('click', (e) => {
+        const pill = e.target.closest('.sys-state-pill[data-sys-state]');
+        if (pill) setState(pill.dataset.sysState);
+
+        const cat = e.target.closest('.sys-cat-btn');
+        if (cat) {
+          const target = cat.dataset.cat;
+          document.querySelectorAll('.sys-cat-btn').forEach((b) => {
+            const act = b === cat;
+            b.setAttribute('aria-current', act ? 'true' : 'false');
+            b.className = act
+              ? 'sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary/20 border border-primary/40 text-on-surface font-label text-label-md text-left cursor-pointer'
+              : 'sys-cat-btn flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface font-label text-label-md text-left cursor-pointer';
+          });
+          document.querySelectorAll('.sys-panel').forEach((p) => {
+            p.hidden = p.id !== `panel-${target}`;
+          });
+        }
+      });
+
+      document.querySelectorAll('.sys-input').forEach((el) => {
+        el.addEventListener('change', () => {
+          document.getElementById('sys-unsaved-badge').hidden = false;
+        });
+      });
+
+      document.getElementById('sys-reset-btn').addEventListener('click', () => {
+        document.getElementById('sys-unsaved-badge').hidden = true;
+        showToast('Unsaved configuration changes discarded.');
+      });
+
+      document.getElementById('sys-save-btn').addEventListener('click', () => {
+        document.getElementById('sys-confirm-modal').hidden = false;
+      });
+      document.getElementById('sys-maint-btn').addEventListener('click', () => {
+        document.getElementById('sys-confirm-title').textContent = 'Confirm Maintenance Window';
+        document.getElementById('sys-confirm-modal').hidden = false;
+      });
+      document.getElementById('sys-test-email').addEventListener('click', () => {
+        showToast('Test email dispatched to official support address.');
+      });
+
+      ['sys-confirm-close', 'sys-confirm-cancel'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => {
+          document.getElementById('sys-confirm-modal').hidden = true;
+        });
+      });
+      document.getElementById('sys-confirm-apply').addEventListener('click', () => {
+        document.getElementById('sys-confirm-modal').hidden = true;
+        document.getElementById('sys-unsaved-badge').hidden = true;
+        showToast('Configuration saved and recorded in audit history.');
+      });
+    })();
+  </script>
+
+
+</body></html>
