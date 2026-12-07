@@ -85,3 +85,15 @@ The Express API includes health and authentication endpoints, learner dashboard 
 ## Prototype limitations
 
 Application records are currently held in server memory rather than a persistent database, so they reset when the server restarts. Email verification and password-reset flows also need a production email provider. Add persistent storage, operational email delivery, and deployment-specific security controls before using this prototype with real users or data.
+
+## Project documentation
+
+1. **Project Initiation & Planning**
+2. [Requirement Analyses](https://app.notion.com/p/2-Requirement-Analyses-42d38280296480fd8024f523bd4178f7?pvs=21)
+3. [03. System Design & Architecture](https://app.notion.com/p/03-System-Design-Architecture-42e38280296480d3be88e67c2a72c14d?pvs=21)
+4. [04. Development & Implementation](https://app.notion.com/p/04-Development-Implementation-42e38280296480d581e9da5d564dc32f?pvs=21)
+5. [05. Testing & Quality Assurance (QA)](https://app.notion.com/p/05-Testing-Quality-Assurance-QA-42e38280296480769187f3a8b57a5877?pvs=21)
+6. [06. Deployment & Release](https://app.notion.com/p/06-Deployment-Release-42e382802964805fae72f05ade0cf0b9?pvs=21)
+7. [07. Training & Documentation Plan](https://app.notion.com/p/07-Training-Documentation-Plan-42e38280296480f986faecc504eb68a0?pvs=21)
+8. [08. Maintenance & Support Plan](https://app.notion.com/p/08-Maintenance-Support-Plan-42e38280296480db90aed1d1f52ec16d?pvs=21)
+9. [09. Project Closure & Handover Plan](https://app.notion.com/p/09-Project-Closure-Handover-Plan-42e382802964809b9042d095a9d43ea9?pvs=21)
