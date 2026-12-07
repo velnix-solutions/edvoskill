@@ -1,0 +1,768 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Learning Assistant — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .ai-ambient {
+      background:
+        radial-gradient(circle at 80% 15%, rgba(25, 198, 210, 0.12) 0%, transparent 45%),
+        radial-gradient(circle at 20% 85%, rgba(112, 71, 255, 0.14) 0%, transparent 50%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Left Student Portal Navigation Sidebar (Shared Shell from UI-008 to UI-011) -->
+    <aside id="app-sidebar" aria-label="Student portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <!-- Brand Area -->
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-on-surface-muted mt-0.5">Learning Platform</span>
+            </div>
+          </a>
+
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Main Navigation -->
+        <nav aria-label="Main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" title="Dashboard" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#continue-learning" title="My Courses" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">My Courses</span>
+          </a>
+          <a href="../edvoskill-course-discovery/EdvoSkillCourseDiscovery.html" title="Discover Courses" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">explore</span>
+            <span class="sidebar-text">Discover Courses</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#tasks" title="Assignments" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#tasks" title="Quizzes &amp; Assessments" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">fact_check</span>
+            <span class="sidebar-text">Quizzes &amp; Assessments</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#analytics" title="Learning Progress" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Learning Progress</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#live-classes" title="Live Classes" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">videocam</span>
+            <span class="sidebar-text">Live Classes</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#analytics" title="Certificates" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">workspace_premium</span>
+            <span class="sidebar-text">Certificates</span>
+          </a>
+          <a href="#ai-workspace" title="AI Learning Assistant" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-text">AI Learning Assistant</span>
+          </a>
+        </nav>
+
+        <!-- Secondary Navigation -->
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#notifications" title="Notifications" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+            <span class="sidebar-text">Notifications</span>
+          </a>
+          <a href="#help" title="Help &amp; Support" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+            <span class="sidebar-text">Help &amp; Support</span>
+          </a>
+          <a href="#settings" title="Settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-text">Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Student Profile Area -->
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/50 text-on-primary-container font-label text-label-lg flex items-center justify-center shrink-0">AJ</div>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Alex Johnson</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Student</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Portal Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Application Header -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="hover:text-on-surface">Student Portal</a> <span aria-hidden="true">/</span> <span class="text-highlight">AI Learning Assistant</span>
+            </nav>
+            <h1 class="font-headline text-headline-sm text-on-background">AI Learning Assistant</h1>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-sm order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search courses and study topics..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2 order-2 md:order-3">
+          <button id="open-history-drawer" type="button" class="xl:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+            <span class="hidden sm:inline">Chats</span>
+          </button>
+          <button id="open-context-drawer" type="button" class="xl:hidden inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+            <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">menu_book</span>
+            <span class="hidden sm:inline">Context</span>
+          </button>
+
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Student profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center">AJ</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted hidden sm:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Three-Section AI Workspace -->
+      <div class="flex-1 flex flex-col xl:flex-row min-h-0">
+
+        <!-- A. Conversation Sidebar — Left -->
+        <aside id="conversation-sidebar" aria-label="Your conversations" class="hidden xl:flex w-72 bg-surface border-r border-outline flex-col justify-between shrink-0">
+          <div class="p-4 flex flex-col gap-4">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-sm text-on-surface">Your Conversations</h2>
+            </div>
+
+            <button id="new-chat-btn" type="button" class="w-full px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight font-label text-label-lg inline-flex items-center justify-center gap-2 transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+              <span>New Chat</span>
+            </button>
+
+            <div class="relative">
+              <label for="conv-search" class="sr-only">Search conversations</label>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="conv-search" type="search" placeholder="Search conversations..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+            </div>
+
+            <!-- Conversation Groups -->
+            <div id="conv-list-container" class="flex flex-col gap-4">
+              <div class="conv-group flex flex-col gap-1">
+                <p class="font-label text-label-md text-on-surface-muted px-2">Today</p>
+                <button type="button" data-conv-title="Introduction to Database Normalization" aria-current="true" class="conv-row w-full px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-primary/50 text-left flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="font-label text-label-md text-on-surface truncate">Introduction to Database Normalization</span>
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0" aria-hidden="true">more_horiz</span>
+                </button>
+                <button type="button" data-conv-title="Understanding Neural Networks" class="conv-row w-full px-3 py-2 rounded-DEFAULT hover:bg-surface-card text-left flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="font-body text-body-sm text-on-surface-muted truncate">Understanding Neural Networks</span>
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+
+              <div class="conv-group flex flex-col gap-1">
+                <p class="font-label text-label-md text-on-surface-muted px-2">Yesterday</p>
+                <button type="button" data-conv-title="Python Functions Explained" class="conv-row w-full px-3 py-2 rounded-DEFAULT hover:bg-surface-card text-left flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="font-body text-body-sm text-on-surface-muted truncate">Python Functions Explained</span>
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0" aria-hidden="true">more_horiz</span>
+                </button>
+                <button type="button" data-conv-title="Software Engineering Revision" class="conv-row w-full px-3 py-2 rounded-DEFAULT hover:bg-surface-card text-left flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="font-body text-body-sm text-on-surface-muted truncate">Software Engineering Revision</span>
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+
+              <div class="conv-group flex flex-col gap-1">
+                <p class="font-label text-label-md text-on-surface-muted px-2">Previous 7 Days</p>
+                <button type="button" data-conv-title="Machine Learning Fundamentals" class="conv-row w-full px-3 py-2 rounded-DEFAULT hover:bg-surface-card text-left flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="font-body text-body-sm text-on-surface-muted truncate">Machine Learning Fundamentals</span>
+                  <span class="material-symbols-outlined text-[16px] text-on-surface-muted shrink-0" aria-hidden="true">more_horiz</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Empty Search / Empty History States -->
+            <div id="conv-empty-search" hidden class="p-4 rounded-md bg-surface-card border border-outline text-center flex flex-col items-center gap-2">
+              <span class="material-symbols-outlined text-[24px] text-on-surface-muted" aria-hidden="true">search_off</span>
+              <p class="font-label text-label-md text-on-surface">No matching conversations</p>
+            </div>
+            <div id="conv-empty-history" hidden class="p-4 rounded-md bg-surface-card border border-outline text-center flex flex-col items-center gap-2">
+              <span class="material-symbols-outlined text-[24px] text-highlight" aria-hidden="true">chat_bubble_outline</span>
+              <p class="font-label text-label-md text-on-surface">No conversations yet</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Start a new chat to ask questions about your courses.</p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- B. Main AI Chat Workspace — Center -->
+        <main id="ai-workspace" class="flex-1 min-w-0 flex flex-col justify-between bg-background ai-ambient">
+          <div id="ai-announcer" aria-live="polite" class="sr-only"></div>
+
+          <!-- State Preview Bar -->
+          <div class="px-4 sm:px-6 py-2.5 border-b border-outline-subtle bg-surface/80 flex flex-wrap items-center justify-between gap-2">
+            <span class="font-label text-label-md text-on-surface-muted">Assistant State:</span>
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview AI assistant states">
+              <button type="button" data-ai-state="active" aria-pressed="true" class="ai-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Active Chat</button>
+              <button type="button" data-ai-state="welcome" aria-pressed="false" class="ai-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Welcome</button>
+              <button type="button" data-ai-state="thinking" aria-pressed="false" class="ai-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">AI Thinking</button>
+              <button type="button" data-ai-state="retrieval-unavailable" aria-pressed="false" class="ai-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">No Retrieval</button>
+              <button type="button" data-ai-state="service-error" aria-pressed="false" class="ai-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Service Error</button>
+              <button type="button" data-ai-state="no-course" aria-pressed="false" class="ai-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">No Course</button>
+              <button type="button" data-ai-state="no-history" aria-pressed="false" class="ai-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">No History</button>
+            </div>
+          </div>
+
+          <!-- Chat Scrollable Area -->
+          <div class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-3xl w-full mx-auto">
+
+            <!-- Welcome / Empty Conversation State -->
+            <section id="ai-welcome-view" hidden class="flex flex-col items-center text-center gap-6 py-6">
+              <div class="w-16 h-16 rounded-xl bg-surface-card border border-primary/50 flex items-center justify-center">
+                <svg class="w-9 h-9" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                  <path d="M24 6L28.5 19.5L42 24L28.5 28.5L24 42L19.5 28.5L6 24L19.5 19.5L24 6Z" fill="#7047FF"></path>
+                  <circle cx="24" cy="24" r="5" fill="#19C6D2"></circle>
+                </svg>
+              </div>
+              <div class="flex flex-col gap-2 max-w-lg">
+                <h2 class="font-headline text-headline-lg-mobile sm:text-headline-md text-on-surface text-balance">Learn Smarter with Your AI Assistant.</h2>
+                <p class="font-body text-body-md text-on-surface-muted text-pretty">Ask questions, explore difficult concepts, and get help understanding your course materials.</p>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full text-left pt-2">
+                <button type="button" data-prompt="Explain a core concept from my current lesson in simple terms." class="prompt-card rounded-lg bg-surface-card border border-outline hover:border-primary p-5 flex flex-col gap-2 transition-colors duration-state-change cursor-pointer text-left">
+                  <span class="material-symbols-outlined text-[22px] text-highlight" aria-hidden="true">lightbulb</span>
+                  <p class="font-label text-label-lg text-on-surface">Explain a Concept</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Understand difficult topics through simple explanations.</p>
+                </button>
+                <button type="button" data-prompt="Summarize the key points from my current lesson into study notes." class="prompt-card rounded-lg bg-surface-card border border-outline hover:border-primary p-5 flex flex-col gap-2 transition-colors duration-state-change cursor-pointer text-left">
+                  <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">summarize</span>
+                  <p class="font-label text-label-lg text-on-surface">Summarize a Lesson</p>
+                  <p class="font-body text-body-sm text-on-surface-muted text-balance">Turn lengthy course content into clear study notes.</p>
+                </button>
+                <button type="button" data-prompt="Create 3 practice questions with explanations for Database Normalization." class="prompt-card rounded-lg bg-surface-card border border-outline hover:border-primary p-5 flex flex-col gap-2 transition-colors duration-state-change cursor-pointer text-left">
+                  <span class="material-symbols-outlined text-[22px] text-highlight" aria-hidden="true">quiz</span>
+                  <p class="font-label text-label-lg text-on-surface">Practice Questions</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Strengthen your understanding with practice questions.</p>
+                </button>
+                <button type="button" data-prompt="Help me review my enrolled course materials for Database Fundamentals." class="prompt-card rounded-lg bg-surface-card border border-outline hover:border-primary p-5 flex flex-col gap-2 transition-colors duration-state-change cursor-pointer text-left">
+                  <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">menu_book</span>
+                  <p class="font-label text-label-lg text-on-surface">Help with My Course</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Ask questions about your enrolled course materials.</p>
+                </button>
+              </div>
+            </section>
+
+            <!-- Active Conversation View -->
+            <section id="ai-active-chat" aria-label="Conversation messages" class="flex flex-col gap-6">
+
+              <!-- Knowledge Retrieval Unavailable Notice (shown in retrieval-unavailable state) -->
+              <div id="retrieval-warning" hidden class="rounded-md bg-surface-card border border-warning/60 p-4 flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-warning shrink-0 mt-0.5" aria-hidden="true">info</span>
+                <div>
+                  <p class="font-label text-label-lg text-on-surface">Course-specific sources unavailable</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">Lesson retrieval could not be reached for this reply. Verify details against your official course materials.</p>
+                </div>
+              </div>
+
+              <!-- AI Service Unavailable Error (shown in service-error state) -->
+              <div id="service-error-box" hidden class="rounded-lg bg-surface-card border border-error p-6 flex flex-col items-start gap-3">
+                <div class="flex items-center gap-2 text-error">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">cloud_off</span>
+                  <h2 class="font-label text-label-lg text-on-surface">AI Learning Assistant Unavailable</h2>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">We could not reach the AI service or your connection was interrupted. Your conversation history is preserved.</p>
+                <button type="button" data-ai-state="active" class="ai-state-pill px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Retry Connection</button>
+              </div>
+
+              <!-- Student Message -->
+              <div class="flex justify-end">
+                <div class="max-w-xl rounded-lg bg-primary-container border border-primary/50 px-5 py-3.5 flex flex-col gap-1">
+                  <span class="font-label text-label-md text-on-primary-container">You</span>
+                  <p class="font-body text-body-md text-on-primary-container">Can you explain database normalization with a practical example?</p>
+                </div>
+              </div>
+
+              <!-- AI Response -->
+              <article aria-label="AI assistant response" class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+                  <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">auto_awesome</span>
+                    <span class="font-label text-label-lg text-on-surface">EdvoSkill AI Assistant</span>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-md">AI-Generated Explanation</span>
+                </div>
+
+                <div class="flex flex-col gap-3 font-body text-body-sm text-on-surface">
+                  <p class="text-pretty">Database normalization is a process of organizing data in a database to reduce unnecessary duplication and improve data consistency.</p>
+                  <p class="text-pretty">For example, instead of storing a student&#39;s personal details repeatedly in every course enrollment record, you can keep student information in a separate <span class="font-label text-label-md text-secondary">Students</span> table and connect it to enrollments using a <span class="font-label text-label-md text-secondary">Student ID</span>.</p>
+
+                  <h3 class="font-label text-label-lg text-on-surface pt-1">Core Normal Forms</h3>
+                  <ol class="list-decimal pl-5 flex flex-col gap-1.5 text-on-surface-muted">
+                    <li><strong class="text-on-surface">First Normal Form (1NF):</strong> Ensure each column holds atomic values with no repeating groups.</li>
+                    <li><strong class="text-on-surface">Second Normal Form (2NF):</strong> Remove partial dependencies so non-key attributes depend on the full primary key.</li>
+                    <li><strong class="text-on-surface">Third Normal Form (3NF):</strong> Eliminate transitive dependencies between non-key columns.</li>
+                  </ol>
+
+                  <!-- Comparison Table -->
+                  <div class="overflow-x-auto rounded-md border border-outline mt-1">
+                    <table class="w-full text-left border-collapse">
+                      <thead class="bg-surface-elevated border-b border-outline">
+                        <tr>
+                          <th class="px-3.5 py-2 font-label text-label-md text-on-surface">Table</th>
+                          <th class="px-3.5 py-2 font-label text-label-md text-on-surface">Stored Columns</th>
+                          <th class="px-3.5 py-2 font-label text-label-md text-on-surface">Purpose</th>
+                        </tr>
+                      </thead>
+                      <tbody class="divide-y divide-outline-subtle">
+                        <tr>
+                          <td class="px-3.5 py-2 font-label text-label-md text-secondary">Students</td>
+                          <td class="px-3.5 py-2 text-on-surface-muted">student_id, full_name, email</td>
+                          <td class="px-3.5 py-2 text-on-surface-muted">Single source of student identity</td>
+                        </tr>
+                        <tr>
+                          <td class="px-3.5 py-2 font-label text-label-md text-secondary">Enrollments</td>
+                          <td class="px-3.5 py-2 text-on-surface-muted">enrollment_id, student_id, course_id</td>
+                          <td class="px-3.5 py-2 text-on-surface-muted">Links students to courses without duplication</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Supporting Course References -->
+                <div id="source-references-box" class="rounded-md bg-surface-elevated border border-outline-subtle p-4 flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5 min-w-0">
+                    <span class="material-symbols-outlined text-[18px] text-secondary shrink-0 mt-0.5" aria-hidden="true">menu_book</span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-md text-on-surface">Course Reference • Introduction to Database Systems</p>
+                      <p class="font-body text-body-sm text-on-surface-muted">Database Fundamentals → Database Normalization (Section 2.3 • Page 14)</p>
+                    </div>
+                  </div>
+                  <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline hover:border-secondary text-secondary font-label text-label-md shrink-0">Open Lesson</a>
+                </div>
+
+                <!-- Message Actions -->
+                <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-outline-subtle">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="copy-response-btn" type="button" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-outline hover:border-primary text-on-surface-muted hover:text-on-surface font-label text-label-md inline-flex items-center gap-1 cursor-pointer">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">content_copy</span>
+                      <span id="copy-label">Copy</span>
+                    </button>
+                    <button type="button" class="px-2.5 py-1 rounded-DEFAULT bg-surface-elevated border border-outline hover:border-primary text-on-surface-muted hover:text-on-surface font-label text-label-md inline-flex items-center gap-1 cursor-pointer">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">refresh</span>
+                      <span>Regenerate</span>
+                    </button>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button type="button" aria-label="Mark response helpful" class="feedback-btn inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:text-secondary cursor-pointer">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_up</span>
+                    </button>
+                    <button type="button" aria-label="Mark response not helpful" class="feedback-btn inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted hover:text-error cursor-pointer">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">thumb_down</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- AI Thinking Indicator (shown in thinking state) -->
+              <div id="ai-thinking-indicator" hidden class="rounded-lg bg-surface-card border border-primary/40 p-5 flex items-center gap-3">
+                <span class="material-symbols-outlined text-[22px] text-highlight animate-spin" aria-hidden="true">progress_activity</span>
+                <p class="font-label text-label-lg text-on-surface">EdvoSkill AI Assistant is reviewing your course context...</p>
+              </div>
+
+            </section>
+          </div>
+
+          <!-- 5. Fixed-Bottom Message Composer -->
+          <div class="sticky bottom-0 z-20 bg-surface/95 border-t border-outline px-4 sm:px-6 py-4">
+            <div class="max-w-3xl mx-auto flex flex-col gap-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span id="composer-context-chip" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">menu_book</span>
+                  <span>Context: Introduction to Database Systems • Database Normalization</span>
+                </span>
+                <span class="hidden sm:inline font-label text-label-md text-on-surface-muted">Enter to send • Shift+Enter for new line</span>
+              </div>
+
+              <div class="flex items-end gap-2.5 rounded-lg bg-surface-card border border-outline p-2.5 focus-within:border-primary">
+                <label for="ai-composer-input" class="sr-only">Ask anything about your learning</label>
+                <textarea id="ai-composer-input" rows="2" placeholder="Ask anything about your learning..." class="flex-1 bg-transparent border-0 text-on-surface placeholder:text-on-surface-muted/70 focus:ring-0 focus:outline-none font-body text-body-sm resize-none"></textarea>
+                <button id="send-message-btn" type="button" disabled class="px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface-muted font-label text-label-lg inline-flex items-center gap-1.5 shrink-0 cursor-not-allowed transition-colors duration-state-change">
+                  <span>Send</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                </button>
+              </div>
+
+              <p class="font-body text-body-sm text-on-surface-muted text-center">AI responses can contain mistakes. Verify important information with your course materials or instructor.</p>
+            </div>
+          </div>
+        </main>
+
+        <!-- C. Course Context Panel — Right -->
+        <aside id="course-context-panel" aria-label="Current learning context" class="hidden xl:flex w-80 bg-surface border-l border-outline flex-col gap-5 p-4 shrink-0">
+          <!-- Active Course Context -->
+          <div id="context-active-view" class="flex flex-col gap-5">
+            <div class="rounded-lg bg-surface-card border border-outline overflow-hidden flex flex-col">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDCk923KnDgtoCHboQlEnoJhxE9oaBCmkTUHP6EeFyyCDOmh_DdI45vaouc5aDGsjkjCb7XG1m2IqLJWC009QGuE2WRt1zhMMUVkJK3C2mscKk4fqcjznWjyE3-KncHukazIWLD9yu5_c3uTrrHSzsCcc2lP5lMehnlPNVzwMvtfNraCF-FZc5-m5d_5V3SsMV0V4p-EilE_T_wreR_a-UtBJIyjmA2QwnfwKPTajq31RHirYNi_jvcq4Ua1IWcJg" alt="Introduction to Database Systems thumbnail" class="w-full h-32 object-cover border-b border-outline-subtle">
+              <div class="p-4 flex flex-col gap-2.5">
+                <span class="font-label text-label-md text-highlight">Current Learning Context</span>
+                <h2 class="font-label text-label-lg text-on-surface">Introduction to Database Systems</h2>
+                <p class="font-body text-body-sm text-on-surface-muted">Module: Database Fundamentals</p>
+                <p class="font-body text-body-sm text-on-surface-muted">Lesson: Database Normalization</p>
+                <div class="pt-1 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between font-label text-label-md">
+                    <span class="text-on-surface-muted">Course Progress</span>
+                    <span class="text-secondary tabular-nums">64%</span>
+                  </div>
+                  <div class="w-full h-1.5 rounded-full bg-surface-elevated overflow-hidden">
+                    <div class="h-full bg-secondary rounded-full" style="width: 64%;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Learning Resources -->
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-3">
+              <h3 class="font-label text-label-lg text-on-surface">Learning Resources</h3>
+              <ul class="flex flex-col gap-2">
+                <li>
+                  <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="p-2.5 rounded-DEFAULT bg-surface-elevated border border-outline-subtle hover:border-secondary flex items-center gap-2.5 font-body text-body-sm text-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-secondary shrink-0" aria-hidden="true">picture_as_pdf</span>
+                    <span class="truncate">Normalization Rules PDF</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="p-2.5 rounded-DEFAULT bg-surface-elevated border border-outline-subtle hover:border-secondary flex items-center gap-2.5 font-body text-body-sm text-on-surface">
+                    <span class="material-symbols-outlined text-[18px] text-highlight shrink-0" aria-hidden="true">schema</span>
+                    <span class="truncate">ER Diagram &amp; Schema Examples</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Quick Learning Tools -->
+            <div class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-2.5">
+              <h3 class="font-label text-label-lg text-on-surface">Quick Learning Tools</h3>
+              <button type="button" data-prompt="Explain Database Normalization from my current lesson." class="prompt-card w-full px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-outline-subtle hover:border-primary text-left font-label text-label-md text-on-surface cursor-pointer">Explain this lesson</button>
+              <button type="button" data-prompt="Summarize the key concepts of Database Normalization." class="prompt-card w-full px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-outline-subtle hover:border-primary text-left font-label text-label-md text-on-surface cursor-pointer">Summarize current topic</button>
+              <button type="button" data-prompt="Generate 3 practice questions on 1NF, 2NF, and 3NF." class="prompt-card w-full px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-outline-subtle hover:border-primary text-left font-label text-label-md text-on-surface cursor-pointer">Generate practice questions</button>
+              <button type="button" data-prompt="Help me review key concepts for Database Fundamentals." class="prompt-card w-full px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-outline-subtle hover:border-primary text-left font-label text-label-md text-on-surface cursor-pointer">Review key concepts</button>
+            </div>
+          </div>
+
+          <!-- No Course Selected Empty State -->
+          <div id="context-empty-view" hidden class="rounded-lg bg-surface-card border border-outline p-6 text-center flex flex-col items-center gap-3">
+            <span class="material-symbols-outlined text-[32px] text-highlight" aria-hidden="true">library_books</span>
+            <h2 class="font-title text-title-md text-on-surface">No Course Selected</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">Select an enrolled course to ground AI responses in your lesson materials.</p>
+            <a href="../edvoskill-course-discovery/EdvoSkillCourseDiscovery.html" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md">Select Enrolled Course</a>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var announcer = document.getElementById('ai-announcer');
+
+      // Mobile portal sidebar
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openMobileBtn = document.getElementById('open-mobile-sidebar');
+      var closeMobileBtn = document.getElementById('close-mobile-sidebar');
+      var collapseBtn = document.getElementById('collapse-sidebar-btn');
+      var collapseIcon = document.getElementById('collapse-icon');
+      var sidebarTexts = document.querySelectorAll('.sidebar-text');
+
+      if (openMobileBtn) openMobileBtn.addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      if (closeMobileBtn) closeMobileBtn.addEventListener('click', function () {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      });
+      if (backdrop) backdrop.addEventListener('click', function () {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      });
+
+      var collapsed = false;
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-64', !collapsed);
+          sidebar.classList.toggle('w-20', collapsed);
+          sidebarTexts.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+          collapseIcon.textContent = collapsed ? 'chevron_right' : 'chevron_left';
+        });
+      }
+
+      // Composer enable/disable & auto-expand
+      var composer = document.getElementById('ai-composer-input');
+      var sendBtn = document.getElementById('send-message-btn');
+      function updateSendBtn() {
+        var hasText = composer.value.trim().length > 0;
+        sendBtn.disabled = !hasText;
+        sendBtn.classList.toggle('bg-primary', hasText);
+        sendBtn.classList.toggle('text-on-primary', hasText);
+        sendBtn.classList.toggle('cursor-pointer', hasText);
+        sendBtn.classList.toggle('bg-surface-elevated', !hasText);
+        sendBtn.classList.toggle('text-on-surface-muted', !hasText);
+        sendBtn.classList.toggle('cursor-not-allowed', !hasText);
+      }
+      if (composer) {
+        composer.addEventListener('input', updateSendBtn);
+      }
+
+      // Suggested prompt cards populate composer
+      document.querySelectorAll('.prompt-card').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          composer.value = btn.getAttribute('data-prompt') || '';
+          updateSendBtn();
+          composer.focus();
+          announcer.textContent = 'Prompt inserted into message composer.';
+        });
+      });
+
+      // Conversation Search
+      var convSearch = document.getElementById('conv-search');
+      var convRows = document.querySelectorAll('.conv-row');
+      var convEmptySearch = document.getElementById('conv-empty-search');
+      if (convSearch) {
+        convSearch.addEventListener('input', function () {
+          var q = convSearch.value.trim().toLowerCase();
+          var visible = 0;
+          convRows.forEach(function (row) {
+            var match = row.getAttribute('data-conv-title').toLowerCase().indexOf(q) !== -1;
+            row.hidden = !match;
+            if (match) visible++;
+          });
+          convEmptySearch.hidden = visible > 0;
+        });
+      }
+
+      // Copy response
+      var copyBtn = document.getElementById('copy-response-btn');
+      var copyLabel = document.getElementById('copy-label');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          copyLabel.textContent = 'Copied';
+          announcer.textContent = 'AI response copied.';
+        });
+      }
+
+      // AI State Switcher
+      var statePills = document.querySelectorAll('.ai-state-pill');
+      var welcomeView = document.getElementById('ai-welcome-view');
+      var activeChat = document.getElementById('ai-active-chat');
+      var thinkingBox = document.getElementById('ai-thinking-indicator');
+      var retrievalWarn = document.getElementById('retrieval-warning');
+      var serviceErr = document.getElementById('service-error-box');
+      var sourceRefBox = document.getElementById('source-references-box');
+      var contextActive = document.getElementById('context-active-view');
+      var contextEmpty = document.getElementById('context-empty-view');
+      var composerChip = document.getElementById('composer-context-chip');
+      var convList = document.getElementById('conv-list-container');
+      var convEmptyHist = document.getElementById('conv-empty-history');
+
+      function applyAIState(state) {
+        statePills.forEach(function (pill) {
+          var active = pill.getAttribute('data-ai-state') === state;
+          pill.setAttribute('aria-pressed', String(active));
+          pill.classList.toggle('bg-primary', active);
+          pill.classList.toggle('text-on-primary', active);
+          pill.classList.toggle('bg-surface-card', !active);
+          pill.classList.toggle('border', !active);
+          pill.classList.toggle('border-outline', !active);
+          pill.classList.toggle('text-on-surface-muted', !active);
+        });
+
+        welcomeView.hidden = state !== 'welcome';
+        activeChat.hidden = state === 'welcome';
+        thinkingBox.hidden = state !== 'thinking';
+        retrievalWarn.hidden = state !== 'retrieval-unavailable';
+        serviceErr.hidden = state !== 'service-error';
+        sourceRefBox.hidden = state === 'retrieval-unavailable' || state === 'service-error';
+
+        contextActive.hidden = state === 'no-course';
+        contextEmpty.hidden = state !== 'no-course';
+        composerChip.hidden = state === 'no-course';
+
+        convList.hidden = state === 'no-history';
+        convEmptyHist.hidden = state !== 'no-history';
+        announcer.textContent = 'Assistant state changed to ' + state;
+      }
+
+      statePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          applyAIState(pill.getAttribute('data-ai-state'));
+        });
+      });
+
+      var newChatBtn = document.getElementById('new-chat-btn');
+      if (newChatBtn) {
+        newChatBtn.addEventListener('click', function () { applyAIState('welcome'); });
+      }
+    })();
+  </script>
+
+
+</body></html>
