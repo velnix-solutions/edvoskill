@@ -1,0 +1,943 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support Management — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Administration Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Administration portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-secondary mt-0.5">Administration</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Administration main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-admin-dashboard/EdvoSkillAdminDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <span class="sidebar-text">Admin Dashboard</span>
+          </a>
+          <a href="../edvoskill-user-management/EdvoSkillUserManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">manage_accounts</span>
+            <span class="sidebar-text">User Management</span>
+          </a>
+          <a href="../edvoskill-institution-management/EdvoSkillInstitutionManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">apartment</span>
+            <span class="sidebar-text">Institution Management</span>
+          </a>
+          <a href="../edvoskill-program-management/EdvoSkillProgramManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">school</span>
+            <span class="sidebar-text">Program Management</span>
+          </a>
+          <a href="../edvoskill-platform-analytics/EdvoSkillPlatformAnalytics.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Platform Analytics</span>
+          </a>
+          <a href="../edvoskill-payment-management/EdvoSkillPaymentManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">payments</span>
+            <span class="sidebar-text">Payment Management</span>
+          </a>
+          <a href="#support-management" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">support_agent</span>
+            <span class="sidebar-text">Support Management</span>
+          </a>
+          <a href="#system-settings" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">tune</span>
+            <span class="sidebar-text">System Settings</span>
+          </a>
+          <a href="#audit-logs" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span class="sidebar-text">Audit Logs</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#help-docs" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">Help &amp; Documentation</span>
+          </a>
+          <a href="#admin-profile" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">person</span>
+            <span class="sidebar-text">Administrator Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <span class="w-9 h-9 rounded-full bg-primary/20 border border-primary/50 text-highlight font-label text-label-md inline-flex items-center justify-center shrink-0">MV</span>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Marcus Vance</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Platform Admin</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-admin-dashboard/EdvoSkillAdminDashboard.html" class="hover:text-on-surface">Administration Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Support Management</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Support Management</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search tickets by ID, subject, or requester..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Administrator profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary/20 text-highlight font-label text-label-sm inline-flex items-center justify-center">MV</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">M. Vance</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="support-management" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- Workspace State Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-label text-label-md text-on-surface-muted">Workspace View:</span>
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-surface-elevated text-highlight border border-outline">Prototype Sample Data</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Support workspace states">
+            <button type="button" data-sup-state="default" aria-pressed="true" class="sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Ticket Queue</button>
+            <button type="button" data-sup-state="details" aria-pressed="false" class="sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Conversation</button>
+            <button type="button" data-sup-state="create" aria-pressed="false" class="sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Create Ticket</button>
+            <button type="button" data-sup-state="team" aria-pressed="false" class="sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Team &amp; SLA</button>
+            <button type="button" data-sup-state="empty" aria-pressed="false" class="sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Empty</button>
+            <button type="button" data-sup-state="loading" aria-pressed="false" class="sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-sup-state="error" aria-pressed="false" class="sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Error</button>
+            <button type="button" data-sup-state="denied" aria-pressed="false" class="sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Restricted</button>
+          </div>
+        </div>
+
+        <!-- Toast Banner -->
+        <div id="sup-toast" hidden role="status" class="rounded-md bg-surface-elevated border border-secondary/40 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">check_circle</span>
+            <p id="sup-toast-text" class="font-body text-body-sm text-on-surface">Support action recorded.</p>
+          </div>
+          <button type="button" id="sup-toast-close" aria-label="Dismiss message" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Loading Skeleton State -->
+        <section id="sup-loading-view" hidden aria-label="Loading support tickets" class="flex flex-col gap-5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+          </div>
+          <div class="h-96 rounded-lg bg-surface-card border border-outline animate-pulse"></div>
+        </section>
+
+        <!-- Error State -->
+        <section id="sup-error-view" hidden aria-label="Support service error" class="rounded-lg bg-surface-card border border-error/40 p-8 flex flex-col items-center text-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-error/15 text-error inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_off</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Support Queue</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md">A network or backend error prevented retrieving support ticket records.</p>
+          <button type="button" data-sup-state="default" class="sup-state-pill px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Retry Request</button>
+        </section>
+
+        <!-- Permission Denied State -->
+        <section id="sup-denied-view" hidden aria-label="Restricted support access" class="rounded-lg bg-surface-card border border-warning/40 p-8 flex flex-col items-center text-center gap-3">
+          <span class="w-12 h-12 rounded-full bg-warning/15 text-warning inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">lock</span>
+          </span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Support Access Restricted</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md">Your administrator role does not permit viewing user support conversations or managing ticket escalations.</p>
+          <button type="button" data-sup-state="default" class="sup-state-pill px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-lg cursor-pointer">Return to Queue</button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: SUPPORT TICKET QUEUE                              -->
+        <!-- ========================================================= -->
+        <div id="sup-main-view" class="flex flex-col gap-6">
+
+          <!-- Page Header -->
+          <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background">Support Management</h1>
+                <span class="px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary font-label text-label-sm tabular-nums">12 Unread Requests</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface-muted max-w-2xl">Manage user inquiries, resolve platform issues, coordinate support teams, and monitor service quality across EdvoSkill.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" id="sup-refresh-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+                <span>Refresh</span>
+              </button>
+              <button type="button" id="sup-export-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+                <span>Export Report</span>
+              </button>
+              <button type="button" data-sup-state="create" class="sup-state-pill inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary hover:bg-primary/90 text-on-primary font-label text-label-lg cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                <span>Create Ticket</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Six Support KPI Cards -->
+          <section aria-label="Support overview metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-stretch">
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Total Tickets</span>
+                <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">confirmation_number</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">1,482</p>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Last 30 days</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Open Tickets</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">inbox</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">64</p>
+              <p class="font-body text-body-sm text-secondary tabular-nums">Awaiting resolution</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Unassigned</span>
+                <span class="material-symbols-outlined text-[18px] text-warning" aria-hidden="true">person_off</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">12</p>
+              <p class="font-body text-body-sm text-warning tabular-nums">Needs agent routing</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">In Progress</span>
+                <span class="material-symbols-outlined text-[18px] text-highlight" aria-hidden="true">pending_actions</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">29</p>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Active investigation</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Resolved</span>
+                <span class="material-symbols-outlined text-[18px] text-success" aria-hidden="true">task_alt</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">1,377</p>
+              <p class="font-body text-body-sm text-success tabular-nums">92.9% resolution rate</p>
+            </article>
+
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex flex-col justify-between gap-2 h-full">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-label text-label-md text-on-surface-muted">Avg Resolution</span>
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">timer</span>
+              </div>
+              <p class="font-headline text-headline-md text-on-surface tabular-nums">4.6 hrs</p>
+              <p class="font-body text-body-sm text-on-surface-muted tabular-nums">Created to resolved</p>
+            </article>
+          </section>
+
+          <!-- Support Ticket Directory Card -->
+          <section class="rounded-lg bg-surface-card border border-outline overflow-hidden flex flex-col">
+            <!-- Status Tabs -->
+            <div class="border-b border-outline px-4 sm:px-5 pt-3 flex items-center gap-1 overflow-x-auto" role="tablist" aria-label="Ticket status filters">
+              <button type="button" role="tab" aria-selected="true" data-t-tab="all" class="sup-tab px-3.5 py-2.5 border-b-2 border-primary text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">All Tickets <span class="text-on-surface-muted tabular-nums ml-1">(1,482)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-t-tab="New" class="sup-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">New <span class="tabular-nums ml-1">(12)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-t-tab="Open" class="sup-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Open <span class="tabular-nums ml-1">(64)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-t-tab="In Progress" class="sup-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">In Progress <span class="tabular-nums ml-1">(29)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-t-tab="Waiting for User" class="sup-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Waiting for User <span class="tabular-nums ml-1">(18)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-t-tab="Escalated" class="sup-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Escalated <span class="tabular-nums ml-1">(5)</span></button>
+              <button type="button" role="tab" aria-selected="false" data-t-tab="Resolved" class="sup-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-lg whitespace-nowrap cursor-pointer">Resolved <span class="tabular-nums ml-1">(1,377)</span></button>
+            </div>
+
+            <!-- Search & Filters -->
+            <div class="p-4 sm:p-5 border-b border-outline flex flex-wrap items-center gap-3">
+              <div class="relative flex-1 min-w-[220px]">
+                <label for="sup-search" class="sr-only">Search tickets</label>
+                <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+                <input id="sup-search" type="search" placeholder="Search by ticket ID, subject, user, or institution..." class="w-full pl-9 pr-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+              </div>
+              <select id="sup-cat-filter" aria-label="Filter by category" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <option value="all">All Categories</option>
+                <option value="Account &amp; Auth">Account &amp; Auth</option>
+                <option value="Courses &amp; Learning">Courses &amp; Learning</option>
+                <option value="Payments &amp; Billing">Payments &amp; Billing</option>
+                <option value="Technical Issues">Technical Issues</option>
+                <option value="Live Classroom">Live Classroom</option>
+              </select>
+              <select id="sup-prio-filter" aria-label="Filter by priority" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                <option value="all">All Priorities</option>
+                <option value="Urgent">Urgent</option>
+                <option value="High">High</option>
+                <option value="Normal">Normal</option>
+                <option value="Low">Low</option>
+              </select>
+              <button type="button" id="sup-clear-btn" class="px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Clear Filters</button>
+            </div>
+
+            <!-- Bulk Selection Bar -->
+            <div id="sup-bulk-bar" hidden class="bg-primary/15 border-b border-primary/40 px-4 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              <span id="sup-bulk-count" class="font-label text-label-lg text-on-surface tabular-nums">0 ticket(s) selected</span>
+              <div class="flex flex-wrap items-center gap-2">
+                <button type="button" data-sup-modal="Assign Selected Tickets" class="sup-modal-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">Assign Agent</button>
+                <button type="button" data-sup-modal="Change Priority for Selected" class="sup-modal-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">Change Priority</button>
+              </div>
+            </div>
+
+            <!-- Empty State -->
+            <div id="sup-empty-state" hidden class="p-10 flex flex-col items-center text-center gap-3">
+              <span class="w-12 h-12 rounded-full bg-surface-elevated text-on-surface-muted inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">support_agent</span>
+              </span>
+              <h2 class="font-headline text-headline-sm text-on-surface">No Support Tickets Found</h2>
+              <p class="font-body text-body-sm text-on-surface-muted max-w-md">Clear active search or filter criteria, or create a new support ticket.</p>
+            </div>
+
+            <!-- Ticket Table -->
+            <div id="sup-table-wrap" class="hidden lg:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface/40">
+                    <th scope="col" class="py-3 px-4 w-10"><input id="select-all-tix" type="checkbox" aria-label="Select all tickets" class="rounded text-primary"></th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Ticket ID</th>
+                    <th scope="col" class="py-3 px-4 min-w-[260px] font-label text-label-md text-on-surface-muted">Subject</th>
+                    <th scope="col" class="py-3 px-4 min-w-[170px] font-label text-label-md text-on-surface-muted">Requester</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Category</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Priority</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Assigned To</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Status</th>
+                    <th scope="col" class="py-3 px-5 min-w-[110px] text-right font-label text-label-md text-on-surface-muted">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="sup-tbody" class="divide-y divide-outline-subtle"></tbody>
+              </table>
+            </div>
+
+            <div id="sup-mobile-cards" class="lg:hidden p-4 flex flex-col gap-3"></div>
+
+            <!-- Pagination Footer -->
+            <div class="px-4 sm:px-5 py-3 border-t border-outline flex flex-wrap items-center justify-between gap-3 bg-surface/30">
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums">Showing 1–6 of 1,482 tickets</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" disabled class="px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface-muted font-label text-label-sm cursor-not-allowed">Previous</button>
+                <button type="button" class="px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-sm tabular-nums cursor-pointer">1</button>
+                <button type="button" class="px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface font-label text-label-sm tabular-nums cursor-pointer">2</button>
+                <button type="button" class="px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface font-label text-label-sm cursor-pointer">Next</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: THREE-COLUMN TICKET CONVERSATION WORKSPACE        -->
+        <!-- ========================================================= -->
+        <section id="sup-details-view" hidden aria-label="Ticket conversation workspace" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Left Panel: Ticket Navigation -->
+          <aside class="lg:col-span-3 rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-3">
+            <button type="button" data-sup-state="default" class="sup-state-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface border border-outline text-on-surface font-label text-label-md cursor-pointer self-start">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>Back to Queue</span>
+            </button>
+            <div class="pt-2 border-t border-outline-subtle flex flex-col gap-1.5">
+              <span id="det-tix-id" class="font-label text-label-sm text-highlight tabular-nums">TKT-4821</span>
+              <h1 id="det-tix-subject" class="font-title text-title-md text-on-surface">WebRTC audio drop</h1>
+              <p id="det-tix-req" class="font-body text-body-sm text-on-surface-muted">Dr. Elena Ross · Instructor</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span id="det-tix-status" class="px-2.5 py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm">Escalated</span>
+              <span id="det-tix-prio" class="px-2.5 py-0.5 rounded-full bg-error/10 border border-error/25 text-error font-label text-label-sm">Urgent</span>
+            </div>
+          </aside>
+
+          <!-- Center Panel: Conversation & Composer -->
+          <div class="lg:col-span-6 rounded-lg bg-surface-card border border-outline flex flex-col overflow-hidden">
+            <div class="p-4 border-b border-outline flex items-center justify-between gap-2">
+              <h2 class="font-headline text-headline-sm text-on-surface">Conversation History</h2>
+              <span class="font-body text-body-sm text-on-surface-muted">Chronological</span>
+            </div>
+            <div id="sup-thread" class="p-4 flex flex-col gap-3">
+              <!-- Requester Message -->
+              <article class="rounded-md bg-surface border border-outline p-3.5 flex flex-col gap-1.5">
+                <div class="flex justify-between font-label text-label-sm">
+                  <span class="text-on-surface">Dr. Elena Ross (Requester)</span>
+                  <span class="text-on-surface-muted tabular-nums">Dec 6 · 08:14 UTC</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface-muted">Audio intermittently disconnects for 14 students during the Distributed Systems live session when screen sharing is active.</p>
+              </article>
+              <!-- Internal Note -->
+              <article class="rounded-md bg-warning/10 border border-warning/30 p-3.5 flex flex-col gap-1.5">
+                <div class="flex justify-between font-label text-label-sm">
+                  <span class="text-warning">Internal Note — Not Visible to Requester</span>
+                  <span class="text-on-surface-muted tabular-nums">Dec 6 · 08:29 UTC</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface">Escalated to Media Infrastructure Specialist. Session ID SES-9921 attached for review.</p>
+              </article>
+              <!-- Agent Public Reply -->
+              <article class="rounded-md bg-primary/15 border border-primary/40 p-3.5 flex flex-col gap-1.5">
+                <div class="flex justify-between font-label text-label-sm">
+                  <span class="text-highlight">Marcus Vance (Support Agent · Public Reply)</span>
+                  <span class="text-on-surface-muted tabular-nums">Dec 6 · 08:35 UTC</span>
+                </div>
+                <p class="font-body text-body-sm text-on-surface">Thank you, Dr. Ross. Our specialist team is inspecting session SES-9921 diagnostics and will update you shortly.</p>
+              </article>
+            </div>
+
+            <!-- Composer -->
+            <form id="sup-composer-form" class="p-4 border-t border-outline bg-surface/40 flex flex-col gap-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2" role="group" aria-label="Reply mode">
+                  <button type="button" data-mode="public" aria-pressed="true" class="comp-mode-btn px-3 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-sm cursor-pointer">Public Reply</button>
+                  <button type="button" data-mode="internal" aria-pressed="false" class="comp-mode-btn px-3 py-1 rounded-DEFAULT bg-surface-card border border-outline text-warning font-label text-label-sm cursor-pointer">Internal Note</button>
+                </div>
+                <select id="sup-template" aria-label="Insert saved reply" class="px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+                  <option value>Insert Saved Reply...</option>
+                  <option value="We are investigating this issue and will share an update within 2 hours.">Investigating Update</option>
+                  <option value="This issue has been resolved. Please verify and let us know if anything persists.">Resolution Verification</option>
+                </select>
+              </div>
+              <label for="sup-reply-box" class="sr-only">Message</label>
+              <textarea id="sup-reply-box" rows="3" required placeholder="Write a public reply visible to the requester..." class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm"></textarea>
+              <div class="flex justify-end gap-2">
+                <button type="submit" id="sup-send-btn" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Send Public Reply</button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Panel: Ticket & Requester Info -->
+          <aside class="lg:col-span-3 rounded-lg bg-surface-card border border-outline p-4 flex flex-col gap-4">
+            <h2 class="font-headline text-headline-sm text-on-surface">Ticket Information</h2>
+            <div class="flex flex-col gap-2 font-body text-body-sm">
+              <div class="flex justify-between"><span class="text-on-surface-muted">Category</span><span class="text-on-surface">Live Classroom</span></div>
+              <div class="flex justify-between"><span class="text-on-surface-muted">Assigned Agent</span><span class="text-on-surface">Marcus Vance</span></div>
+              <div class="flex justify-between"><span class="text-on-surface-muted">Institution</span><span class="text-on-surface">Northbridge Academy</span></div>
+              <div class="flex justify-between"><span class="text-on-surface-muted">Created</span><span class="text-on-surface-muted tabular-nums">Dec 6, 08:14</span></div>
+            </div>
+            <div class="pt-3 border-t border-outline-subtle flex flex-col gap-2">
+              <button type="button" data-sup-modal="Assign Support Agent" class="sup-modal-btn w-full px-3 py-2 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Assign Agent</button>
+              <button type="button" data-sup-modal="Escalate Ticket" class="sup-modal-btn w-full px-3 py-2 rounded-DEFAULT bg-warning/15 border border-warning/40 text-warning font-label text-label-md cursor-pointer">Escalate Ticket</button>
+              <button type="button" data-sup-modal="Resolve Ticket" class="sup-modal-btn w-full px-3 py-2 rounded-DEFAULT bg-success/15 border border-success/40 text-success font-label text-label-md cursor-pointer">Mark Resolved</button>
+            </div>
+          </aside>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: CREATE SUPPORT TICKET FORM                        -->
+        <!-- ========================================================= -->
+        <section id="sup-create-view" hidden aria-label="Create support ticket" class="flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <button type="button" data-sup-state="default" class="sup-state-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>Queue</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-background">Create Support Ticket</h1>
+              <p class="font-body text-body-sm text-on-surface-muted">Log a support request linked to an existing EdvoSkill account.</p>
+            </div>
+          </div>
+
+          <form id="sup-create-form" class="rounded-lg bg-surface-card border border-outline p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-4xl">
+            <div class="flex flex-col gap-1.5">
+              <label for="c-req" class="font-label text-label-md text-on-surface">Requester Account <span class="text-error">*</span></label>
+              <input id="c-req" type="text" required placeholder="Search user by name or email..." class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+            </div>
+            <div class="flex flex-col gap-1.5">
+              <label for="c-cat" class="font-label text-label-md text-on-surface">Category</label>
+              <select id="c-cat" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+                <option>Account &amp; Auth</option>
+                <option>Courses &amp; Learning</option>
+                <option>Payments &amp; Billing</option>
+                <option>Technical Issues</option>
+                <option>Live Classroom</option>
+              </select>
+            </div>
+            <div class="flex flex-col gap-1.5 sm:col-span-2">
+              <label for="c-subj" class="font-label text-label-md text-on-surface">Subject <span class="text-error">*</span></label>
+              <input id="c-subj" type="text" required placeholder="Brief summary of the issue" class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+            </div>
+            <div class="flex flex-col gap-1.5 sm:col-span-2">
+              <label for="c-desc" class="font-label text-label-md text-on-surface">Description <span class="text-error">*</span></label>
+              <textarea id="c-desc" rows="3" required placeholder="Include steps, affected course/transaction ID, and context..." class="px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm"></textarea>
+            </div>
+            <div class="sm:col-span-2 flex justify-end gap-2 pt-2">
+              <button type="button" data-sup-state="default" class="sup-state-pill px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+              <button type="submit" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Create Ticket</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 4: SUPPORT TEAM PERFORMANCE & SLA MONITORING         -->
+        <!-- ========================================================= -->
+        <section id="sup-team-view" hidden aria-label="Support team performance and SLA monitoring" class="flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <button type="button" data-sup-state="default" class="sup-state-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>Queue</span>
+            </button>
+            <div>
+              <h1 class="font-headline text-headline-md text-on-background">Support Team Performance &amp; SLA</h1>
+              <p class="font-body text-body-sm text-on-surface-muted">Agent workload distribution and configured SLA response deadlines (sample data).</p>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-surface-card border border-outline overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-outline bg-surface/40">
+                  <th scope="col" class="py-3 px-4 min-w-[170px] font-label text-label-md text-on-surface-muted">Support Agent</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Assigned</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Open</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Resolved</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Avg First Response</th>
+                  <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Avg Resolution</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                <tr>
+                  <td class="py-3.5 px-4 text-on-surface font-label">Marcus Vance</td>
+                  <td class="py-3.5 px-4 text-on-surface tabular-nums">312</td>
+                  <td class="py-3.5 px-4 text-secondary tabular-nums">14</td>
+                  <td class="py-3.5 px-4 text-success tabular-nums">298</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">24m</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">4.1 hrs</td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-4 text-on-surface font-label">Hannah Brooks</td>
+                  <td class="py-3.5 px-4 text-on-surface tabular-nums">284</td>
+                  <td class="py-3.5 px-4 text-secondary tabular-nums">11</td>
+                  <td class="py-3.5 px-4 text-success tabular-nums">273</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">29m</td>
+                  <td class="py-3.5 px-4 text-on-surface-muted tabular-nums">4.8 hrs</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Ticket Action Modal -->
+  <div id="sup-modal" hidden role="dialog" aria-modal="true" aria-labelledby="sup-modal-title" class="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 id="sup-modal-title" class="font-headline text-headline-sm text-on-surface">Confirm Ticket Action</h2>
+          <p class="font-body text-body-sm text-on-surface-muted mt-1">All ticket assignments, escalations, and resolutions are preserved in the support audit history.</p>
+        </div>
+        <button type="button" id="sup-modal-close" aria-label="Close modal" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="sup-modal-note" class="font-label text-label-md text-on-surface">Internal Note / Reason</label>
+        <input id="sup-modal-note" type="text" placeholder="Add context for the support audit log..." class="px-3.5 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" id="sup-modal-cancel" class="px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button type="button" id="sup-modal-apply" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TICKETS = [
+        { id: 'TKT-4821', subject: 'WebRTC audio drop', req: 'Dr. Elena Ross', role: 'Instructor', initials: 'ER', cat: 'Live Classroom', prio: 'Urgent', agent: 'Marcus Vance', status: 'Escalated' },
+        { id: 'TKT-4819', subject: 'Duplicate course enrollment charge', req: 'Liam Chen', role: 'Student', initials: 'LC', cat: 'Payments & Billing', prio: 'High', agent: 'Hannah Brooks', status: 'In Progress' },
+        { id: 'TKT-4816', subject: 'Institution SSO metadata update', req: 'Northbridge Admin', role: 'Institution Admin', initials: 'NA', cat: 'Account & Auth', prio: 'Normal', agent: 'Unassigned', status: 'New' },
+        { id: 'TKT-4812', subject: 'Assignment PDF upload timeout', req: 'Maya Patel', role: 'Student', initials: 'MP', cat: 'Technical Issues', prio: 'High', agent: 'Marcus Vance', status: 'Open' },
+        { id: 'TKT-4807', subject: 'Quiz timer reset inquiry', req: 'David Kim', role: 'Student', initials: 'DK', cat: 'Courses & Learning', prio: 'Normal', agent: 'Hannah Brooks', status: 'Waiting for User' },
+        { id: 'TKT-4799', subject: 'Certificate verification link fixed', req: 'Sofia Alvarez', role: 'Student', initials: 'SA', cat: 'Courses & Learning', prio: 'Low', agent: 'Marcus Vance', status: 'Resolved' }
+      ];
+
+      let activeTab = 'all';
+      let replyMode = 'public';
+      const selectedIds = new Set();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-mobile-sidebar').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      document.getElementById('close-mobile-sidebar').addEventListener('click', closeMobileSidebar);
+      backdrop.addEventListener('click', closeMobileSidebar);
+      document.getElementById('collapse-sidebar-btn').addEventListener('click', () => {
+        sidebar.classList.toggle('w-64');
+        sidebar.classList.toggle('w-20');
+        sidebar.querySelectorAll('.sidebar-text').forEach((el) => el.classList.toggle('hidden'));
+        document.getElementById('collapse-icon').textContent = sidebar.classList.contains('w-20') ? 'chevron_right' : 'chevron_left';
+      });
+
+      function showToast(msg) {
+        document.getElementById('sup-toast-text').textContent = msg;
+        document.getElementById('sup-toast').hidden = false;
+      }
+      document.getElementById('sup-toast-close').addEventListener('click', () => {
+        document.getElementById('sup-toast').hidden = true;
+      });
+
+      function statusBadge(s) {
+        if (s === 'Resolved') return '<span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm whitespace-nowrap">Resolved</span>';
+        if (s === 'Escalated') return '<span class="px-2.5 py-0.5 rounded-full bg-error/10 border border-error/25 text-error font-label text-label-sm whitespace-nowrap">Escalated</span>';
+        if (s === 'New' || s === 'Open') return '<span class="px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary font-label text-label-sm whitespace-nowrap">' + s + '</span>';
+        return '<span class="px-2.5 py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm whitespace-nowrap">' + s + '</span>';
+      }
+
+      function prioBadge(p) {
+        if (p === 'Urgent') return '<span class="px-2 py-0.5 rounded-sm bg-error/10 border border-error/25 text-error font-label text-label-sm whitespace-nowrap">Urgent</span>';
+        if (p === 'High') return '<span class="px-2 py-0.5 rounded-sm bg-warning/15 text-warning font-label text-label-sm whitespace-nowrap">High</span>';
+        return '<span class="px-2 py-0.5 rounded-sm bg-surface-elevated text-on-surface-muted border border-outline font-label text-label-sm whitespace-nowrap">' + p + '</span>';
+      }
+
+      function renderTickets(isEmpty) {
+        const q = (document.getElementById('sup-search').value || document.getElementById('header-search').value || '').trim().toLowerCase();
+        const cat = document.getElementById('sup-cat-filter').value;
+        const prio = document.getElementById('sup-prio-filter').value;
+
+        const list = isEmpty ? [] : TICKETS.filter((t) => {
+          if (activeTab !== 'all' && t.status !== activeTab) return false;
+          if (cat !== 'all' && t.cat !== cat) return false;
+          if (prio !== 'all' && t.prio !== prio) return false;
+          if (q && !t.id.toLowerCase().includes(q) && !t.subject.toLowerCase().includes(q) && !t.req.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('sup-empty-state').hidden = list.length > 0;
+        const wrap = document.getElementById('sup-table-wrap');
+        if (list.length === 0) wrap.classList.add('lg:hidden');
+        else wrap.classList.remove('lg:hidden');
+
+        document.getElementById('sup-tbody').innerHTML = list.map((t) => `
+          <tr class="hover:bg-surface/60">
+            <td class="py-3.5 px-4"><input type="checkbox" data-tix-check="${t.id}" ${selectedIds.has(t.id) ? 'checked' : ''} aria-label="Select ${t.id}" class="tix-check rounded text-primary"></td>
+            <td class="py-3.5 px-4"><button type="button" data-open-tix="${t.id}" class="font-label text-label-md text-highlight hover:underline tabular-nums whitespace-nowrap cursor-pointer">${t.id}</button></td>
+            <td class="py-3.5 px-4"><button type="button" data-open-tix="${t.id}" class="font-label text-label-md text-on-surface hover:text-highlight text-left cursor-pointer">${t.subject}</button></td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface">${t.req} <span class="text-on-surface-muted">· ${t.role}</span></td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted whitespace-nowrap">${t.cat}</td>
+            <td class="py-3.5 px-4">${prioBadge(t.prio)}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted whitespace-nowrap">${t.agent}</td>
+            <td class="py-3.5 px-4">${statusBadge(t.status)}</td>
+            <td class="py-3.5 px-5 text-right"><button type="button" data-open-tix="${t.id}" class="whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm cursor-pointer">Open</button></td>
+          </tr>
+        `).join('');
+
+        document.getElementById('sup-mobile-cards').innerHTML = list.map((t) => `
+          <article class="rounded-md bg-surface border border-outline p-4 flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div><p class="font-label text-label-lg text-on-surface">${t.subject}</p><p class="font-body text-body-sm text-on-surface-muted tabular-nums">${t.id} · ${t.req}</p></div>
+              ${statusBadge(t.status)}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-subtle">
+              ${prioBadge(t.prio)}
+              <button type="button" data-open-tix="${t.id}" class="whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm cursor-pointer">Open</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function setState(state) {
+        document.querySelectorAll('.sup-state-pill[data-sup-state]').forEach((btn) => {
+          if (btn.closest('[role="group"]')) {
+            const active = btn.dataset.supState === state;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.className = active
+              ? 'sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'sup-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          }
+        });
+        document.getElementById('sup-main-view').hidden = !(state === 'default' || state === 'empty');
+        document.getElementById('sup-details-view').hidden = state !== 'details';
+        document.getElementById('sup-create-view').hidden = state !== 'create';
+        document.getElementById('sup-team-view').hidden = state !== 'team';
+        document.getElementById('sup-loading-view').hidden = state !== 'loading';
+        document.getElementById('sup-error-view').hidden = state !== 'error';
+        document.getElementById('sup-denied-view').hidden = state !== 'denied';
+        if (state === 'default') renderTickets(false);
+        if (state === 'empty') renderTickets(true);
+      }
+
+      document.addEventListener('click', (e) => {
+        const pill = e.target.closest('.sup-state-pill[data-sup-state]');
+        if (pill) setState(pill.dataset.supState);
+        const det = e.target.closest('[data-open-tix]');
+        if (det) {
+          const item = TICKETS.find((x) => x.id === det.dataset.openTix);
+          if (item) {
+            document.getElementById('det-tix-id').textContent = item.id;
+            document.getElementById('det-tix-subject').textContent = item.subject;
+            document.getElementById('det-tix-req').textContent = `${item.req} · ${item.role}`;
+          }
+          setState('details');
+        }
+        const mBtn = e.target.closest('.sup-modal-btn');
+        if (mBtn) {
+          document.getElementById('sup-modal-title').textContent = mBtn.dataset.supModal;
+          document.getElementById('sup-modal').hidden = false;
+        }
+        const comp = e.target.closest('.comp-mode-btn');
+        if (comp) {
+          replyMode = comp.dataset.mode;
+          document.querySelectorAll('.comp-mode-btn').forEach((b) => {
+            const act = b === comp;
+            b.setAttribute('aria-pressed', act ? 'true' : 'false');
+            b.className = act
+              ? (replyMode === 'internal' ? 'comp-mode-btn px-3 py-1 rounded-DEFAULT bg-warning/20 border border-warning text-warning font-label text-label-sm cursor-pointer' : 'comp-mode-btn px-3 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-sm cursor-pointer')
+              : 'comp-mode-btn px-3 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-sm cursor-pointer';
+          });
+          document.getElementById('sup-reply-box').placeholder = replyMode === 'internal'
+            ? 'Write a private internal note (never visible to requester)...'
+            : 'Write a public reply visible to the requester...';
+          document.getElementById('sup-send-btn').textContent = replyMode === 'internal' ? 'Save Internal Note' : 'Send Public Reply';
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.classList.contains('tix-check')) {
+          if (e.target.checked) selectedIds.add(e.target.dataset.tixCheck);
+          else selectedIds.delete(e.target.dataset.tixCheck);
+          document.getElementById('sup-bulk-bar').hidden = selectedIds.size === 0;
+          document.getElementById('sup-bulk-count').textContent = `${selectedIds.size} ticket(s) selected`;
+        }
+      });
+
+      document.querySelectorAll('.sup-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeTab = tab.dataset.tTab;
+          document.querySelectorAll('.sup-tab').forEach((t) => {
+            const sel = t === tab;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.classList.toggle('border-primary', sel);
+            t.classList.toggle('text-on-surface', sel);
+            t.classList.toggle('border-transparent', !sel);
+            t.classList.toggle('text-on-surface-muted', !sel);
+          });
+          renderTickets(false);
+        });
+      });
+
+      document.getElementById('sup-template').addEventListener('change', (e) => {
+        if (e.target.value) document.getElementById('sup-reply-box').value = e.target.value;
+      });
+
+      document.getElementById('sup-composer-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const txt = document.getElementById('sup-reply-box').value.trim();
+        if (!txt) return;
+        document.getElementById('sup-reply-box').value = '';
+        showToast(replyMode === 'internal' ? 'Internal note saved to ticket history.' : 'Public reply queued for delivery to requester.');
+      });
+
+      document.getElementById('sup-create-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        setState('default');
+        showToast('Support ticket created and logged.');
+      });
+
+      ['sup-search', 'header-search'].forEach((id) => document.getElementById(id).addEventListener('input', () => renderTickets(false)));
+      ['sup-cat-filter', 'sup-prio-filter'].forEach((id) => document.getElementById(id).addEventListener('change', () => renderTickets(false)));
+      document.getElementById('sup-clear-btn').addEventListener('click', () => {
+        activeTab = 'all';
+        document.getElementById('sup-search').value = '';
+        document.getElementById('sup-cat-filter').value = 'all';
+        document.getElementById('sup-prio-filter').value = 'all';
+        renderTickets(false);
+      });
+
+      document.getElementById('sup-refresh-btn').addEventListener('click', () => showToast('Support ticket queue refreshed.'));
+      document.getElementById('sup-export-btn').addEventListener('click', () => showToast('Support report export queued.'));
+      ['sup-modal-close', 'sup-modal-cancel'].forEach((id) => {
+        document.getElementById(id).addEventListener('click', () => {
+          document.getElementById('sup-modal').hidden = true;
+        });
+      });
+      document.getElementById('sup-modal-apply').addEventListener('click', () => {
+        document.getElementById('sup-modal').hidden = true;
+        showToast('Ticket action confirmed and recorded in audit history.');
+      });
+
+      renderTickets(false);
+    })();
+  </script>
+
+
+</body></html>
