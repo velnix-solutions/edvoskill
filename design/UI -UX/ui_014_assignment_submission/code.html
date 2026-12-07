@@ -1,0 +1,744 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assignment Submission — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- Left Student Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Student portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-on-surface-muted mt-0.5">Learning Platform</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-text">Dashboard</span>
+          </a>
+          <a href="../edvoskill-learning-workspace/EdvoSkillLearningWorkspace.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">My Courses</span>
+          </a>
+          <a href="../edvoskill-course-discovery/EdvoSkillCourseDiscovery.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">explore</span>
+            <span class="sidebar-text">Discover Courses</span>
+          </a>
+          <a href="#assignment-workspace" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">assignment</span>
+            <span class="sidebar-text">Assignments</span>
+          </a>
+          <a href="../edvoskill-quiz-interface/EdvoSkillQuizInterface.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">fact_check</span>
+            <span class="sidebar-text">Quizzes &amp; Assessments</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#analytics" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Learning Progress</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#live-classes" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">videocam</span>
+            <span class="sidebar-text">Live Classes</span>
+          </a>
+          <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html#analytics" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">workspace_premium</span>
+            <span class="sidebar-text">Certificates</span>
+          </a>
+          <a href="../edvoskill-ai-assistant/EdvoSkillAIAssistant.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-highlight hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">auto_awesome</span>
+            <span class="sidebar-text">AI Learning Assistant</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#notifications" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">notifications</span>
+            <span class="sidebar-text">Notifications</span>
+          </a>
+          <a href="#help" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">help</span>
+            <span class="sidebar-text">Help &amp; Support</span>
+          </a>
+          <a href="#settings" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">settings</span>
+            <span class="sidebar-text">Settings</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-9 h-9 rounded-full bg-primary-container border border-primary/50 text-on-primary-container font-label text-label-lg flex items-center justify-center shrink-0">AJ</div>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Alex Johnson</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Student</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Header -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-student-dashboard/EdvoSkillStudentDashboard.html" class="hover:text-on-surface">Student Portal</a>
+              <span aria-hidden="true">/</span>
+              <span>Assignments</span>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Assignment Details</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Assignment Submission</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search assignments, courses, and deadlines..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Student profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary text-on-primary font-label text-label-md flex items-center justify-center">AJ</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+            <span class="material-symbols-outlined text-[16px] text-on-surface-muted hidden sm:inline" aria-hidden="true">expand_more</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main id="assignment-workspace" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+
+        <div id="asg-announcer" aria-live="polite" class="sr-only"></div>
+
+        <!-- State Switcher Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <span class="font-label text-label-md text-on-surface-muted">Assignment State:</span>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview assignment states">
+            <button type="button" data-asg-state="in-progress" aria-pressed="true" class="asg-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">In Progress</button>
+            <button type="button" data-asg-state="upload-error" aria-pressed="false" class="asg-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Upload Failed</button>
+            <button type="button" data-asg-state="submitted" aria-pressed="false" class="asg-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Submitted</button>
+            <button type="button" data-asg-state="under-review" aria-pressed="false" class="asg-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Under Review</button>
+            <button type="button" data-asg-state="returned" aria-pressed="false" class="asg-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Returned for Revision</button>
+            <button type="button" data-asg-state="deadline-passed" aria-pressed="false" class="asg-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted font-label text-label-md cursor-pointer">Deadline Passed</button>
+          </div>
+        </div>
+
+        <!-- A. Assignment Header -->
+        <section aria-labelledby="asg-title" class="rounded-lg bg-surface border border-outline p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <p class="font-label text-label-md text-highlight">Introduction to Software Engineering • ASG-204</p>
+              <h1 id="asg-title" class="font-headline text-headline-lg-mobile sm:text-headline-md text-on-surface">Software Requirements Specification (SRS)</h1>
+            </div>
+            <span id="asg-status-badge" class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md shrink-0">In Progress</span>
+          </div>
+
+          <dl class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 border-t border-outline-subtle font-body text-body-sm text-on-surface-muted">
+            <div class="flex items-center gap-1.5">
+              <dt class="sr-only">Instructor</dt>
+              <span class="material-symbols-outlined text-[16px] text-highlight" aria-hidden="true">person</span>
+              <dd>Prof. Marcus Vance</dd>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <dt class="sr-only">Assigned Date</dt>
+              <span class="material-symbols-outlined text-[16px] text-on-surface-muted" aria-hidden="true">event</span>
+              <dd>Assigned Nov 25, 2026</dd>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <dt class="sr-only">Due Date</dt>
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">schedule</span>
+              <dd class="text-on-surface font-label text-label-md tabular-nums">Due Dec 12, 2026 • 23:59</dd>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <dt class="sr-only">Total Marks</dt>
+              <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">grade</span>
+              <dd class="tabular-nums">100 Marks</dd>
+            </div>
+          </dl>
+        </section>
+
+        <!-- Submission Confirmation State (Shown after confirmed submission) -->
+        <section id="asg-submitted-banner" hidden class="rounded-lg bg-surface-card border border-success/60 p-6 sm:p-8 flex flex-col gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-full bg-success text-on-success flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[26px]" aria-hidden="true">check_circle</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <h2 class="font-headline text-headline-sm text-on-surface">Assignment Submitted Successfully</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Your assignment has been submitted. You can track its evaluation status from this page.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-md bg-surface-elevated border border-outline-subtle">
+            <div>
+              <p class="font-label text-label-md text-on-surface-muted">Reference ID</p>
+              <p class="font-label text-label-lg text-on-surface tabular-nums">SUB-2026-8841</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-muted">Submitted On</p>
+              <p class="font-body text-body-sm text-on-surface tabular-nums">Dec 6, 2026 • 01:52</p>
+            </div>
+            <div>
+              <p class="font-label text-label-md text-on-surface-muted">Attached Files</p>
+              <p class="font-body text-body-sm text-secondary truncate">SRS_Draft_v1.pdf</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Returned for Revision Notice -->
+        <section id="asg-revision-banner" hidden class="rounded-lg bg-surface-card border border-warning/60 p-5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[22px] text-warning shrink-0 mt-0.5" aria-hidden="true">rate_review</span>
+          <div class="flex flex-col gap-1">
+            <h2 class="font-label text-label-lg text-on-surface">Returned for Revision</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">Please expand Section 3 with non-functional performance targets and resubmit before the updated deadline.</p>
+          </div>
+        </section>
+
+        <!-- Deadline Passed Notice -->
+        <section id="asg-deadline-banner" hidden class="rounded-lg bg-surface-card border border-error/60 p-5 flex items-start gap-3">
+          <span class="material-symbols-outlined text-[22px] text-error shrink-0 mt-0.5" aria-hidden="true">lock_clock</span>
+          <div class="flex flex-col gap-1">
+            <h2 class="font-label text-label-lg text-on-surface">Submission Window Closed</h2>
+            <p class="font-body text-body-sm text-on-surface-muted">The submission deadline has passed. Contact your instructor if you require a late submission extension.</p>
+          </div>
+        </section>
+
+        <!-- Main Grid: Content (8 cols) + Right Details Sidebar (4 cols) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+          <!-- Left 8 Columns -->
+          <div class="lg:col-span-8 flex flex-col gap-6">
+
+            <!-- B. Assignment Overview -->
+            <section aria-labelledby="overview-heading" class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+              <h2 id="overview-heading" class="font-headline text-headline-sm text-on-surface-card">Assignment Overview</h2>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">Prepare a Software Requirements Specification (SRS) document for a proposed online learning platform. Identify the functional requirements, non-functional requirements, system users, and major use cases.</p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-outline-subtle">
+                <div>
+                  <h3 class="font-label text-label-lg text-on-surface mb-1">Required Deliverables</h3>
+                  <ul class="list-disc pl-5 font-body text-body-sm text-on-surface-muted flex flex-col gap-1">
+                    <li>System overview &amp; user roles</li>
+                    <li>Functional &amp; non-functional requirements</li>
+                    <li>Use-case descriptions &amp; acceptance criteria</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3 class="font-label text-label-lg text-on-surface mb-1">Formatting &amp; Limits</h3>
+                  <ul class="list-disc pl-5 font-body text-body-sm text-on-surface-muted flex flex-col gap-1">
+                    <li>Accepted: PDF, DOC, DOCX, ZIP</li>
+                    <li>Maximum upload size: 25 MB</li>
+                    <li>Combined file + written summary supported</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <!-- C. Assignment Requirements Checklist -->
+            <section aria-labelledby="checklist-heading" class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-3">
+              <h2 id="checklist-heading" class="font-title text-title-md text-on-surface-card">Preparation Checklist</h2>
+              <div class="flex flex-col gap-2">
+                <label class="flex items-center gap-3 font-body text-body-sm text-on-surface cursor-pointer">
+                  <input type="checkbox" checked class="w-4 h-4 rounded-sm text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span>Understand the assignment objectives</span>
+                </label>
+                <label class="flex items-center gap-3 font-body text-body-sm text-on-surface cursor-pointer">
+                  <input type="checkbox" checked class="w-4 h-4 rounded-sm text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span>Complete all required SRS sections</span>
+                </label>
+                <label class="flex items-center gap-3 font-body text-body-sm text-on-surface cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 rounded-sm text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span>Follow the specified document structure</span>
+                </label>
+                <label class="flex items-center gap-3 font-body text-body-sm text-on-surface cursor-pointer">
+                  <input type="checkbox" class="w-4 h-4 rounded-sm text-primary bg-surface-elevated border-outline focus:ring-primary">
+                  <span>Review submission requirements before final upload</span>
+                </label>
+              </div>
+            </section>
+
+            <!-- 5. Submission Workspace -->
+            <section id="submission-editor-section" aria-labelledby="submission-heading" class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-6">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 id="submission-heading" class="font-headline text-headline-sm text-on-surface-card">Upload Your Assignment</h2>
+                <span id="draft-save-indicator" class="font-label text-label-md text-secondary">Draft saved</span>
+              </div>
+
+              <!-- Upload Error Alert (shown in upload-error state) -->
+              <div id="upload-error-alert" hidden class="rounded-md bg-surface-elevated border border-error p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-[20px] text-error shrink-0" aria-hidden="true">error</span>
+                  <p class="font-body text-body-sm text-on-surface">Upload failed: file exceeds the 25 MB limit or connection was interrupted.</p>
+                </div>
+                <button type="button" data-asg-state="in-progress" class="asg-state-pill px-3 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Retry</button>
+              </div>
+
+              <!-- Option 1: Drag-and-Drop File Upload -->
+              <div class="rounded-lg border-2 border-dashed border-outline hover:border-primary bg-surface-elevated/60 p-6 text-center flex flex-col items-center gap-3 transition-colors duration-state-change">
+                <div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">cloud_upload</span>
+                </div>
+                <div class="flex flex-col gap-1">
+                  <p class="font-label text-label-lg text-on-surface">Drag and drop your files here</p>
+                  <p class="font-body text-body-sm text-on-surface-muted">or browse files from your device. PDF, DOC, DOCX, PPTX, XLSX, ZIP (Max 25 MB)</p>
+                </div>
+                <label class="px-4 py-2 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight font-label text-label-md cursor-pointer transition-colors duration-state-change">
+                  <span>Browse Files</span>
+                  <input id="file-upload-input" type="file" multiple class="sr-only">
+                </label>
+              </div>
+
+              <!-- Uploaded File List -->
+              <div id="uploaded-files-list" class="flex flex-col gap-2.5">
+                <div class="p-3.5 rounded-md bg-surface-elevated border border-outline-subtle flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="material-symbols-outlined text-[22px] text-secondary shrink-0" aria-hidden="true">picture_as_pdf</span>
+                    <div class="min-w-0">
+                      <p class="font-label text-label-lg text-on-surface truncate">SRS_Draft_v1.pdf</p>
+                      <p class="font-body text-body-sm text-on-surface-muted tabular-nums">PDF • 2.4 MB • Attached to draft</p>
+                    </div>
+                  </div>
+                  <button type="button" class="remove-file-btn px-2.5 py-1 rounded-DEFAULT text-error hover:bg-surface-card font-label text-label-md cursor-pointer">Remove</button>
+                </div>
+              </div>
+
+              <!-- Option 2: Text Submission -->
+              <div class="flex flex-col gap-2.5 pt-4 border-t border-outline-subtle">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="written-response" class="font-label text-label-lg text-on-surface">Write Your Response</label>
+                  <span id="word-count" class="font-label text-label-md text-on-surface-muted tabular-nums">14 words</span>
+                </div>
+                <textarea id="written-response" rows="5" class="w-full rounded-md bg-surface-elevated border border-outline p-3.5 text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/30 focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">Attached is the complete Software Requirements Specification covering functional requirements and core use cases.</textarea>
+              </div>
+
+              <!-- 7. Submission Actions -->
+              <div class="pt-4 border-t border-outline-subtle flex flex-wrap items-center justify-between gap-3">
+                <button id="save-draft-btn" type="button" class="px-4 py-2 rounded-md bg-surface-elevated border border-outline hover:border-primary text-on-surface font-label text-label-lg cursor-pointer">Save Draft</button>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <button id="preview-sub-btn" type="button" class="px-4 py-2 rounded-md bg-surface-elevated border border-outline hover:border-secondary text-on-surface font-label text-label-lg cursor-pointer">Preview Submission</button>
+                  <button id="submit-asg-btn" type="button" class="px-5 py-2 rounded-md bg-primary text-on-primary hover:bg-highlight hover:text-on-highlight font-label text-label-lg cursor-pointer transition-colors duration-state-change">Submit Assignment</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- 9. Submission History -->
+            <section aria-labelledby="history-heading" class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+              <h2 id="history-heading" class="font-title text-title-md text-on-surface-card">Submission History</h2>
+              <div class="overflow-x-auto rounded-md border border-outline-subtle">
+                <table class="w-full text-left border-collapse">
+                  <thead class="bg-surface-elevated border-b border-outline">
+                    <tr>
+                      <th class="px-4 py-2.5 font-label text-label-md text-on-surface">Attempt</th>
+                      <th class="px-4 py-2.5 font-label text-label-md text-on-surface">Submitted On</th>
+                      <th class="px-4 py-2.5 font-label text-label-md text-on-surface">Files</th>
+                      <th class="px-4 py-2.5 font-label text-label-md text-on-surface">Status</th>
+                      <th class="px-4 py-2.5 font-label text-label-md text-on-surface">Grade</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-outline-subtle font-body text-body-sm">
+                    <tr>
+                      <td class="px-4 py-3 text-on-surface-muted tabular-nums">Draft</td>
+                      <td class="px-4 py-3 text-on-surface-muted">Not submitted</td>
+                      <td class="px-4 py-3 text-on-surface">SRS_Draft_v1.pdf</td>
+                      <td class="px-4 py-3 text-secondary">Saved locally</td>
+                      <td class="px-4 py-3 text-on-surface-muted">—</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <!-- 10. Evaluation and Feedback -->
+            <section aria-labelledby="feedback-heading" class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-3">
+              <h2 id="feedback-heading" class="font-title text-title-md text-on-surface-card">Evaluation &amp; Instructor Feedback</h2>
+              <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle flex items-start gap-3">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-muted shrink-0 mt-0.5" aria-hidden="true">hourglass_empty</span>
+                <div>
+                  <p id="eval-status-title" class="font-label text-label-lg text-on-surface">Awaiting Submission</p>
+                  <p id="eval-status-body" class="font-body text-body-sm text-on-surface-muted">Instructor feedback and rubric scores will appear here once your work is submitted and evaluated.</p>
+                </div>
+              </div>
+            </section>
+
+          </div>
+
+          <!-- 6. Right Contextual Sidebar -->
+          <aside aria-label="Submission details" class="lg:col-span-4 flex flex-col gap-6">
+            <div class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+              <h2 class="font-title text-title-md text-on-surface-card">Submission Details</h2>
+              <dl class="flex flex-col gap-3 font-body text-body-sm">
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-on-surface-muted">Remaining Time</dt>
+                  <dd class="font-label text-label-md text-secondary tabular-nums">6 days, 22 hrs</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-on-surface-muted">Attempts Remaining</dt>
+                  <dd class="font-label text-label-md text-on-surface tabular-nums">2 of 2</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-on-surface-muted">Max File Size</dt>
+                  <dd class="font-label text-label-md text-on-surface tabular-nums">25 MB</dd>
+                </div>
+                <div class="flex items-center justify-between gap-2">
+                  <dt class="text-on-surface-muted">Grading Status</dt>
+                  <dd class="font-label text-label-md text-on-surface-muted">Not Graded</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-3">
+              <h2 class="font-title text-title-md text-on-surface-card">Submission Progress</h2>
+              <ul class="flex flex-col gap-2.5 font-body text-body-sm">
+                <li class="flex items-center gap-2 text-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                  <span>Draft saved</span>
+                </li>
+                <li class="flex items-center gap-2 text-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                  <span>Files attached (1)</span>
+                </li>
+                <li class="flex items-center gap-2 text-secondary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                  <span>Written response added</span>
+                </li>
+                <li class="flex items-center gap-2 text-on-surface-muted">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">radio_button_unchecked</span>
+                  <span>Final submission pending</span>
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Preview & Confirm Submission Modal -->
+    <div id="confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" class="fixed inset-0 z-50 bg-background/85 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="w-full max-w-lg rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 id="confirm-modal-title" class="font-headline text-headline-sm text-on-surface">Confirm Final Submission</h2>
+          <button id="close-confirm-modal" type="button" aria-label="Close dialog" class="w-8 h-8 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface-muted flex items-center justify-center cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+        <p class="font-body text-body-sm text-on-surface-muted">Review your attached file and written summary below. Once submitted, this attempt will be sent for grading.</p>
+        <div class="p-4 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-2 font-body text-body-sm">
+          <p class="font-label text-label-md text-on-surface">Attached: <span class="text-secondary">SRS_Draft_v1.pdf (2.4 MB)</span></p>
+          <p id="modal-response-preview" class="text-on-surface-muted line-clamp-3"></p>
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button id="cancel-confirm-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+          <button id="confirm-final-submit-btn" type="button" class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Confirm &amp; Submit</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var announcer = document.getElementById('asg-announcer');
+
+      // Mobile sidebar
+      var sidebar = document.getElementById('app-sidebar');
+      var backdrop = document.getElementById('sidebar-backdrop');
+      var openBtn = document.getElementById('open-mobile-sidebar');
+      var closeBtn = document.getElementById('close-mobile-sidebar');
+      var collapseBtn = document.getElementById('collapse-sidebar-btn');
+      var collapseIcon = document.getElementById('collapse-icon');
+      var sidebarTexts = document.querySelectorAll('.sidebar-text');
+
+      if (openBtn) openBtn.addEventListener('click', function () {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      if (closeBtn) closeBtn.addEventListener('click', function () {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      });
+      if (backdrop) backdrop.addEventListener('click', function () {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      });
+
+      var collapsed = false;
+      if (collapseBtn) {
+        collapseBtn.addEventListener('click', function () {
+          collapsed = !collapsed;
+          sidebar.classList.toggle('w-64', !collapsed);
+          sidebar.classList.toggle('w-20', collapsed);
+          sidebarTexts.forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+          collapseIcon.textContent = collapsed ? 'chevron_right' : 'chevron_left';
+        });
+      }
+
+      // Word counter & Save Draft
+      var responseEl = document.getElementById('written-response');
+      var wordCountEl = document.getElementById('word-count');
+      var saveIndicator = document.getElementById('draft-save-indicator');
+
+      if (responseEl) {
+        responseEl.addEventListener('input', function () {
+          var words = responseEl.value.trim().split(/\s+/).filter(Boolean).length;
+          wordCountEl.textContent = words + (words === 1 ? ' word' : ' words');
+          saveIndicator.textContent = 'Unsaved changes';
+          saveIndicator.className = 'font-label text-label-md text-warning';
+        });
+      }
+
+      document.getElementById('save-draft-btn').addEventListener('click', function () {
+        saveIndicator.textContent = 'Draft saved';
+        saveIndicator.className = 'font-label text-label-md text-secondary';
+        announcer.textContent = 'Assignment draft saved.';
+      });
+
+      // Remove file
+      document.getElementById('uploaded-files-list').addEventListener('click', function (e) {
+        if (e.target.classList.contains('remove-file-btn')) {
+          e.target.closest('.rounded-md').remove();
+          announcer.textContent = 'File removed from draft.';
+        }
+      });
+
+      // Confirm Modal
+      var modal = document.getElementById('confirm-modal');
+      var modalPreview = document.getElementById('modal-response-preview');
+      function openModal() {
+        modalPreview.textContent = responseEl.value.trim() || 'No written summary provided.';
+        modal.hidden = false;
+      }
+      function closeModal() { modal.hidden = true; }
+
+      document.getElementById('preview-sub-btn').addEventListener('click', openModal);
+      document.getElementById('submit-asg-btn').addEventListener('click', openModal);
+      document.getElementById('close-confirm-modal').addEventListener('click', closeModal);
+      document.getElementById('cancel-confirm-btn').addEventListener('click', closeModal);
+
+      // State Machine
+      var statePills = document.querySelectorAll('.asg-state-pill');
+      var statusBadge = document.getElementById('asg-status-badge');
+      var subBanner = document.getElementById('asg-submitted-banner');
+      var revBanner = document.getElementById('asg-revision-banner');
+      var deadBanner = document.getElementById('asg-deadline-banner');
+      var uploadErr = document.getElementById('upload-error-alert');
+      var evalTitle = document.getElementById('eval-status-title');
+      var evalBody = document.getElementById('eval-status-body');
+
+      function applyAsgState(state) {
+        statePills.forEach(function (pill) {
+          var active = pill.getAttribute('data-asg-state') === state;
+          pill.setAttribute('aria-pressed', String(active));
+          pill.classList.toggle('bg-primary', active);
+          pill.classList.toggle('text-on-primary', active);
+          pill.classList.toggle('bg-surface-card', !active);
+          pill.classList.toggle('border', !active);
+          pill.classList.toggle('border-outline', !active);
+          pill.classList.toggle('text-on-surface-muted', !active);
+        });
+
+        subBanner.hidden = state !== 'submitted';
+        revBanner.hidden = state !== 'returned';
+        deadBanner.hidden = state !== 'deadline-passed';
+        uploadErr.hidden = state !== 'upload-error';
+
+        if (state === 'submitted') {
+          statusBadge.textContent = 'Submitted';
+          statusBadge.className = 'px-3 py-1 rounded-full bg-success text-on-success font-label text-label-md shrink-0';
+          evalTitle.textContent = 'Submitted — Awaiting Evaluation';
+          evalBody.textContent = 'Your submission has been received and is queued for instructor review.';
+        } else if (state === 'under-review') {
+          statusBadge.textContent = 'Under Review';
+          statusBadge.className = 'px-3 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-md shrink-0';
+          evalTitle.textContent = 'Under Instructor Review';
+          evalBody.textContent = 'Prof. Marcus Vance is currently reviewing your submission.';
+        } else if (state === 'returned') {
+          statusBadge.textContent = 'Returned for Revision';
+          statusBadge.className = 'px-3 py-1 rounded-full bg-warning text-on-warning font-label text-label-md shrink-0';
+        } else if (state === 'deadline-passed') {
+          statusBadge.textContent = 'Closed';
+          statusBadge.className = 'px-3 py-1 rounded-full bg-error text-on-error font-label text-label-md shrink-0';
+        } else {
+          statusBadge.textContent = 'In Progress';
+          statusBadge.className = 'px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md shrink-0';
+          evalTitle.textContent = 'Awaiting Submission';
+          evalBody.textContent = 'Instructor feedback and rubric scores will appear here once your work is submitted and evaluated.';
+        }
+        announcer.textContent = 'Assignment state changed to ' + state;
+      }
+
+      statePills.forEach(function (pill) {
+        pill.addEventListener('click', function () {
+          applyAsgState(pill.getAttribute('data-asg-state'));
+        });
+      });
+
+      document.getElementById('confirm-final-submit-btn').addEventListener('click', function () {
+        closeModal();
+        applyAsgState('submitted');
+      });
+    })();
+  </script>
+
+
+</body></html>
