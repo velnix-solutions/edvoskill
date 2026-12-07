@@ -1,0 +1,750 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Institution Management — EdvoSkill</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" hidden class="fixed inset-0 z-40 bg-background/80 lg:hidden"></div>
+
+    <!-- Left Administration Portal Navigation Sidebar -->
+    <aside id="app-sidebar" aria-label="Administration portal navigation" class="fixed inset-y-0 left-0 z-50 lg:static w-64 min-h-[1024px] bg-surface border-r border-outline flex flex-col justify-between transition-transform duration-surface-enter -translate-x-full lg:translate-x-0 shrink-0" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-5 p-4">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-outline-subtle">
+          <a href="../edvoskill-landing/EdvoSkillLanding.html" class="flex items-center gap-2.5 overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-DEFAULT">
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="sidebar-text flex flex-col">
+              <span class="font-headline text-headline-sm text-on-surface leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md text-secondary mt-0.5">Administration</span>
+            </div>
+          </a>
+          <button id="collapse-sidebar-btn" type="button" aria-label="Collapse sidebar" class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface hover:bg-surface-elevated cursor-pointer shrink-0">
+            <span id="collapse-icon" class="material-symbols-outlined text-[18px]" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="close-mobile-sidebar" type="button" aria-label="Close navigation menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Administration main menu" class="flex flex-col gap-1">
+          <a href="../edvoskill-admin-dashboard/EdvoSkillAdminDashboard.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <span class="sidebar-text">Admin Dashboard</span>
+          </a>
+          <a href="../edvoskill-user-management/EdvoSkillUserManagement.html" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">manage_accounts</span>
+            <span class="sidebar-text">User Management</span>
+          </a>
+          <a href="#institution-management" aria-current="page" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">apartment</span>
+            <span class="sidebar-text">Institution Management</span>
+          </a>
+          <a href="#program-management" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">school</span>
+            <span class="sidebar-text">Program Management</span>
+          </a>
+          <a href="#platform-analytics" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">monitoring</span>
+            <span class="sidebar-text">Platform Analytics</span>
+          </a>
+          <a href="#payment-management" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">payments</span>
+            <span class="sidebar-text">Payment Management</span>
+          </a>
+          <a href="#support-management" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">support_agent</span>
+            <span class="sidebar-text">Support Management</span>
+          </a>
+          <a href="#system-settings" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">tune</span>
+            <span class="sidebar-text">System Settings</span>
+          </a>
+          <a href="#audit-logs" class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">history</span>
+            <span class="sidebar-text">Audit Logs</span>
+          </a>
+        </nav>
+
+        <div class="pt-3 border-t border-outline-subtle flex flex-col gap-1">
+          <a href="#help-docs" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">menu_book</span>
+            <span class="sidebar-text">Help &amp; Documentation</span>
+          </a>
+          <a href="#admin-profile" class="nav-item flex items-center gap-3 px-3 py-2 rounded-md text-on-surface-muted hover:text-on-surface hover:bg-surface-card font-label text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] shrink-0" aria-hidden="true">person</span>
+            <span class="sidebar-text">Administrator Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-outline-subtle flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <span class="w-9 h-9 rounded-full bg-primary/20 border border-primary/50 text-highlight font-label text-label-md inline-flex items-center justify-center shrink-0">MV</span>
+          <div class="sidebar-text overflow-hidden">
+            <p class="font-label text-label-lg text-on-surface truncate">Marcus Vance</p>
+            <p class="font-body text-body-sm text-on-surface-muted">Platform Admin</p>
+          </div>
+        </div>
+        <a href="../edvoskill-login/EdvoSkillLogin.html" title="Sign Out" aria-label="Sign Out" class="sidebar-text inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT text-on-surface-muted hover:text-on-surface hover:bg-surface-card shrink-0">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 bg-background/95 border-b border-outline px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <button id="open-mobile-sidebar" type="button" aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <div>
+            <nav aria-label="Breadcrumb" class="font-label text-label-md text-on-surface-muted">
+              <a href="../edvoskill-admin-dashboard/EdvoSkillAdminDashboard.html" class="hover:text-on-surface">Administration Portal</a>
+              <span aria-hidden="true">/</span>
+              <span class="text-highlight">Institution Management</span>
+            </nav>
+            <p class="font-headline text-headline-sm text-on-background">Institution Management</p>
+          </div>
+        </div>
+
+        <div class="relative flex-1 max-w-md order-3 md:order-2 w-full md:w-auto">
+          <label for="header-search" class="sr-only">Global search</label>
+          <span class="material-symbols-outlined text-[18px] text-on-surface-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="header-search" type="search" placeholder="Search institutions by name, ID, or domain..." class="w-full pl-10 pr-4 py-2 rounded-md bg-surface-card border border-outline text-on-surface placeholder:text-on-surface-muted/70 focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none font-body text-body-sm">
+        </div>
+
+        <div class="flex items-center gap-2.5 order-2 md:order-3">
+          <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-secondary ring-2 ring-surface-card" aria-hidden="true"></span>
+          </button>
+          <button type="button" aria-label="Help" class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+          </button>
+          <button type="button" aria-label="Administrator profile" class="inline-flex items-center gap-2 p-1 pr-2.5 rounded-full bg-surface-card border border-outline hover:bg-surface-elevated cursor-pointer">
+            <span class="w-8 h-8 rounded-full bg-primary/20 text-highlight font-label text-label-sm inline-flex items-center justify-center">MV</span>
+            <span class="hidden sm:inline font-label text-label-md text-on-surface">M. Vance</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main id="institution-management" class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- Workspace State Bar -->
+        <div class="rounded-md bg-surface border border-outline-subtle px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-label text-label-md text-on-surface-muted">Workspace View:</span>
+            <span class="font-label text-label-sm px-2 py-0.5 rounded-sm bg-surface-elevated text-highlight border border-outline">Prototype Sample Data</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Preview institution management states">
+            <button type="button" data-im-state="default" aria-pressed="true" class="im-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer">Directory</button>
+            <button type="button" data-im-state="add" aria-pressed="false" class="im-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Add Institution</button>
+            <button type="button" data-im-state="details" aria-pressed="false" class="im-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Institution Details</button>
+            <button type="button" data-im-state="empty" aria-pressed="false" class="im-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Empty</button>
+            <button type="button" data-im-state="loading" aria-pressed="false" class="im-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Loading</button>
+            <button type="button" data-im-state="error" aria-pressed="false" class="im-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Error</button>
+            <button type="button" data-im-state="denied" aria-pressed="false" class="im-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer">Restricted</button>
+          </div>
+        </div>
+
+        <!-- Toast Banner -->
+        <div id="im-toast" hidden role="status" class="rounded-md bg-surface-elevated border border-secondary/50 px-4 py-3 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-[20px] text-secondary" aria-hidden="true">check_circle</span>
+            <p id="im-toast-text" class="font-body text-body-sm text-on-surface"></p>
+          </div>
+          <button id="im-toast-close" type="button" aria-label="Dismiss notification" class="text-on-surface-muted hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <!-- Loading Skeleton -->
+        <section id="im-loading-view" hidden class="flex flex-col gap-6 animate-pulse" aria-label="Loading institutions">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+            <div class="h-24 rounded-lg bg-surface-card border border-outline"></div>
+          </div>
+          <div class="h-80 rounded-lg bg-surface-card border border-outline"></div>
+        </section>
+
+        <!-- Error State -->
+        <section id="im-error-view" hidden class="rounded-lg bg-surface-card border border-error/60 p-10 text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-[40px] text-error" aria-hidden="true">cloud_off</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Unable to Load Institutions</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">Institution records could not be retrieved right now. Please retry.</p>
+          <button type="button" data-im-state="default" class="im-state-pill px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Retry</button>
+        </section>
+
+        <!-- Restricted State -->
+        <section id="im-denied-view" hidden class="rounded-lg bg-surface-card border border-warning/60 p-10 text-center flex flex-col items-center gap-3">
+          <span class="material-symbols-outlined text-[40px] text-warning" aria-hidden="true">lock</span>
+          <h2 class="font-headline text-headline-sm text-on-surface">Institution Access Restricted</h2>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">Your administrator role does not have permission to manage institutional tenants.</p>
+          <button type="button" data-im-state="default" class="im-state-pill px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Return</button>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 1: INSTITUTION DIRECTORY                             -->
+        <!-- ========================================================= -->
+        <div id="im-main-view" class="flex flex-col gap-6">
+
+          <!-- Page Header -->
+          <section class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="flex flex-col gap-1">
+              <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-on-background text-balance">Institution Management</h1>
+              <p class="font-body text-body-md text-on-surface-muted text-pretty">Manage educational institutions, institutional administrators, users, and academic operations across EdvoSkill.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="im-refresh-btn" type="button" aria-label="Refresh institutions" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+              </button>
+              <button id="im-export-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-surface-card border border-outline text-on-surface hover:bg-surface-elevated font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[18px] text-secondary" aria-hidden="true">download</span>
+                <span>Export Institutions</span>
+              </button>
+              <button id="im-add-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-md bg-primary text-on-primary hover:bg-primary/90 font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_business</span>
+                <span>Add Institution</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Six Overview Metric Cards -->
+          <section aria-label="Institution overview metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex items-center justify-between">
+              <div><p class="font-label text-label-md text-on-surface-muted">Total Institutions</p><p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">34</p></div>
+              <span class="material-symbols-outlined text-[22px] text-highlight" aria-hidden="true">apartment</span>
+            </article>
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex items-center justify-between">
+              <div><p class="font-label text-label-md text-on-surface-muted">Active Institutions</p><p class="font-headline text-headline-md text-success tabular-nums mt-1">29</p></div>
+              <span class="material-symbols-outlined text-[22px] text-success" aria-hidden="true">verified</span>
+            </article>
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex items-center justify-between">
+              <div><p class="font-label text-label-md text-on-surface-muted">Pending Approval</p><p class="font-headline text-headline-md text-warning tabular-nums mt-1">5</p></div>
+              <span class="material-symbols-outlined text-[22px] text-warning" aria-hidden="true">pending_actions</span>
+            </article>
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex items-center justify-between">
+              <div><p class="font-label text-label-md text-on-surface-muted">Suspended</p><p class="font-headline text-headline-md text-error tabular-nums mt-1">2</p></div>
+              <span class="material-symbols-outlined text-[22px] text-error" aria-hidden="true">block</span>
+            </article>
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex items-center justify-between">
+              <div><p class="font-label text-label-md text-on-surface-muted">Associated Users</p><p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">4,680</p></div>
+              <span class="material-symbols-outlined text-[22px] text-secondary" aria-hidden="true">groups</span>
+            </article>
+            <article class="rounded-lg bg-surface-card border border-outline p-4 flex items-center justify-between">
+              <div><p class="font-label text-label-md text-on-surface-muted">Institutional Courses</p><p class="font-headline text-headline-md text-on-surface tabular-nums mt-1">174</p></div>
+              <span class="material-symbols-outlined text-[22px] text-primary" aria-hidden="true">menu_book</span>
+            </article>
+          </section>
+
+          <!-- Bulk Selection Toolbar -->
+          <div id="im-bulk-bar" hidden class="rounded-md bg-surface-elevated border border-primary/60 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <span id="im-bulk-count" class="font-label text-label-md text-on-surface tabular-nums">0 institutions selected</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-im-bulk="Activate Institutions" class="im-bulk-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-success font-label text-label-sm cursor-pointer">Activate</button>
+              <button type="button" data-im-bulk="Suspend Institutions" class="im-bulk-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-warning font-label text-label-sm cursor-pointer">Suspend</button>
+              <button type="button" data-im-bulk="Export Selected" class="im-bulk-btn px-3 py-1.5 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-label text-label-sm cursor-pointer">Export Selected</button>
+            </div>
+          </div>
+
+          <!-- Directory Card -->
+          <section class="rounded-lg bg-surface-card border border-outline flex flex-col">
+            <div class="px-4 sm:px-6 pt-4 border-b border-outline flex items-center gap-2 overflow-x-auto" role="tablist" aria-label="Institution status tabs">
+              <button type="button" role="tab" aria-selected="true" data-i-tab="all" class="im-tab px-3.5 py-2.5 border-b-2 border-primary text-on-surface font-label text-label-md whitespace-nowrap cursor-pointer">All Institutions</button>
+              <button type="button" role="tab" aria-selected="false" data-i-tab="Active" class="im-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md whitespace-nowrap cursor-pointer">Active</button>
+              <button type="button" role="tab" aria-selected="false" data-i-tab="Pending" class="im-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md whitespace-nowrap cursor-pointer">Pending Review</button>
+              <button type="button" role="tab" aria-selected="false" data-i-tab="Suspended" class="im-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md whitespace-nowrap cursor-pointer">Suspended</button>
+              <button type="button" role="tab" aria-selected="false" data-i-tab="Inactive" class="im-tab px-3.5 py-2.5 border-b-2 border-transparent text-on-surface-muted hover:text-on-surface font-label text-label-md whitespace-nowrap cursor-pointer">Inactive</button>
+            </div>
+
+            <div class="p-4 sm:px-6 border-b border-outline-subtle bg-surface/60 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div class="lg:col-span-2">
+                <label for="im-search" class="sr-only">Filter institutions</label>
+                <input id="im-search" type="search" placeholder="Filter by name, ID, or domain..." class="w-full px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm">
+              </div>
+              <div>
+                <label for="im-type-filter" class="sr-only">Filter by type</label>
+                <select id="im-type-filter" class="w-full px-3 py-2 rounded-DEFAULT bg-surface-card border border-outline text-on-surface font-body text-body-sm">
+                  <option value="all">Type: All</option>
+                  <option value="University">University</option>
+                  <option value="College">College</option>
+                  <option value="Academy">Academy</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-end">
+                <button id="im-clear-btn" type="button" class="font-label text-label-md text-highlight hover:text-on-surface cursor-pointer">Clear Filters</button>
+              </div>
+            </div>
+
+            <div id="im-empty-state" hidden class="p-12 text-center flex flex-col items-center gap-3">
+              <span class="material-symbols-outlined text-[36px] text-on-surface-muted" aria-hidden="true">domain_disabled</span>
+              <h2 class="font-headline text-headline-sm text-on-surface">No Institutions Found</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Adjust your filters or register a new institution.</p>
+              <button id="im-empty-reset" type="button" class="px-4 py-2 rounded-md bg-surface-elevated border border-outline text-on-surface font-label text-label-md cursor-pointer">Reset Filters</button>
+            </div>
+
+            <div id="im-table-wrap" class="hidden lg:block overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="border-b border-outline bg-surface/40">
+                    <th scope="col" class="py-3 px-4 w-10"><input id="select-all-inst" type="checkbox" aria-label="Select all institutions" class="rounded text-primary"></th>
+                    <th scope="col" class="py-3 px-4 min-w-[220px] font-label text-label-md text-on-surface-muted">Institution</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Type</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Location</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Administrator</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Users</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Courses</th>
+                    <th scope="col" class="py-3 px-4 font-label text-label-md text-on-surface-muted">Status</th>
+                    <th scope="col" class="py-3 px-5 min-w-[130px] text-right font-label text-label-md text-on-surface-muted">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="im-tbody" class="divide-y divide-outline-subtle"></tbody>
+              </table>
+            </div>
+
+            <div id="im-mobile-cards" class="lg:hidden p-4 flex flex-col gap-3"></div>
+          </section>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 2: ADD INSTITUTION WORKFLOW                          -->
+        <!-- ========================================================= -->
+        <section id="im-add-view" hidden aria-label="Add institution form" class="flex flex-col gap-6">
+          <div class="flex items-center gap-3">
+            <button type="button" data-im-state="default" class="im-state-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+              <span>Directory</span>
+            </button>
+            <h1 class="font-headline text-headline-md text-on-background">Add Institution</h1>
+          </div>
+
+          <div id="im-add-error" hidden role="alert" class="rounded-md bg-error/10 border border-error/50 px-4 py-3 text-error font-body text-body-sm">
+            Institution Name, Official Email, and Administrator Email are required.
+          </div>
+
+          <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+            <div class="xl:col-span-2 flex flex-col gap-5">
+              <section class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">Section A &amp; B — Institution &amp; Contact</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5"><label for="ni-name" class="font-label text-label-md text-on-surface">Institution Name</label><input id="ni-name" type="text" value="Cascade Engineering College" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"></div>
+                  <div class="flex flex-col gap-1.5"><label for="ni-type" class="font-label text-label-md text-on-surface">Institution Type</label><select id="ni-type" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm"><option>University</option><option selected>College</option><option>Academy</option></select></div>
+                  <div class="flex flex-col gap-1.5"><label for="ni-email" class="font-label text-label-md text-on-surface">Official Email</label><input id="ni-email" type="email" value="admin@cascade.edu" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"></div>
+                  <div class="flex flex-col gap-1.5"><label for="ni-city" class="font-label text-label-md text-on-surface">City &amp; Country</label><input id="ni-city" type="text" value="Seattle, United States" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"></div>
+                </div>
+              </section>
+
+              <section class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+                <h2 class="font-headline text-headline-sm text-on-surface">Section C &amp; D — Administrator &amp; Configuration</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div class="flex flex-col gap-1.5"><label for="ni-admin" class="font-label text-label-md text-on-surface">Primary Admin Name</label><input id="ni-admin" type="text" value="Dr. Hannah Kim" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"></div>
+                  <div class="flex flex-col gap-1.5"><label for="ni-admin-email" class="font-label text-label-md text-on-surface">Primary Admin Email</label><input id="ni-admin-email" type="email" value="h.kim@cascade.edu" class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-outline text-on-surface font-body text-body-sm focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none"></div>
+                </div>
+              </section>
+            </div>
+
+            <aside class="rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-4">
+              <div>
+                <span class="font-label text-label-sm text-highlight">Section E</span>
+                <h2 class="font-headline text-headline-sm text-on-surface">Review &amp; Create</h2>
+              </div>
+              <p class="font-body text-body-sm text-on-surface-muted">Verify institutional contact details and administrator assignment before creation.</p>
+              <button id="create-inst-btn" type="button" class="w-full py-2.5 px-4 rounded-md bg-primary text-on-primary font-label text-label-lg cursor-pointer">Create Institution</button>
+              <button type="button" data-im-state="default" class="im-state-pill w-full py-2 px-4 rounded-md bg-surface border border-outline text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- VIEW 3: INSTITUTION PROFILE & DETAILS                     -->
+        <!-- ========================================================= -->
+        <section id="im-details-view" hidden aria-label="Institution profile details" class="flex flex-col gap-6">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <button type="button" data-im-state="default" class="im-state-pill inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-surface-card border border-outline text-on-surface font-label text-label-md cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+                <span>Directory</span>
+              </button>
+              <div>
+                <h1 id="det-inst-name" class="font-headline text-headline-md text-on-background">Northbridge Academy</h1>
+                <p id="det-inst-meta" class="font-body text-body-sm text-on-surface-muted">INST-108 · College · Toronto, Canada</p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="approve-inst-btn" type="button" class="px-3.5 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Approve Institution</button>
+              <button id="suspend-inst-btn" type="button" class="px-3.5 py-2 rounded-md bg-surface border border-warning/50 text-warning font-label text-label-md cursor-pointer">Suspend</button>
+            </div>
+          </div>
+
+          <div class="rounded-lg bg-surface-card border border-outline p-5 grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-4 rounded-DEFAULT bg-surface border border-outline-subtle flex flex-col gap-2">
+              <h2 class="font-headline text-title-md text-on-surface">Overview &amp; Verification</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Contact: office@northbridge.edu</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Verification: <span class="text-warning">Pending Review</span></p>
+            </div>
+            <div class="p-4 rounded-DEFAULT bg-surface border border-outline-subtle flex flex-col gap-2">
+              <h2 class="font-headline text-title-md text-on-surface">Administrators &amp; Users</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">Primary Admin: Claire Bennett</p>
+              <a href="../edvoskill-user-management/EdvoSkillUserManagement.html" class="font-label text-label-sm text-highlight">View All Users (380)</a>
+            </div>
+            <div class="p-4 rounded-DEFAULT bg-surface border border-outline-subtle flex flex-col gap-2">
+              <h2 class="font-headline text-title-md text-on-surface">Courses &amp; Programs</h2>
+              <p class="font-body text-body-sm text-on-surface-muted">14 Active Courses · 3 Programs</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Audit Trail: Submitted Dec 05, 2026</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="im-confirm-modal" hidden role="dialog" aria-modal="true" aria-labelledby="im-confirm-title" class="fixed inset-0 z-50 bg-background/80 flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-lg bg-surface-card border border-outline p-6 flex flex-col gap-4">
+      <h2 id="im-confirm-title" class="font-headline text-headline-sm text-on-surface">Confirm Institutional Action</h2>
+      <p id="im-confirm-desc" class="font-body text-body-sm text-on-surface-muted">Confirm this change. Associated users and courses remain preserved and this decision is logged.</p>
+      <div class="flex justify-end gap-2.5">
+        <button id="im-confirm-cancel" type="button" class="px-4 py-2 rounded-md bg-surface border border-outline text-on-surface font-label text-label-md cursor-pointer">Cancel</button>
+        <button id="im-confirm-ok" type="button" class="px-4 py-2 rounded-md bg-primary text-on-primary font-label text-label-md cursor-pointer">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const INSTS = [
+        { id: 'INST-101', name: 'Pacific Tech Institute', initials: 'PT', type: 'University', location: 'San Francisco, US', admin: 'Claire Bennett', users: 1240, courses: 48, status: 'Active' },
+        { id: 'INST-108', name: 'Northbridge Academy', initials: 'NA', type: 'College', location: 'Toronto, Canada', admin: 'Liam Patel', users: 380, courses: 14, status: 'Pending' },
+        { id: 'INST-112', name: 'Apex Systems School', initials: 'AS', type: 'Academy', location: 'London, UK', admin: 'Nora Hayes', users: 215, courses: 9, status: 'Suspended' }
+      ];
+
+      let activeTab = 'all';
+      const selectedIds = new Set();
+
+      const sidebar = document.getElementById('app-sidebar');
+      const backdrop = document.getElementById('sidebar-backdrop');
+      document.getElementById('open-mobile-sidebar').addEventListener('click', () => {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.hidden = false;
+      });
+      function closeMobileSidebar() {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.hidden = true;
+      }
+      document.getElementById('close-mobile-sidebar').addEventListener('click', closeMobileSidebar);
+      backdrop.addEventListener('click', closeMobileSidebar);
+      document.getElementById('collapse-sidebar-btn').addEventListener('click', () => {
+        sidebar.classList.toggle('w-64');
+        sidebar.classList.toggle('w-20');
+        sidebar.querySelectorAll('.sidebar-text').forEach((el) => el.classList.toggle('hidden'));
+        document.getElementById('collapse-icon').textContent = sidebar.classList.contains('w-20') ? 'chevron_right' : 'chevron_left';
+      });
+
+      function showToast(msg) {
+        document.getElementById('im-toast-text').textContent = msg;
+        document.getElementById('im-toast').hidden = false;
+      }
+      document.getElementById('im-toast-close').addEventListener('click', () => {
+        document.getElementById('im-toast').hidden = true;
+      });
+
+      function statusBadge(s) {
+        if (s === 'Active') return '<span class="px-2.5 py-0.5 rounded-full bg-success/15 text-success font-label text-label-sm">Active</span>';
+        if (s === 'Pending') return '<span class="px-2.5 py-0.5 rounded-full bg-warning/15 text-warning font-label text-label-sm">Pending</span>';
+        return '<span class="px-2.5 py-0.5 rounded-full bg-error/10 border border-error/25 text-error font-label text-label-sm">Suspended</span>';
+      }
+
+      function renderInstitutions(isEmpty) {
+        const q = (document.getElementById('im-search').value || document.getElementById('header-search').value || '').trim().toLowerCase();
+        const type = document.getElementById('im-type-filter').value;
+        const list = isEmpty ? [] : INSTS.filter((i) => {
+          if (activeTab !== 'all' && i.status !== activeTab) return false;
+          if (type !== 'all' && i.type !== type) return false;
+          if (q && !i.name.toLowerCase().includes(q) && !i.id.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        document.getElementById('im-empty-state').hidden = list.length > 0;
+        const wrap = document.getElementById('im-table-wrap');
+        if (list.length === 0) wrap.classList.add('lg:hidden');
+        else wrap.classList.remove('lg:hidden');
+
+        document.getElementById('im-tbody').innerHTML = list.map((i) => `
+          <tr class="hover:bg-surface/60">
+            <td class="py-3.5 px-4"><input type="checkbox" data-inst-check="${i.id}" ${selectedIds.has(i.id) ? 'checked' : ''} aria-label="Select ${i.name}" class="inst-check rounded text-primary"></td>
+            <td class="py-3.5 px-4">
+              <div class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-DEFAULT bg-primary/20 border border-primary/40 text-highlight font-label text-label-sm inline-flex items-center justify-center shrink-0">${i.initials}</span>
+                <div>
+                  <button type="button" data-open-inst="${i.id}" class="font-label text-label-md text-on-surface hover:text-highlight text-left cursor-pointer">${i.name}</button>
+                  <p class="font-body text-body-sm text-on-surface-muted tabular-nums">${i.id}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted">${i.type}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface-muted">${i.location}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface">${i.admin}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface tabular-nums">${i.users}</td>
+            <td class="py-3.5 px-4 font-body text-body-sm text-on-surface tabular-nums">${i.courses}</td>
+            <td class="py-3.5 px-4">${statusBadge(i.status)}</td>
+            <td class="py-3.5 px-5 text-right"><button type="button" data-open-inst="${i.id}" class="whitespace-nowrap px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm cursor-pointer">Manage</button></td>
+          </tr>
+        `).join('');
+
+        document.getElementById('im-mobile-cards').innerHTML = list.map((i) => `
+          <article class="rounded-md bg-surface border border-outline p-4 flex flex-col gap-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div><p class="font-label text-label-lg text-on-surface">${i.name}</p><p class="font-body text-body-sm text-on-surface-muted">${i.type} · ${i.location}</p></div>
+              ${statusBadge(i.status)}
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-subtle">
+              <span class="font-body text-body-sm text-on-surface-muted tabular-nums">${i.users} users · ${i.courses} courses</span>
+              <button type="button" data-open-inst="${i.id}" class="px-3 py-1.5 rounded-DEFAULT bg-surface-elevated border border-outline text-on-surface font-label text-label-sm cursor-pointer">Manage</button>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      function setState(state) {
+        document.querySelectorAll('.im-state-pill[data-im-state]').forEach((btn) => {
+          if (btn.closest('[role="group"]')) {
+            const active = btn.dataset.imState === state;
+            btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            btn.className = active
+              ? 'im-state-pill px-2.5 py-1 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer'
+              : 'im-state-pill px-2.5 py-1 rounded-DEFAULT bg-surface-card border border-outline text-on-surface-muted hover:text-on-surface font-label text-label-md cursor-pointer';
+          }
+        });
+        document.getElementById('im-main-view').hidden = !(state === 'default' || state === 'empty');
+        document.getElementById('im-add-view').hidden = state !== 'add';
+        document.getElementById('im-details-view').hidden = state !== 'details';
+        document.getElementById('im-loading-view').hidden = state !== 'loading';
+        document.getElementById('im-error-view').hidden = state !== 'error';
+        document.getElementById('im-denied-view').hidden = state !== 'denied';
+        if (state === 'default') renderInstitutions(false);
+        if (state === 'empty') renderInstitutions(true);
+      }
+
+      document.addEventListener('click', (e) => {
+        const pill = e.target.closest('.im-state-pill[data-im-state]');
+        if (pill) setState(pill.dataset.imState);
+        const det = e.target.closest('[data-open-inst]');
+        if (det) {
+          const item = INSTS.find((x) => x.id === det.dataset.openInst);
+          if (item) {
+            document.getElementById('det-inst-name').textContent = item.name;
+            document.getElementById('det-inst-meta').textContent = `${item.id} · ${item.type} · ${item.location}`;
+          }
+          setState('details');
+        }
+        const bulk = e.target.closest('.im-bulk-btn');
+        if (bulk) {
+          document.getElementById('im-confirm-title').textContent = bulk.dataset.imBulk;
+          document.getElementById('im-confirm-modal').hidden = false;
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        if (e.target.classList.contains('inst-check')) {
+          if (e.target.checked) selectedIds.add(e.target.dataset.instCheck);
+          else selectedIds.delete(e.target.dataset.instCheck);
+          document.getElementById('im-bulk-bar').hidden = selectedIds.size === 0;
+          document.getElementById('im-bulk-count').textContent = `${selectedIds.size} institution(s) selected`;
+        }
+      });
+
+      document.querySelectorAll('.im-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          activeTab = tab.dataset.iTab;
+          document.querySelectorAll('.im-tab').forEach((t) => {
+            const sel = t === tab;
+            t.setAttribute('aria-selected', sel ? 'true' : 'false');
+            t.classList.toggle('border-primary', sel);
+            t.classList.toggle('text-on-surface', sel);
+            t.classList.toggle('border-transparent', !sel);
+            t.classList.toggle('text-on-surface-muted', !sel);
+          });
+          renderInstitutions(false);
+        });
+      });
+
+      ['im-search', 'header-search'].forEach((id) => document.getElementById(id).addEventListener('input', () => renderInstitutions(false)));
+      document.getElementById('im-type-filter').addEventListener('change', () => renderInstitutions(false));
+      document.getElementById('im-clear-btn').addEventListener('click', () => {
+        activeTab = 'all';
+        document.getElementById('im-search').value = '';
+        document.getElementById('im-type-filter').value = 'all';
+        setState('default');
+      });
+      document.getElementById('im-empty-reset').addEventListener('click', () => setState('default'));
+      document.getElementById('im-add-btn').addEventListener('click', () => setState('add'));
+      document.getElementById('im-refresh-btn').addEventListener('click', () => showToast('Institution directory refreshed.'));
+      document.getElementById('im-export-btn').addEventListener('click', () => showToast('Institution export queued.'));
+
+      document.getElementById('create-inst-btn').addEventListener('click', () => {
+        const name = document.getElementById('ni-name').value.trim();
+        const email = document.getElementById('ni-email').value.trim();
+        if (!name || !email.includes('@')) {
+          document.getElementById('im-add-error').hidden = false;
+          return;
+        }
+        document.getElementById('im-add-error').hidden = true;
+        showToast(`Institution "${name}" registered and administrator invited.`);
+        setState('default');
+      });
+
+      document.getElementById('approve-inst-btn').addEventListener('click', () => {
+        document.getElementById('im-confirm-title').textContent = 'Approve Institution?';
+        document.getElementById('im-confirm-modal').hidden = false;
+      });
+      document.getElementById('suspend-inst-btn').addEventListener('click', () => {
+        document.getElementById('im-confirm-title').textContent = 'Suspend Institution?';
+        document.getElementById('im-confirm-modal').hidden = false;
+      });
+      document.getElementById('im-confirm-cancel').addEventListener('click', () => {
+        document.getElementById('im-confirm-modal').hidden = true;
+      });
+      document.getElementById('im-confirm-ok').addEventListener('click', () => {
+        document.getElementById('im-confirm-modal').hidden = true;
+        showToast('Institution status updated and logged.');
+      });
+
+      renderInstitutions(false);
+    })();
+  </script>
+
+
+</body></html>
