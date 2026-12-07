@@ -1,0 +1,634 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EdvoSkill — Logo &amp; Brand Identity Board</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#080D1B',
+        'on-background': '#F1F4FF',
+        'surface': '#10182B',
+        'on-surface': '#F1F4FF',
+        'surface-card': '#151D35',
+        'on-surface-card': '#F1F4FF',
+        'surface-elevated': '#1B2642',
+        'on-surface-elevated': '#F1F4FF',
+        'on-surface-muted': '#A6B1CA',
+        'primary': '#7047FF',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#320099',
+        'on-primary-container': '#E6DEFF',
+        'secondary': '#19C6D2',
+        'on-secondary': '#080D1B',
+        'secondary-container': '#00363A',
+        'on-secondary-container': '#C6FAFF',
+        'highlight': '#A78BFA',
+        'on-highlight': '#080D1B',
+        'outline': '#293653',
+        'outline-subtle': '#1E2942',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'warning': '#F59E0B',
+        'on-warning': '#451A03',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.9px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.6px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.8px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'tab-switch': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'tab-switch': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'tab-switch': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .grid-blueprint {
+      background-image:
+        linear-gradient(to right, rgba(41, 54, 83, 0.35) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(41, 54, 83, 0.35) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .ambient-hero {
+      background:
+        radial-gradient(circle at 20% 20%, rgba(112, 71, 255, 0.16) 0%, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(25, 198, 210, 0.12) 0%, transparent 55%);
+    }
+  </style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="max-w-7xl mx-auto p-6 sm:p-10 flex flex-col gap-12">
+
+    <!-- Board Header -->
+    <header class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-outline">
+      <div class="flex items-center gap-3">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#151D35"></rect>
+          <path d="M16 42L29 29H46L39 36H29L23 42H16Z" fill="#7047FF"></path>
+          <path d="M16 30L29 17H48L41 24H29L23 30H16Z" fill="#A78BFA"></path>
+          <path d="M23 48H45L51 42H29L23 48Z" fill="#7047FF"></path>
+          <path d="M50 14L52.2 19.8L58 22L52.2 24.2L50 30L47.8 24.2L42 22L47.8 19.8L50 14Z" fill="#19C6D2"></path>
+        </svg>
+        <div>
+          <span class="font-label text-label-md uppercase tracking-widest text-highlight">UI-002 • Brand Identity System</span>
+          <h1 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background">EdvoSkill Brand Guidelines</h1>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <span class="px-3 py-1.5 rounded-full bg-surface-card border border-outline font-label text-label-md text-on-surface-muted">Owner: Velnix Solutions</span>
+        <span class="px-3 py-1.5 rounded-full bg-secondary-container border border-secondary/30 font-label text-label-md text-on-secondary-container">v1.0 • Dark-First</span>
+      </div>
+    </header>
+
+    <!-- 1. Main Logo & Icon Concept -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Main Logo Presentation -->
+      <div class="lg:col-span-7 rounded-xl bg-surface border border-outline p-8 sm:p-10 flex flex-col justify-between gap-8 ambient-hero">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md uppercase tracking-widest text-secondary">01 • Primary Brand Mark</span>
+          <span class="font-label text-label-md text-on-surface-muted">Scale: Vector Master</span>
+        </div>
+
+        <div class="py-8 flex flex-col items-center justify-center gap-5">
+          <!-- Primary Lockup -->
+          <div class="flex items-center gap-5">
+            <svg class="w-20 h-20 shrink-0" viewBox="0 0 64 64" fill="none" aria-label="EdvoSkill Primary Symbol">
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <div class="flex flex-col">
+              <span class="font-headline text-display-lg-mobile md:text-display-lg text-on-background tracking-tight leading-none">EdvoSkill</span>
+              <span class="font-label text-label-md uppercase tracking-widest text-on-surface-muted mt-1.5">by Velnix Solutions</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="font-body text-body-md text-on-surface-muted text-center max-w-xl mx-auto">
+          An architectural, forward-leaning monogram fusing ascending knowledge planes with a precision cyan AI node—built to scale from a 16px browser tab to enterprise keynotes.
+        </p>
+      </div>
+
+      <!-- Icon Concept Breakdown -->
+      <div class="lg:col-span-5 rounded-xl bg-surface-card border border-outline p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div class="flex flex-col gap-1">
+          <span class="font-label text-label-md uppercase tracking-widest text-highlight">02 • Icon Concept</span>
+          <h2 class="font-headline text-headline-md text-on-surface-card">Anatomy of the Mark</h2>
+        </div>
+
+        <!-- Blueprint Grid Preview -->
+        <div class="rounded-lg bg-background border border-outline grid-blueprint p-6 flex items-center justify-center">
+          <svg class="w-28 h-28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <rect x="6" y="6" width="52" height="52" rx="12" stroke="#293653" stroke-dasharray="3 3"></rect>
+            <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+            <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+            <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+            <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+          </svg>
+        </div>
+
+        <!-- 4 Meaning Pillars -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-1">
+            <span class="font-label text-label-md text-highlight">Learning</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Layered open planes</span>
+          </div>
+          <div class="p-3 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-1">
+            <span class="font-label text-label-md text-secondary">Intelligence &amp; AI</span>
+            <span class="font-body text-body-sm text-on-surface-muted">4-point apex node</span>
+          </div>
+          <div class="p-3 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-1">
+            <span class="font-label text-label-md text-highlight">Growth</span>
+            <span class="font-body text-body-sm text-on-surface-muted">45° upward vector</span>
+          </div>
+          <div class="p-3 rounded-md bg-surface-elevated border border-outline-subtle flex flex-col gap-1">
+            <span class="font-label text-label-md text-secondary">Technology</span>
+            <span class="font-body text-body-sm text-on-surface-muted">Modular &#34;E&#34; geometry</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Required Logo Variations (6 Variations) -->
+    <section class="flex flex-col gap-5">
+      <div class="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="font-label text-label-md uppercase tracking-widest text-secondary">03 • Logo Variations</span>
+          <h2 class="font-headline text-headline-md text-on-background">System Lockups &amp; Surface Adaptations</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- 1. Primary Logo -->
+        <div class="rounded-lg bg-background border border-outline p-6 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-md text-on-surface-muted">01 • Primary Logo</span>
+          <div class="py-4 flex flex-col items-center gap-3">
+            <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-on-background">EdvoSkill</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-muted">Hero placements &amp; brand covers</span>
+        </div>
+
+        <!-- 2. Horizontal Logo -->
+        <div class="rounded-lg bg-surface border border-outline p-6 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-md text-on-surface-muted">02 • Horizontal Logo</span>
+          <div class="py-6 flex items-center justify-center gap-3">
+            <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-on-background">EdvoSkill</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-muted">Website header &amp; app topbar</span>
+        </div>
+
+        <!-- 3. Icon-Only Logo -->
+        <div class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-md text-on-surface-muted">03 • Icon-Only Logo</span>
+          <div class="py-4 flex items-center justify-center gap-5">
+            <div class="w-16 h-16 rounded-xl bg-background border border-outline flex items-center justify-center">
+              <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+                <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+                <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+                <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+              </svg>
+            </div>
+            <div class="w-9 h-9 rounded-DEFAULT bg-primary flex items-center justify-center">
+              <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#F1F4FF"></path>
+                <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#F1F4FF"></path>
+                <path d="M18 51H43L50 44H25L18 51Z" fill="#F1F4FF"></path>
+                <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+              </svg>
+            </div>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-muted">Mobile app icon &amp; 16px favicon</span>
+        </div>
+
+        <!-- 4. Dark-Background Logo -->
+        <div class="rounded-lg bg-background border border-primary/40 p-6 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-md text-highlight">04 • Dark-Background Logo</span>
+          <div class="py-6 flex items-center justify-center gap-3">
+            <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-on-background">EdvoSkill</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-muted">Optimized for Midnight Navy</span>
+        </div>
+
+        <!-- 5. Light-Background Logo (Specimen only) -->
+        <div class="rounded-lg bg-on-background border border-outline p-6 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-md text-background">05 • Light-Background Logo</span>
+          <div class="py-6 flex items-center justify-center gap-3">
+            <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#320099"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#00848C"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-background">EdvoSkill</span>
+          </div>
+          <span class="font-body text-body-sm text-surface">Official print &amp; light documents</span>
+        </div>
+
+        <!-- 6. Monochrome Logo -->
+        <div class="rounded-lg bg-surface-card border border-outline p-6 flex flex-col justify-between gap-6">
+          <span class="font-label text-label-md text-on-surface-muted">06 • Monochrome Logo</span>
+          <div class="py-6 flex items-center justify-center gap-3">
+            <svg class="w-9 h-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#F1F4FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#F1F4FF" fill-opacity="0.75"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#F1F4FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#F1F4FF"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-on-background">EdvoSkill</span>
+          </div>
+          <span class="font-body text-body-sm text-on-surface-muted">Single-ink embossing &amp; watermarks</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Color Palette & Typography System -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Color Palette -->
+      <div class="lg:col-span-7 rounded-xl bg-surface border border-outline p-6 sm:p-8 flex flex-col gap-6">
+        <div>
+          <span class="font-label text-label-md uppercase tracking-widest text-secondary">04 • Color Palette</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Midnight Navy &amp; Luminous Accents</h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-md bg-surface-card border border-outline overflow-hidden">
+            <div class="h-16 bg-background border-b border-outline"></div>
+            <div class="p-3">
+              <p class="font-label text-label-lg text-on-surface">Midnight Navy</p>
+              <p class="font-label text-label-md text-on-surface-muted">#080D1B</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-card border border-outline overflow-hidden">
+            <div class="h-16 bg-surface border-b border-outline"></div>
+            <div class="p-3">
+              <p class="font-label text-label-lg text-on-surface">Deep Navy</p>
+              <p class="font-label text-label-md text-on-surface-muted">#10182B</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-card border border-outline overflow-hidden">
+            <div class="h-16 bg-surface-card border-b border-outline"></div>
+            <div class="p-3">
+              <p class="font-label text-label-lg text-on-surface">Card Navy</p>
+              <p class="font-label text-label-md text-on-surface-muted">#151D35</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-card border border-outline overflow-hidden">
+            <div class="h-16 bg-primary border-b border-outline"></div>
+            <div class="p-3">
+              <p class="font-label text-label-lg text-on-surface">Electric Violet</p>
+              <p class="font-label text-label-md text-highlight">#7047FF</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-card border border-outline overflow-hidden">
+            <div class="h-16 bg-secondary border-b border-outline"></div>
+            <div class="p-3">
+              <p class="font-label text-label-lg text-on-surface">Cyan</p>
+              <p class="font-label text-label-md text-secondary">#19C6D2</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-card border border-outline overflow-hidden">
+            <div class="h-16 bg-highlight border-b border-outline"></div>
+            <div class="p-3">
+              <p class="font-label text-label-lg text-on-surface">Lavender</p>
+              <p class="font-label text-label-md text-highlight">#A78BFA</p>
+            </div>
+          </div>
+          <div class="rounded-md bg-surface-card border border-outline overflow-hidden sm:col-span-2">
+            <div class="h-16 bg-on-background border-b border-outline"></div>
+            <div class="p-3 flex items-center justify-between">
+              <div>
+                <p class="font-label text-label-lg text-on-surface">Primary Text</p>
+                <p class="font-label text-label-md text-on-surface-muted">#F1F4FF</p>
+              </div>
+              <span class="font-label text-label-md text-secondary">WCAG AA 14.8:1</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Typography System -->
+      <div class="lg:col-span-5 rounded-xl bg-surface border border-outline p-6 sm:p-8 flex flex-col justify-between gap-6">
+        <div>
+          <span class="font-label text-label-md uppercase tracking-widest text-highlight">05 • Typography System</span>
+          <h2 class="font-headline text-headline-md text-on-surface">Type Hierarchy</h2>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          <div class="p-4 rounded-lg bg-surface-card border border-outline-subtle">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-label text-label-md text-highlight">Wordmark &amp; Display</span>
+              <span class="font-label text-label-md text-on-surface-muted">Wix Madefor Display</span>
+            </div>
+            <p class="font-headline text-headline-lg text-on-surface">Aa Bb Cc 0123</p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-surface-card border border-outline-subtle">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-label text-label-md text-secondary">UI &amp; Body Copy</span>
+              <span class="font-label text-label-md text-on-surface-muted">Instrument Sans</span>
+            </div>
+            <p class="font-body text-body-lg text-on-surface">Clarity across dense learning dashboards.</p>
+          </div>
+
+          <div class="p-4 rounded-lg bg-surface-card border border-outline-subtle">
+            <div class="flex items-center justify-between mb-1">
+              <span class="font-label text-label-md text-on-surface-muted">Telemetry &amp; Code</span>
+              <span class="font-label text-label-md text-on-surface-muted">Red Hat Mono</span>
+            </div>
+            <p class="font-label text-label-lg text-secondary tabular-nums">CS402 • 94.8% • 14.5 HRS</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Clear Space & Minimum Size Guidance -->
+    <section class="rounded-xl bg-surface-card border border-outline p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 flex flex-col gap-3">
+        <span class="font-label text-label-md uppercase tracking-widest text-secondary">06 • Spacing &amp; Scale Rules</span>
+        <h2 class="font-headline text-headline-md text-on-surface-card">Clear Space &amp; Minimum Size</h2>
+        <p class="font-body text-body-md text-on-surface-muted">
+          Maintain a minimum exclusion zone equal to <span class="text-on-surface font-medium">1x symbol height</span> on all four sides. Never compress the horizontal lockup below 120px wide.
+        </p>
+        <div class="grid grid-cols-2 gap-3 pt-2">
+          <div class="p-3 rounded-md bg-surface-elevated border border-outline-subtle">
+            <p class="font-label text-label-md text-on-surface-muted">Min Digital Lockup</p>
+            <p class="font-headline text-headline-sm text-on-surface tabular-nums">120 px wide</p>
+          </div>
+          <div class="p-3 rounded-md bg-surface-elevated border border-outline-subtle">
+            <p class="font-label text-label-md text-on-surface-muted">Min Icon / Favicon</p>
+            <p class="font-headline text-headline-sm text-secondary tabular-nums">16 × 16 px</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 rounded-lg bg-background border border-outline grid-blueprint p-8 flex items-center justify-center">
+        <div class="relative border border-dashed border-secondary/70 p-8 rounded-DEFAULT">
+          <span class="absolute -top-3 left-3 px-1.5 bg-background font-label text-label-md text-secondary">1x Clear Zone</span>
+          <div class="flex items-center gap-3">
+            <svg class="w-10 h-10 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <span class="font-headline text-headline-md text-on-background">EdvoSkill</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Brand Applications (7 Realistic Mockups) -->
+    <section class="flex flex-col gap-6">
+      <div>
+        <span class="font-label text-label-md uppercase tracking-widest text-highlight">07 • Brand Applications</span>
+        <h2 class="font-headline text-headline-md text-on-background">Identity Across Digital &amp; Print Touchpoints</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+        <!-- App 1: Website Navigation Bar (12-col) -->
+        <div class="md:col-span-12 rounded-lg bg-surface-card border border-outline p-5 flex flex-col gap-3">
+          <span class="font-label text-label-md text-on-surface-muted">01 • Website Navigation Bar</span>
+          <div class="rounded-md bg-background border border-outline px-5 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+              <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+                <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+                <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+                <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+              </svg>
+              <span class="font-headline text-headline-sm text-on-background">EdvoSkill</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-5 font-label text-label-md text-on-surface-muted">
+              <span class="text-on-background">Home</span>
+              <span>Explore Courses</span>
+              <span>Students</span>
+              <span>Instructors</span>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md">Sign Up</span>
+          </div>
+        </div>
+
+        <!-- App 2: Login & Signup Card (4-col) -->
+        <div class="md:col-span-4 rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4">
+          <span class="font-label text-label-md text-on-surface-muted">02 • Login &amp; Signup Screen</span>
+          <div class="rounded-md bg-background border border-outline p-5 flex flex-col items-center gap-3 text-center">
+            <svg class="w-9 h-9" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+              <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+              <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+              <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+            </svg>
+            <p class="font-title text-title-md text-on-background">Sign in to EdvoSkill</p>
+            <div class="w-full h-8 rounded-sm bg-surface-elevated border border-outline"></div>
+            <div class="w-full h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-label text-label-md">Continue</div>
+          </div>
+        </div>
+
+        <!-- App 3: Student Dashboard Chrome (4-col) -->
+        <div class="md:col-span-4 rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4">
+          <span class="font-label text-label-md text-on-surface-muted">03 • Student Dashboard</span>
+          <div class="rounded-md bg-background border border-outline p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-outline-subtle pb-2.5">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+                  <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+                  <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+                  <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+                </svg>
+                <span class="font-label text-label-lg text-on-background">EdvoSkill</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-md">AI Ready</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2.5 rounded-sm bg-surface-card border border-outline-subtle">
+                <p class="font-label text-label-md text-on-surface-muted">Progress</p>
+                <p class="font-headline text-headline-sm text-secondary tabular-nums">78%</p>
+              </div>
+              <div class="p-2.5 rounded-sm bg-surface-card border border-outline-subtle">
+                <p class="font-label text-label-md text-on-surface-muted">Streak</p>
+                <p class="font-headline text-headline-sm text-highlight tabular-nums">14d</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- App 4 & 5: Mobile App Icon & Browser Favicon (4-col) -->
+        <div class="md:col-span-4 rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4">
+          <span class="font-label text-label-md text-on-surface-muted">04 &amp; 05 • App Icon &amp; Favicon</span>
+          <div class="flex flex-col gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-xl bg-background border border-primary/50 shadow-lg shadow-primary/25 flex items-center justify-center">
+                <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+                  <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+                  <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+                  <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+                </svg>
+              </div>
+              <div>
+                <p class="font-label text-label-lg text-on-surface">EdvoSkill iOS / Android</p>
+                <p class="font-body text-body-sm text-on-surface-muted">1024px adaptive tile</p>
+              </div>
+            </div>
+
+            <!-- Browser Tab Favicon -->
+            <div class="rounded-md bg-background border border-outline p-2.5 flex items-center gap-2">
+              <div class="px-3 py-1.5 rounded-sm bg-surface-elevated border border-outline-subtle flex items-center gap-2">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+                  <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+                  <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+                  <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+                </svg>
+                <span class="font-label text-label-md text-on-surface">EdvoSkill — LMS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- App 6: Official Document (6-col) -->
+        <div class="md:col-span-6 rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4">
+          <span class="font-label text-label-md text-on-surface-muted">06 • Official Document &amp; Certificate</span>
+          <div class="rounded-md bg-on-background text-background p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between border-b border-outline/20 pb-3">
+              <div class="flex items-center gap-2">
+                <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+                  <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#320099"></path>
+                  <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+                  <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#00848C"></path>
+                </svg>
+                <span class="font-headline text-title-md text-background">EdvoSkill</span>
+              </div>
+              <span class="font-label text-label-md text-primary-container">VELNIX SOLUTIONS</span>
+            </div>
+            <p class="font-headline text-headline-sm text-background">Certificate of Skill Mastery</p>
+            <p class="font-body text-body-sm text-surface">Awarded for completing Applied Machine Learning with distinction.</p>
+          </div>
+        </div>
+
+        <!-- App 7: Presentation Cover (6-col) -->
+        <div class="md:col-span-6 rounded-lg bg-surface-card border border-outline p-5 flex flex-col justify-between gap-4">
+          <span class="font-label text-label-md text-on-surface-muted">07 • Presentation Keynote Cover</span>
+          <div class="rounded-md bg-background border border-primary/40 p-6 flex flex-col justify-between gap-5 ambient-hero">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <path d="M10 44L25 29H44L37 36H25L18 44H10Z" fill="#7047FF"></path>
+                  <path d="M10 30L25 15H46L39 22H25L18 30H10Z" fill="#A78BFA"></path>
+                  <path d="M18 51H43L50 44H25L18 51Z" fill="#7047FF"></path>
+                  <path d="M50 10L52.6 16.4L59 19L52.6 21.6L50 28L47.4 21.6L41 19L47.4 16.4L50 10Z" fill="#19C6D2"></path>
+                </svg>
+                <span class="font-headline text-title-md text-on-background">EdvoSkill</span>
+              </div>
+              <span class="font-label text-label-md text-secondary">2026 Keynote</span>
+            </div>
+            <div>
+              <p class="font-headline text-headline-md text-on-background">AI-Powered Learning at Scale</p>
+              <p class="font-body text-body-sm text-on-surface-muted">Velnix Solutions • Enterprise LMS Briefing</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pt-6 border-t border-outline flex flex-wrap items-center justify-between gap-4 font-body text-body-sm text-on-surface-muted">
+      <span>EdvoSkill Brand Identity System • UI-002</span>
+      <span>© 2026 Velnix Solutions</span>
+    </footer>
+  </div>
+
+
+</body></html>
